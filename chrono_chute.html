@@ -6682,6 +6682,7 @@
       let ambDetailTimer = null;
       let ambDetailKey = '';
       let ambAccentToken = 0;
+      let ambRoomToken = 0;
       let ambLastAccentIdx = -1;
       let activeAccent = null;
 
@@ -6845,6 +6846,7 @@
           era2026Bus.gain.setValueAtTime(g2026, now);
           warpFilter.frequency.setValueAtTime(roomCutoff, now);
         }
+        syncHtmlAmbientVolumes();
       }
 
       function duckMusic(ms = 900) {
@@ -7121,6 +7123,27 @@
         return [AMBIENT_LOCAL_BASE + filename, AMBIENT_GITHUB_BASE + filename];
       }
 
+      function getAmbientHtmlAudioUrls(filename) {
+        if (!filename) return [];
+        return [AMBIENT_LOCAL_BASE + filename, AMBIENT_GITHUB_BASE + filename];
+      }
+
+      function getHtmlAmbientScale() {
+        if (muted) return 0;
+        const duckScale = (ctx && ctx.currentTime < duckUntil) ? 0.45 : 1.0;
+        return 0.1725 * duckScale;
+      }
+
+      function syncHtmlAmbientVolumes() {
+        const scale = getHtmlAmbientScale();
+        if (activeAccent && activeAccent.kind === 'html' && activeAccent.audio) {
+          activeAccent.audio.volume = Math.min(1, Math.max(0, activeAccent.baseGain * scale));
+        }
+        if (activeMilestone && activeMilestone.kind === 'html' && activeMilestone.audio) {
+          activeMilestone.audio.volume = Math.min(1, Math.max(0, activeMilestone.targetGain * activeMilestone.currentMult * scale));
+        }
+      }
+
       function fetchAmbientArrayBuffer(filename) {
         if (!filename) return Promise.resolve(null);
         if (ambientRawCache.has(filename)) return ambientRawCache.get(filename);
@@ -7191,10 +7214,10 @@
       function getDesiredMilestone(roomKey, flags) {
         const f = flags || {};
         if (roomKey === '1926:courtyard' && f.pumpFixed && f.waterOn) {
-          return { file: 'loop_1926_water_trickle.mp3', gain: 0.72 };
+          return { file: 'loop_1926_water_trickle.mp3', gain: 1.65 };
         }
         if (roomKey === '1926:basement' && f.boilerLit) {
-          return { file: 'loop_1926_boiler_fire.mp3', gain: 0.75 };
+          return { file: 'loop_1926_boiler_fire.mp3', gain: 1.75 };
         }
         if (roomKey === '2026:courtyard') {
           const installedCount = [
@@ -7204,17 +7227,41 @@
             f.crystalInstalled
           ].filter(Boolean).length;
           if (installedCount > 0) {
-            return { file: 'loop_2026_stabilizer_hum.mp3', gain: 0.38 + installedCount * 0.12 };
+            return { file: 'loop_2026_stabilizer_hum.mp3', gain: 0.95 + installedCount * 0.25 };
           }
         }
         if (roomKey === '2026:rooftop' && f.mirrorAligned) {
-          return { file: 'loop_2026_solar_beam.mp3', gain: 0.72 };
+          return { file: 'loop_2026_solar_beam.mp3', gain: 1.60 };
         }
         return null;
       }
 
       function fadeOutMilestone(m) {
-        if (!m || !ctx) return;
+        if (!m) return;
+        if (m.kind === 'html') {
+          if (m.fadeTimer) {
+            clearInterval(m.fadeTimer);
+            m.fadeTimer = null;
+          }
+          const audio = m.audio;
+          if (!audio) return;
+          let step = 12;
+          const startMult = m.currentMult || 1;
+          m.fadeTimer = setInterval(() => {
+            step -= 1;
+            const mult = Math.max(0, (step / 12) * startMult);
+            try {
+              audio.volume = Math.min(1, Math.max(0, m.targetGain * mult * getHtmlAmbientScale()));
+            } catch (_) {}
+            if (step <= 0) {
+              clearInterval(m.fadeTimer);
+              m.fadeTimer = null;
+              try { audio.pause(); } catch (_) {}
+            }
+          }, 30);
+          return;
+        }
+        if (!ctx) return;
         const now = ctx.currentTime;
         try {
           m.gainNode.gain.cancelScheduledValues(now);
@@ -7227,6 +7274,79 @@
           try { m.srcNode.disconnect(); m.gainNode.disconnect(); } catch (_) {}
         }, 420);
         fadingMilestoneTimers.add(timer);
+      }
+
+      function startHtmlMilestoneLoop(file, targetGain, token) {
+        const urls = getAmbientHtmlAudioUrls(file);
+        if (!urls.length || typeof Audio !== 'function') {
+          if (token === milestoneToken && pendingMilestoneFile === file) pendingMilestoneFile = null;
+          return;
+        }
+        pendingMilestoneFile = file;
+        let urlIdx = 0;
+
+        function tryNext() {
+          if (token !== milestoneToken || !ctx || ctx.state !== 'running') {
+            if (pendingMilestoneFile === file) pendingMilestoneFile = null;
+            return;
+          }
+          if (urlIdx >= urls.length) {
+            if (pendingMilestoneFile === file) pendingMilestoneFile = null;
+            return;
+          }
+          const url = urls[urlIdx++];
+          const audio = new Audio();
+          audio.preload = 'auto';
+          audio.loop = true;
+          audio.volume = 0;
+          let failed = false;
+          const onFail = () => {
+            if (failed) return;
+            failed = true;
+            audio.onerror = null;
+            try { audio.pause(); } catch (_) {}
+            tryNext();
+          };
+          audio.onerror = onFail;
+          audio.src = url;
+          const playPromise = audio.play();
+          Promise.resolve(playPromise).then(() => {
+            if (failed) return;
+            audio.onerror = null;
+            if (pendingMilestoneFile === file) pendingMilestoneFile = null;
+            const currentDesired = getDesiredMilestone(`${activeEra}:${activeRoom}`, ambientFlags);
+            if (token !== milestoneToken || !ctx || ctx.state !== 'running' || !currentDesired || currentDesired.file !== file) {
+              try { audio.pause(); } catch (_) {}
+              return;
+            }
+            const entry = {
+              kind: 'html',
+              file,
+              audio,
+              targetGain: currentDesired.gain,
+              currentMult: 0,
+              fadeTimer: null
+            };
+            activeMilestone = entry;
+            let step = 0;
+            entry.fadeTimer = setInterval(() => {
+              if (activeMilestone !== entry) {
+                clearInterval(entry.fadeTimer);
+                entry.fadeTimer = null;
+                return;
+              }
+              step += 1;
+              entry.currentMult = Math.min(1, step / 12);
+              syncHtmlAmbientVolumes();
+              if (step >= 12) {
+                clearInterval(entry.fadeTimer);
+                entry.fadeTimer = null;
+              }
+            }, 30);
+          }).catch(onFail);
+        }
+
+        tryNext();
       }
 
       function syncMilestoneLoop() {
@@ -7249,7 +7369,11 @@
           pendingMilestoneFile = null;
           if (Math.abs(activeMilestone.targetGain - desired.gain) > 0.005) {
             activeMilestone.targetGain = desired.gain;
-            activeMilestone.gainNode.gain.setTargetAtTime(desired.gain, ctx.currentTime, 0.11);
+            if (activeMilestone.kind === 'html') {
+              syncHtmlAmbientVolumes();
+            } else {
+              activeMilestone.gainNode.gain.setTargetAtTime(desired.gain, ctx.currentTime, 0.11);
+            }
           }
           return;
         }
@@ -7266,12 +7390,26 @@
         const token = ++milestoneToken;
         pendingMilestoneFile = desired.file;
         getDecodedAmbientBuffer(desired.file, ctx).then((buf) => {
-          if (token !== milestoneToken) return;
-          pendingMilestoneFile = null;
-          if (!buf || !ctx || ctx.state !== 'running' || !ambientBus) return;
+          if (token !== milestoneToken) {
+            if (pendingMilestoneFile === desired.file) pendingMilestoneFile = null;
+            return;
+          }
+          if (!ctx || ctx.state !== 'running' || !ambientBus) {
+            pendingMilestoneFile = null;
+            return;
+          }
           const currentDesired = getDesiredMilestone(`${activeEra}:${activeRoom}`, ambientFlags);
-          if (!currentDesired || currentDesired.file !== desired.file) return;
+          if (!currentDesired || currentDesired.file !== desired.file) {
+            pendingMilestoneFile = null;
+            return;
+          }
 
+          if (!buf) {
+            startHtmlMilestoneLoop(desired.file, currentDesired.gain, token);
+            return;
+          }
+
+          pendingMilestoneFile = null;
           const srcNode = ctx.createBufferSource();
           srcNode.buffer = buf;
           srcNode.loop = true;
@@ -7285,17 +7423,22 @@
           srcNode.start(now);
           gainNode.gain.setTargetAtTime(currentDesired.gain, now, 0.11);
           activeMilestone = {
+            kind: 'webaudio',
             file: desired.file,
             srcNode,
             gainNode,
             targetGain: currentDesired.gain
           };
         }).catch(() => {
-          if (token === milestoneToken) pendingMilestoneFile = null;
+          if (token !== milestoneToken) {
+            if (pendingMilestoneFile === desired.file) pendingMilestoneFile = null;
+            return;
+          }
+          startHtmlMilestoneLoop(desired.file, desired.gain, token);
         });
       }
 
-      function clearAmbientDetailTimer() {
+      function clearAmbientTimerOnly() {
         ambAccentToken += 1;
         if (ambDetailTimer) {
           clearTimeout(ambDetailTimer);
@@ -7303,13 +7446,38 @@
         }
       }
 
+      function cancelRoomAccents() {
+        ambRoomToken += 1;
+        clearAmbientTimerOnly();
+      }
+
       function fadeOutActiveAccent() {
-        if (!activeAccent || !ctx) {
-          activeAccent = null;
-          return;
-        }
+        if (!activeAccent) return;
         const old = activeAccent;
         activeAccent = null;
+        if (old.kind === 'html') {
+          if (old.fadeTimer) {
+            clearInterval(old.fadeTimer);
+            old.fadeTimer = null;
+          }
+          const audio = old.audio;
+          if (!audio) return;
+          let step = 6;
+          old.fadeTimer = setInterval(() => {
+            step -= 1;
+            const mult = Math.max(0, step / 6);
+            try {
+              audio.volume = Math.min(1, Math.max(0, old.baseGain * mult * getHtmlAmbientScale()));
+            } catch (_) {}
+            if (step <= 0) {
+              clearInterval(old.fadeTimer);
+              old.fadeTimer = null;
+              try { audio.pause(); } catch (_) {}
+            }
+          }, 28);
+          return;
+        }
+        if (!ctx) return;
         const now = ctx.currentTime;
         try {
           old.gainNode.gain.cancelScheduledValues(now);
@@ -7320,6 +7488,57 @@
           try { old.src.stop(); } catch (_) {}
           try { old.src.disconnect(); old.gainNode.disconnect(); } catch (_) {}
         }, 180);
+      }
+
+      function playHtmlAmbientAccent(file, key, roomTok, baseGain, rate) {
+        const urls = getAmbientHtmlAudioUrls(file);
+        if (!urls.length || typeof Audio !== 'function') {
+          playFallbackProceduralAccent(key);
+          return;
+        }
+        let urlIdx = 0;
+
+        function tryNext() {
+          if (roomTok !== ambRoomToken || muted || `${activeEra}:${activeRoom}` !== key) return;
+          if (urlIdx >= urls.length) {
+            playFallbackProceduralAccent(key);
+            return;
+          }
+          const url = urls[urlIdx++];
+          const audio = new Audio();
+          audio.preload = 'auto';
+          audio.playbackRate = rate;
+          audio.volume = Math.min(1, Math.max(0, baseGain * getHtmlAmbientScale()));
+          let failed = false;
+          const onFail = () => {
+            if (failed) return;
+            failed = true;
+            audio.onerror = null;
+            audio.onended = null;
+            try { audio.pause(); } catch (_) {}
+            tryNext();
+          };
+          audio.onerror = onFail;
+          audio.src = url;
+          const playPromise = audio.play();
+          Promise.resolve(playPromise).then(() => {
+            if (failed) return;
+            audio.onerror = null;
+            if (roomTok !== ambRoomToken || muted || `${activeEra}:${activeRoom}` !== key) {
+              try { audio.pause(); } catch (_) {}
+              return;
+            }
+            fadeOutActiveAccent();
+            const entry = { kind: 'html', audio, baseGain, fadeTimer: null };
+            activeAccent = entry;
+            syncHtmlAmbientVolumes();
+            audio.onended = () => {
+              if (activeAccent === entry) activeAccent = null;
+            };
+          }).catch(onFail);
+        }
+
+        tryNext();
       }
 
       function playFallbackProceduralAccent(key) {
@@ -7394,7 +7613,7 @@
         }
 
         ambDetailKey = key;
-        clearAmbientDetailTimer();
+        clearAmbientTimerOnly();
 
         if (!ctx || ctx.state !== 'running' || !ambientBus) return;
 
@@ -7402,10 +7621,11 @@
           ? 1800 + Math.random() * 800
           : 6000 + Math.random() * 9000;
 
-        const token = ++ambAccentToken;
+        const roomTok = ambRoomToken;
+        const timerTok = ++ambAccentToken;
         ambDetailTimer = setTimeout(() => {
           ambDetailTimer = null;
-          if (token !== ambAccentToken) return;
+          if (timerTok !== ambAccentToken || roomTok !== ambRoomToken) return;
           if (!ctx || ctx.state !== 'running' || !ambientBus) return;
 
           const currentKey = `${activeEra}:${activeRoom}`;
@@ -7422,9 +7642,11 @@
             }
             ambLastAccentIdx = idx;
             const file = accents[idx];
+            const gainVal = 2.4 * (0.85 + Math.random() * 0.25);
+            const rate = 0.96 + Math.random() * 0.08;
 
             getDecodedAmbientBuffer(file, ctx).then((buf) => {
-              if (token !== ambAccentToken) return;
+              if (roomTok !== ambRoomToken) return;
               if (!ctx || ctx.state !== 'running' || !ambientBus || muted) return;
               if (`${activeEra}:${activeRoom}` !== key) return;
 
@@ -7432,16 +7654,15 @@
                 fadeOutActiveAccent();
                 const src = ctx.createBufferSource();
                 src.buffer = buf;
-                src.playbackRate.setValueAtTime(0.96 + Math.random() * 0.08, ctx.currentTime);
+                src.playbackRate.setValueAtTime(rate, ctx.currentTime);
 
                 const gainNode = ctx.createGain();
-                const gainVal = 0.82 + Math.random() * 0.23;
                 gainNode.gain.setValueAtTime(gainVal, ctx.currentTime);
 
                 src.connect(gainNode);
                 gainNode.connect(ambientBus);
 
-                const entry = { src, gainNode };
+                const entry = { kind: 'webaudio', src, gainNode };
                 activeAccent = entry;
                 src.onended = () => {
                   if (activeAccent === entry) activeAccent = null;
@@ -7449,11 +7670,11 @@
                 };
                 src.start(ctx.currentTime + 0.01);
               } else {
-                playFallbackProceduralAccent(key);
+                playHtmlAmbientAccent(file, key, roomTok, gainVal, rate);
               }
             }).catch(() => {
-              if (token === ambAccentToken && !muted && `${activeEra}:${activeRoom}` === key) {
-                playFallbackProceduralAccent(key);
+              if (roomTok === ambRoomToken && !muted && `${activeEra}:${activeRoom}` === key) {
+                playHtmlAmbientAccent(file, key, roomTok, gainVal, rate);
               }
             });
           }
@@ -7575,7 +7796,7 @@
             ambLastAccentIdx = -1;
             fadeOutActiveAccent();
           }
-          clearAmbientDetailTimer();
+          cancelRoomAccents();
           prefetchRoomAmbient(nextKey);
           if (!ctx) return;
           updateBusGains(true);
