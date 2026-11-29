@@ -732,7 +732,9 @@
       z-index: 35;
       max-width: min(350px, 86vw);
       padding: 10px 14px;
-      background: var(--cream);
+      background: rgba(255, 248, 231, 0.80);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       color: var(--ink);
       border: 3.5px solid var(--ink);
       border-radius: 18px;
@@ -783,7 +785,7 @@
       transform: translateX(-50%);
       border-width: 9px 7px 0 7px;
       border-style: solid;
-      border-color: var(--cream) transparent transparent transparent;
+      border-color: rgba(255, 248, 231, 0.80) transparent transparent transparent;
       z-index: 2;
     }
 
@@ -1070,7 +1072,9 @@
       display: none;
       padding: 10px 12px;
       padding-bottom: max(10px, env(safe-area-inset-bottom));
-      background: linear-gradient(180deg, #2d1f47 0%, #171024 100%);
+      background: linear-gradient(180deg, rgba(45, 31, 71, 0.86) 0%, rgba(23, 16, 36, 0.90) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border-top: 4px solid var(--ink);
       box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.65);
     }
@@ -1144,7 +1148,7 @@
     }
 
     .dlg-reply-box {
-      background: var(--cream);
+      background: rgba(255, 248, 231, 0.84);
       color: var(--ink);
       border: 3.5px solid var(--ink);
       border-radius: 15px;
@@ -1607,6 +1611,13 @@
       animation: introBubbleIn 0.38s cubic-bezier(0.22, 1.28, 0.36, 1) both;
     }
 
+    #intro-svg .intro-bubble rect,
+    #intro-svg .intro-bubble polygon,
+    #intro-svg .intro-bubble-delay rect,
+    #intro-svg .intro-bubble-delay polygon {
+      fill-opacity: 0.84;
+    }
+
     .intro-panel.active .intro-vortex-spin {
       animation: introSpinSlow 3.4s linear infinite;
       transform-origin: 500px 281px;
@@ -1799,7 +1810,9 @@
         padding: 12px 15px;
         border-radius: 18px;
         border: 3.5px solid var(--ink);
-        background: var(--cream);
+        background: rgba(255, 248, 231, 0.84);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
         color: var(--ink);
         box-shadow: 0 5px 0 var(--ink), 0 12px 24px rgba(0, 0, 0, 0.42);
         text-align: left;
@@ -1820,7 +1833,7 @@
       }
 
       .intro-mobile-speech.speaker-1926 {
-        background: #fef3c7;
+        background: rgba(254, 243, 199, 0.86);
       }
 
       .intro-mobile-speech-speaker {
@@ -1880,12 +1893,12 @@
         transform: translateX(-50%);
         border-width: 10px 7.5px 0 7.5px;
         border-style: solid;
-        border-color: var(--cream) transparent transparent transparent;
+        border-color: rgba(255, 248, 231, 0.84) transparent transparent transparent;
         z-index: 2;
       }
 
       #intro-speech-top.speaker-1926::before {
-        border-color: #fef3c7 transparent transparent transparent;
+        border-color: rgba(254, 243, 199, 0.86) transparent transparent transparent;
       }
 
       /* Comic tail pointing up from bottom speech card toward scene */
@@ -1908,12 +1921,12 @@
         transform: translateX(-50%);
         border-width: 0 7.5px 10px 7.5px;
         border-style: solid;
-        border-color: transparent transparent var(--cream) transparent;
+        border-color: transparent transparent rgba(255, 248, 231, 0.84) transparent;
         z-index: 2;
       }
 
       #intro-speech-bottom.speaker-1926::before {
-        border-color: transparent transparent #fef3c7 transparent;
+        border-color: transparent transparent rgba(254, 243, 199, 0.86) transparent;
       }
 
       .intro-footer {
@@ -2264,7 +2277,7 @@
       top: 50%;
       transform: translateY(-50%);
       border-width: 7px 0 7px 9px;
-      border-color: transparent transparent transparent var(--cream);
+      border-color: transparent transparent transparent rgba(255, 248, 231, 0.80);
     }
 
     #speech-bubble.tail-left::after {
@@ -2284,7 +2297,7 @@
       top: 50%;
       transform: translateY(-50%);
       border-width: 7px 9px 7px 0;
-      border-color: transparent var(--cream) transparent transparent;
+      border-color: transparent rgba(255, 248, 231, 0.80) transparent transparent;
     }
 
     /* ---- Feature B: Portrait-Mode Room Mini-Indicator ---- */
@@ -2496,6 +2509,226 @@
         animation: none;
         opacity: 0.95;
         transform: translate(-50%, -120%);
+      }
+    }
+    /* =====================================================================
+       QUICK TUTORIAL ARROW CUE OVERLAY
+       ===================================================================== */
+    #tutorial-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+
+    #tutorial-overlay.is-visible {
+      opacity: 1;
+    }
+
+    #tutorial-overlay.is-leaving {
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+
+    #tutorial-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    .tutorial-arrow-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      filter: drop-shadow(0 4px 0 rgba(23, 16, 36, 0.45));
+    }
+
+    #tutorial-overlay.is-visible .tutorial-arrow-group.mode-curve {
+      animation:
+        tutorialPopIn 300ms cubic-bezier(0.22, 1.35, 0.36, 1) both,
+        tutorialBreathe 1.45s ease-in-out 280ms infinite;
+    }
+
+    #tutorial-overlay.is-visible .tutorial-arrow-group.mode-bounce {
+      animation:
+        tutorialPopIn 280ms cubic-bezier(0.22, 1.35, 0.36, 1) both,
+        tutorialBounceUp 0.85s ease-in-out 240ms infinite;
+    }
+
+    .tutorial-flow-dash {
+      stroke-dasharray: 8 12;
+      animation: tutorialDashFlow 0.72s linear infinite;
+    }
+
+    .tutorial-start-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tutorialStartPulse 1.2s ease-out infinite;
+    }
+
+    .tutorial-tip-spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: tutorialSparkPulse 1.05s ease-in-out infinite;
+    }
+
+    #tutorial-pill {
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #fff8e7;
+      color: #171024;
+      border: 3.5px solid #171024;
+      box-shadow:
+        0 4px 0 #171024,
+        0 0 0 3px var(--tut-accent, #a3e635),
+        0 8px 18px rgba(23, 16, 36, 0.45);
+      font-family: var(--font-display, 'Impact', 'Arial Black', 'Trebuchet MS', sans-serif);
+      font-size: 0.84rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, opacity;
+    }
+
+    #tutorial-pill::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--tut-accent, #a3e635);
+      border: 2.2px solid #171024;
+      flex-shrink: 0;
+    }
+
+    #tutorial-overlay.is-visible #tutorial-pill {
+      animation:
+        tutorialPillIn 280ms cubic-bezier(0.2, 1.35, 0.35, 1) both,
+        tutorialPillBob 1.5s ease-in-out 280ms infinite;
+    }
+
+    @keyframes tutorialPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.84);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes tutorialBreathe {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-4px) scale(1.03);
+      }
+    }
+
+    @keyframes tutorialBounceUp {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      45% {
+        transform: translateY(-9px) scale(1.05);
+      }
+      70% {
+        transform: translateY(2px) scale(0.97);
+      }
+    }
+
+    @keyframes tutorialDashFlow {
+      from {
+        stroke-dashoffset: 20;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes tutorialStartPulse {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+    }
+
+    @keyframes tutorialSparkPulse {
+      0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.65;
+      }
+      50% {
+        transform: scale(1.22);
+        opacity: 1;
+      }
+    }
+
+    @keyframes tutorialPillIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.82) translateY(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes tutorialPillBob {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-3px);
+      }
+    }
+
+    @media (max-width: 520px) {
+      #tutorial-pill {
+        font-size: 0.76rem;
+        padding: 5px 11px;
+        border-width: 3px;
+      }
+    }
+
+    /* Reduced-Motion Graceful Fallback */
+    @media (prefers-reduced-motion: reduce) {
+      #tutorial-overlay {
+        transition: opacity 160ms ease;
+      }
+
+      #tutorial-overlay.is-leaving {
+        transition: opacity 160ms ease;
+      }
+
+      #tutorial-overlay.is-visible .tutorial-arrow-group.mode-curve,
+      #tutorial-overlay.is-visible .tutorial-arrow-group.mode-bounce,
+      #tutorial-overlay.is-visible #tutorial-pill,
+      .tutorial-flow-dash,
+      .tutorial-start-pulse,
+      .tutorial-tip-spark {
+        animation: none !important;
       }
     }
   </style>
@@ -6939,7 +7172,7 @@
       // Character rigs
       dom.rig1926.style.display = era === '1926' ? '' : 'none';
       dom.rig2026.style.display = era === '2026' ? '' : 'none';
-      dom.rescuedBarnaby.style.display = (roomKey === '2026-courtyard' && worldState.won) ? '' : 'none';
+      dom.rescuedBarnaby.style.display = 'none';
 
       // HUD buttons & badges
       dom.btnEra1926.classList.toggle('active', era === '1926');
@@ -6960,7 +7193,7 @@
 
       // --- 1926 COURTYARD PROPS ---
       document.getElementById('pump-rust-fx').style.display = f.pumpFixed ? 'none' : '';
-      document.getElementById('pump-water-fx').style.display = f.pumpFixed ? '' : 'none';
+      document.getElementById('pump-water-fx').style.display = (f.pumpFixed && f.waterOn) ? '' : 'none';
       document.getElementById('prop-grape-juice').style.display = f.juiceTaken ? 'none' : '';
       document.getElementById('sprout-1926').style.display = (f.acornPlanted && !f.treeGrown) ? '' : 'none';
       document.getElementById('sprout-watered-1926').style.display = f.treeGrown ? '' : 'none';
@@ -7182,7 +7415,8 @@
 
     function renderPeekTags() {
       dom.peekLayer.innerHTML = '';
-      const wrapRect = dom.stageWrap.getBoundingClientRect();
+      const containerEl = dom.peekLayer.offsetParent || dom.peekLayer.parentElement || dom.stageWrap;
+      const wrapRect = containerEl.getBoundingClientRect();
       const activeRoomEl = dom.rooms[getCurrentRoomKey()];
       if (!activeRoomEl) return;
 
@@ -7495,7 +7729,8 @@
 
     function positionSpeechBubble(anchorEl) {
       if (!anchorEl || !dom.stageWrap || !dom.speechBubble) return;
-      const stageRect = dom.stageWrap.getBoundingClientRect();
+      const containerEl = dom.speechBubble.offsetParent || dom.speechBubble.parentElement || dom.stageWrap;
+      const stageRect = containerEl.getBoundingClientRect();
       const rect = anchorEl.getBoundingClientRect();
       const rawBx = (rect.left + rect.width / 2) - stageRect.left;
       const rawBy = (rect.top - stageRect.top) - 8;
@@ -9741,22 +9976,14 @@
       worldState.won = true;
       worldState.finishElapsedSec = Math.max(0, Math.floor((Date.now() - worldState.startTime) / 1000));
       dismissSpeech();
-      dom.warpOverlay.classList.remove('active');
-      void dom.warpOverlay.offsetWidth;
-      dom.warpOverlay.classList.add('active');
-      SoundFX.warp();
-      spawnBurstEffect(565, 410, '2026');
       syncVisuals();
-      if (typeof preloadCutsceneAudio === 'function') preloadCutsceneAudio('finale');
 
-      setTimeout(() => {
-        if (typeof startFinaleCutscene === 'function') {
-          startFinaleCutscene();
-        } else {
-          SoundFX.victory();
-          showVictoryModal();
-        }
-      }, 680);
+      if (typeof startFinaleCutscene === 'function') {
+        startFinaleCutscene();
+      } else {
+        SoundFX.victory();
+        showVictoryModal();
+      }
     }
 
     function giveHint() {
@@ -11197,6 +11424,836 @@
 
     initDialogueSheetEvents();
     window.addEventListener('load', () => startNewGame({ silentIntro: true }));
+
+    // =====================================================================
+    // 12. QUICK TUTORIAL ARROW CUE SYSTEM
+    // =====================================================================
+    (function initQuickTutorialSystem() {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const EVAL_DEBOUNCE_MS = 420;
+      const AUTO_DISMISS_MS = 3800;
+      const PILL_VIEWPORT_PAD = 12;
+
+      const FLUSH_ITEMS = {
+        '2026': new Set([
+          'mega_acorn',
+          'wrench',
+          'vinegar',
+          'dry_marker',
+          'marker',
+          'valve_wheel',
+          'sky_squeegee',
+          'solar_mirror',
+          'turbo_coal'
+        ]),
+        '1926': new Set([
+          'copper_coil',
+          'punch_card',
+          'battery',
+          'flux_prism',
+          'chronon_crystal'
+        ])
+      };
+
+      const USE_RULES = [
+        { item: 'mega_acorn', hotspot: 'dirt_patch', when: (f) => !f.acornPlanted },
+        { item: 'wrench', hotspot: 'water_pump', when: (f) => !f.pumpFixed },
+        { item: 'spiked_juice', hotspot: 'wall_brick_1926', when: (f) => !f.juiceHidden },
+        { item: 'vinegar', hotspot: 'shed_locker', when: (f) => !f.shedUnlocked },
+        { item: 'marker', hotspot: 'drafting_table', when: (f) => !f.blueprintDrawn },
+        { item: 'seal', hotspot: 'drafting_table', when: (f) => f.blueprintDrawn && !f.blueprintApproved },
+        { item: 'solar_mirror', hotspot: 'brass_telescope', when: (f) => !f.mirrorMounted },
+        { item: 'sky_squeegee', hotspot: 'attic_skylight', when: (f) => !f.skylightClean },
+        { item: 'turbo_coal', hotspot: 'basement_boiler', when: (f) => !f.boilerLit },
+        { item: 'valve_wheel', hotspot: 'water_main_valve', when: (f) => !f.waterOn },
+        { item: 'punch_card', hotspot: 'archive_server', when: (f) => !f.archiveRestored },
+        { item: 'battery', hotspot: 'stabilizer', when: (f) => !f.batteryInstalled },
+        { item: 'copper_coil', hotspot: 'stabilizer', when: (f) => !f.coilInstalled },
+        { item: 'flux_prism', hotspot: 'stabilizer', when: (f) => !f.prismInstalled },
+        { item: 'chronon_crystal', hotspot: 'stabilizer', when: (f) => !f.crystalInstalled }
+      ];
+
+      let evalTimer = null;
+      let autoHideTimer = null;
+      let cleanupTimer = null;
+      let activeCueKey = null;
+      let overlayEl = null;
+      let svgEl = null;
+      let pillEl = null;
+
+      function createTutorialState() {
+        return {
+          shown: { flush: false, switch: false, combine: false, use: false },
+          done: { flush: false, switch: false, combine: false, use: false }
+        };
+      }
+
+      function ensureTutorialState() {
+        if (typeof worldState === 'undefined' || !worldState) return null;
+        if (!worldState.tutorials || !worldState.tutorials.shown || !worldState.tutorials.done) {
+          worldState.tutorials = createTutorialState();
+        }
+        return worldState.tutorials;
+      }
+
+      function markTutorialDone(key) {
+        const tut = ensureTutorialState();
+        if (!tut) return;
+        tut.done[key] = true;
+      }
+
+      function escapeAttr(val) {
+        if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') {
+          return CSS.escape(val);
+        }
+        return String(val).replace(/["\\]/g, '\\$&');
+      }
+
+      function svgElCreate(tag, attrs) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            node.setAttribute(k, String(v));
+          }
+        }
+        return node;
+      }
+
+      function ensureOverlay() {
+        if (overlayEl && overlayEl.isConnected) return overlayEl;
+        if (!document.body) return null;
+
+        overlayEl = document.createElement('div');
+        overlayEl.id = 'tutorial-overlay';
+        overlayEl.setAttribute('aria-hidden', 'true');
+
+        svgEl = svgElCreate('svg', { id: 'tutorial-svg' });
+        pillEl = document.createElement('div');
+        pillEl.id = 'tutorial-pill';
+
+        overlayEl.appendChild(svgEl);
+        overlayEl.appendChild(pillEl);
+        document.body.appendChild(overlayEl);
+        return overlayEl;
+      }
+
+      function cancelEvalTimer() {
+        if (evalTimer !== null) {
+          clearTimeout(evalTimer);
+          evalTimer = null;
+        }
+      }
+
+      function dismissTutorialCue(immediate = false) {
+        if (autoHideTimer !== null) {
+          clearTimeout(autoHideTimer);
+          autoHideTimer = null;
+        }
+        if (cleanupTimer !== null) {
+          clearTimeout(cleanupTimer);
+          cleanupTimer = null;
+        }
+        activeCueKey = null;
+
+        if (!overlayEl) return;
+        overlayEl.classList.remove('is-visible');
+
+        if (immediate) {
+          overlayEl.classList.remove('is-leaving');
+          if (svgEl) svgEl.innerHTML = '';
+          if (pillEl) pillEl.textContent = '';
+          return;
+        }
+
+        overlayEl.classList.add('is-leaving');
+        cleanupTimer = setTimeout(() => {
+          cleanupTimer = null;
+          if (!activeCueKey && overlayEl) {
+            overlayEl.classList.remove('is-leaving');
+            if (svgEl) svgEl.innerHTML = '';
+            if (pillEl) pillEl.textContent = '';
+          }
+        }, 280);
+      }
+
+      function canShowTutorials() {
+        if (typeof worldState === 'undefined' || !worldState) return false;
+        if (worldState.won) return false;
+        if (typeof introActive !== 'undefined' && introActive) return false;
+        if (typeof dialogueState !== 'undefined' && dialogueState && dialogueState.active) return false;
+        if (typeof dragState !== 'undefined' && dragState) return false;
+
+        const titleEl = (typeof dom !== 'undefined' && dom.titleScreen) || document.getElementById('title-screen');
+        if (titleEl && titleEl.classList.contains('show')) return false;
+
+        const introEl = (typeof dom !== 'undefined' && dom.introCutscene) || document.getElementById('intro-cutscene');
+        if (introEl && introEl.classList.contains('show')) return false;
+
+        const victoryEl = (typeof dom !== 'undefined' && dom.victoryModal) || document.getElementById('victory-modal');
+        if (victoryEl && victoryEl.classList.contains('show')) return false;
+
+        const wipeEl = (typeof dom !== 'undefined' && dom.roomWipe) || document.getElementById('room-wipe');
+        if (wipeEl && wipeEl.classList.contains('active')) return false;
+
+        return true;
+      }
+
+      function getVisibleSlotRect(itemId) {
+        const container = (typeof dom !== 'undefined' && dom.invContainer) || document.getElementById('inventory-items');
+        if (!container) return null;
+        const slot = container.querySelector(`.inv-slot[data-item-id="${escapeAttr(itemId)}"]`);
+        if (!slot) return null;
+
+        const r = slot.getBoundingClientRect();
+        if (!r || r.width <= 0 || r.height <= 0) return null;
+
+        const cRect = container.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        if (cx < cRect.left + 4 || cx > cRect.right - 4) return null;
+        if (cy < 0 || cy > window.innerHeight) return null;
+
+        return { x: cx, y: cy, rect: r };
+      }
+
+      function getVisibleHotspotRect(hotspotId) {
+        if (typeof getCurrentRoomKey !== 'function') return null;
+        const roomKey = getCurrentRoomKey();
+        const roomEl = (typeof dom !== 'undefined' && dom.rooms && dom.rooms[roomKey]) || document.getElementById(`room-${roomKey}`);
+        if (!roomEl || roomEl.style.display === 'none') return null;
+
+        const hs = roomEl.querySelector(`.hotspot[data-hotspot="${escapeAttr(hotspotId)}"]`);
+        if (!hs || hs.style.display === 'none') return null;
+
+        const r = hs.getBoundingClientRect();
+        if (!r || r.width <= 0 || r.height <= 0) return null;
+
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+
+        const stageWrap = (typeof dom !== 'undefined' && dom.stageWrap) || document.getElementById('stage-wrap');
+        const stageRect = stageWrap ? stageWrap.getBoundingClientRect() : null;
+        const minX = stageRect ? Math.max(8, stageRect.left + 12) : 12;
+        const maxX = stageRect ? Math.min(window.innerWidth - 8, stageRect.right - 12) : window.innerWidth - 12;
+        const minY = stageRect ? Math.max(8, stageRect.top + 12) : 12;
+        const maxY = stageRect ? Math.min(window.innerHeight - 8, stageRect.bottom - 12) : window.innerHeight - 12;
+
+        if (cx < minX || cx > maxX || cy < minY || cy > maxY) return null;
+        return { x: cx, y: cy, rect: r };
+      }
+
+      function getPortraitBtn(era) {
+        if (era === '1926') {
+          return (typeof dom !== 'undefined' && dom.btnEra1926) || document.getElementById('btn-era-1926');
+        }
+        return (typeof dom !== 'undefined' && dom.btnEra2026) || document.getElementById('btn-era-2026');
+      }
+
+      function findCombineCue() {
+        if (typeof COMBINE_RECIPES === 'undefined' || !Array.isArray(COMBINE_RECIPES)) return null;
+        const inv = worldState.inventories[worldState.activeEra] || [];
+        for (const recipe of COMBINE_RECIPES) {
+          if (inv.includes(recipe.a) && inv.includes(recipe.b)) {
+            const slotA = getVisibleSlotRect(recipe.a);
+            const slotB = getVisibleSlotRect(recipe.b);
+            if (!slotA || !slotB) continue;
+            const left = slotA.x <= slotB.x ? slotA : slotB;
+            const right = slotA.x <= slotB.x ? slotB : slotA;
+            return {
+              key: 'combine',
+              mode: 'curve',
+              accent: '#a3e635',
+              caption: 'Drag to combine!',
+              from: { x: left.x, y: left.rect.top + left.rect.height * 0.32 },
+              to: { x: right.x, y: right.rect.top + right.rect.height * 0.32 },
+              curveStyle: 'combine-arc'
+            };
+          }
+        }
+        return null;
+      }
+
+      function findUseCue() {
+        const era = worldState.activeEra;
+        const inv = worldState.inventories[era] || [];
+        const flags = worldState.flags || {};
+
+        for (const rule of USE_RULES) {
+          if (!inv.includes(rule.item)) continue;
+          if (typeof rule.when === 'function' && !rule.when(flags)) continue;
+          const hs = getVisibleHotspotRect(rule.hotspot);
+          if (!hs) continue;
+          const slot = getVisibleSlotRect(rule.item);
+          if (!slot) continue;
+
+          return {
+            key: 'use',
+            mode: 'curve',
+            accent: '#a3e635',
+            caption: 'Drag into scene!',
+            from: { x: slot.x, y: slot.y },
+            to: { x: hs.x, y: hs.y },
+            curveStyle: 'sweep'
+          };
+        }
+        return null;
+      }
+
+      function findSwitchCue() {
+        if (worldState.eraSwitches > 0) return null;
+        const activeEra = worldState.activeEra;
+        const otherEra = activeEra === '1926' ? '2026' : '1926';
+        const otherInv = worldState.inventories[otherEra] || [];
+        if (otherInv.length === 0) return null;
+
+        const targetBtn = getPortraitBtn(otherEra);
+        if (!targetBtn) return null;
+        const r = targetBtn.getBoundingClientRect();
+        if (!r || r.width <= 0 || r.height <= 0) return null;
+
+        return {
+          key: 'switch',
+          mode: 'bounce',
+          accent: otherEra === '1926' ? '#fbbf24' : '#22d3ee',
+          caption: 'Tap to switch era!',
+          targetRect: r
+        };
+      }
+
+      function findFlushCue() {
+        const activeEra = worldState.activeEra;
+        const otherEra = activeEra === '1926' ? '2026' : '1926';
+        const activeInv = worldState.inventories[activeEra] || [];
+        const otherInv = worldState.inventories[otherEra] || [];
+        const flushSet = FLUSH_ITEMS[activeEra];
+
+        const recipes = (typeof COMBINE_RECIPES !== 'undefined' && Array.isArray(COMBINE_RECIPES))
+          ? COMBINE_RECIPES
+          : [];
+
+        let matchItem = null;
+        for (const itemId of activeInv) {
+          const isDirectFlush = flushSet && flushSet.has(itemId);
+          const hasPartnerInOtherEra = recipes.some(
+            (r) =>
+              (r.a === itemId && otherInv.includes(r.b)) ||
+              (r.b === itemId && otherInv.includes(r.a))
+          );
+          if (isDirectFlush || hasPartnerInOtherEra) {
+            const slot = getVisibleSlotRect(itemId);
+            if (slot) {
+              matchItem = { itemId, slot };
+              break;
+            }
+          }
+        }
+        if (!matchItem) return null;
+
+        const targetBtn = getPortraitBtn(otherEra);
+        if (!targetBtn) return null;
+        const btnRect = targetBtn.getBoundingClientRect();
+        if (!btnRect || btnRect.width <= 0 || btnRect.height <= 0) return null;
+
+        return {
+          key: 'flush',
+          mode: 'curve',
+          accent: otherEra === '1926' ? '#fbbf24' : '#22d3ee',
+          caption: 'Drag to flush!',
+          from: { x: matchItem.slot.x, y: matchItem.slot.y },
+          to: { x: btnRect.left + btnRect.width / 2, y: btnRect.bottom + 10 },
+          curveStyle: 'sweep'
+        };
+      }
+
+      function quadPoint(p0, ctrl, p1, t) {
+        const inv = 1 - t;
+        return {
+          x: inv * inv * p0.x + 2 * inv * t * ctrl.x + t * t * p1.x,
+          y: inv * inv * p0.y + 2 * inv * t * ctrl.y + t * t * p1.y
+        };
+      }
+
+      function buildArrowheadPoints(tipX, tipY, ux, uy, headLen, headHalfW) {
+        const baseX = tipX - ux * headLen;
+        const baseY = tipY - uy * headLen;
+        const px = -uy;
+        const py = ux;
+        const leftX = baseX + px * headHalfW;
+        const leftY = baseY + py * headHalfW;
+        const rightX = baseX - px * headHalfW;
+        const rightY = baseY - py * headHalfW;
+        const notchX = tipX - ux * (headLen * 0.72);
+        const notchY = tipY - uy * (headLen * 0.72);
+        return `${tipX.toFixed(1)},${tipY.toFixed(1)} ${leftX.toFixed(1)},${leftY.toFixed(1)} ${notchX.toFixed(1)},${notchY.toFixed(1)} ${rightX.toFixed(1)},${rightY.toFixed(1)}`;
+      }
+
+      function positionPillClamped(anchorX, anchorY) {
+        if (!pillEl) return;
+        pillEl.style.left = '0px';
+        pillEl.style.top = '0px';
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const rect = pillEl.getBoundingClientRect();
+        const w = rect.width || 160;
+        const h = rect.height || 34;
+
+        const left = Math.max(PILL_VIEWPORT_PAD, Math.min(vw - w - PILL_VIEWPORT_PAD, anchorX - w / 2));
+        const top = Math.max(PILL_VIEWPORT_PAD, Math.min(vh - h - PILL_VIEWPORT_PAD, anchorY - h / 2));
+
+        pillEl.style.left = `${left.toFixed(1)}px`;
+        pillEl.style.top = `${top.toFixed(1)}px`;
+      }
+
+      function renderCurvedCue(cue) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        svgEl.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+        svgEl.innerHTML = '';
+
+        const p0 = cue.from;
+        const p1 = cue.to;
+        const dx = p1.x - p0.x;
+        const dy = p1.y - p0.y;
+        const dist = Math.max(1, Math.hypot(dx, dy));
+
+        let ctrl;
+        if (cue.curveStyle === 'combine-arc') {
+          const arcLift = Math.min(82, Math.max(48, Math.abs(dx) * 0.44));
+          ctrl = {
+            x: (p0.x + p1.x) / 2,
+            y: Math.max(44, Math.min(p0.y, p1.y) - arcLift)
+          };
+        } else {
+          const mx = (p0.x + p1.x) / 2;
+          const my = (p0.y + p1.y) / 2;
+          const nx = -dy / dist;
+          const ny = dx / dist;
+          const bulge = Math.min(96, Math.max(38, dist * 0.2));
+
+          const optA = { x: mx + nx * bulge, y: my + ny * bulge };
+          const optB = { x: mx - nx * bulge, y: my - ny * bulge };
+          const centerDistA = Math.abs(optA.x - vw * 0.5);
+          const centerDistB = Math.abs(optB.x - vw * 0.5);
+          const chosen = centerDistA <= centerDistB ? optA : optB;
+
+          ctrl = {
+            x: Math.max(30, Math.min(vw - 30, chosen.x)),
+            y: Math.max(30, Math.min(vh - 30, chosen.y))
+          };
+        }
+
+        // Tangent at endpoint (t = 1)
+        const tx = p1.x - ctrl.x;
+        const ty = p1.y - ctrl.y;
+        const tLen = Math.max(1, Math.hypot(tx, ty));
+        const ux = tx / tLen;
+        const uy = ty / tLen;
+
+        const headLen = 22;
+        const headHalfW = 13.5;
+        const shaftEndX = p1.x - ux * (headLen * 0.62);
+        const shaftEndY = p1.y - uy * (headLen * 0.62);
+
+        const shaftD = `M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} Q ${ctrl.x.toFixed(1)} ${ctrl.y.toFixed(1)} ${shaftEndX.toFixed(1)} ${shaftEndY.toFixed(1)}`;
+        const headPts = buildArrowheadPoints(p1.x, p1.y, ux, uy, headLen, headHalfW);
+
+        const g = svgElCreate('g', { class: 'tutorial-arrow-group mode-curve' });
+
+        // Soft pulsing ring at drag start point
+        g.appendChild(svgElCreate('circle', {
+          cx: p0.x.toFixed(1),
+          cy: p0.y.toFixed(1),
+          r: '9',
+          fill: 'none',
+          stroke: cue.accent,
+          'stroke-width': '3.5',
+          class: 'tutorial-start-pulse'
+        }));
+
+        // Pass 1: Unified thick #171024 comic ink silhouette
+        g.appendChild(svgElCreate('circle', {
+          cx: p0.x.toFixed(1),
+          cy: p0.y.toFixed(1),
+          r: '8.5',
+          fill: '#171024'
+        }));
+        g.appendChild(svgElCreate('path', {
+          d: shaftD,
+          fill: 'none',
+          stroke: '#171024',
+          'stroke-width': '15',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round'
+        }));
+        g.appendChild(svgElCreate('polygon', {
+          points: headPts,
+          fill: '#171024',
+          stroke: '#171024',
+          'stroke-width': '7.5',
+          'stroke-linejoin': 'round'
+        }));
+
+        // Pass 2: Bright cartoon accent fill
+        g.appendChild(svgElCreate('circle', {
+          cx: p0.x.toFixed(1),
+          cy: p0.y.toFixed(1),
+          r: '5',
+          fill: cue.accent
+        }));
+        g.appendChild(svgElCreate('path', {
+          d: shaftD,
+          fill: 'none',
+          stroke: cue.accent,
+          'stroke-width': '8',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round'
+        }));
+        g.appendChild(svgElCreate('polygon', {
+          points: headPts,
+          fill: cue.accent,
+          stroke: 'none'
+        }));
+
+        // Pass 3: Animated flow dashes + start highlight dot
+        g.appendChild(svgElCreate('path', {
+          d: shaftD,
+          fill: 'none',
+          stroke: '#fff8e7',
+          'stroke-width': '2.6',
+          'stroke-linecap': 'round',
+          opacity: '0.88',
+          class: 'tutorial-flow-dash'
+        }));
+        g.appendChild(svgElCreate('circle', {
+          cx: p0.x.toFixed(1),
+          cy: p0.y.toFixed(1),
+          r: '2.2',
+          fill: '#fff8e7'
+        }));
+
+        svgEl.appendChild(g);
+
+        // Compute caption pill anchor near curve midpoint / apex
+        const mid = quadPoint(p0, ctrl, p1, 0.5);
+        let pillX = mid.x;
+        let pillY = mid.y;
+        if (cue.curveStyle === 'combine-arc') {
+          pillY = mid.y - 26;
+        } else {
+          // Offset slightly away from the shaft center toward screen center or above
+          const offsetSide = mid.x < vw * 0.5 ? 24 : -24;
+          pillX = mid.x + offsetSide;
+          pillY = mid.y - 22;
+        }
+        positionPillClamped(pillX, pillY);
+      }
+
+      function renderBounceCue(cue) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        svgEl.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+        svgEl.innerHTML = '';
+
+        const r = cue.targetRect;
+        const cx = r.left + r.width / 2;
+        const tipY = r.bottom + 8;
+        const tailY = tipY + 42;
+        const shaftTopY = tipY + 14;
+
+        const headPts = buildArrowheadPoints(cx, tipY, 0, -1, 22, 14.5);
+        const shaftD = `M ${cx.toFixed(1)} ${tailY.toFixed(1)} L ${cx.toFixed(1)} ${shaftTopY.toFixed(1)}`;
+
+        const g = svgElCreate('g', { class: 'tutorial-arrow-group mode-bounce' });
+
+        // Little comic sparkle ticks beside arrow tip
+        const sparkLeft = svgElCreate('line', {
+          x1: (cx - 22).toFixed(1),
+          y1: (tipY + 6).toFixed(1),
+          x2: (cx - 16).toFixed(1),
+          y2: (tipY + 10).toFixed(1),
+          stroke: '#fff8e7',
+          'stroke-width': '3',
+          'stroke-linecap': 'round',
+          class: 'tutorial-tip-spark'
+        });
+        const sparkRight = svgElCreate('line', {
+          x1: (cx + 22).toFixed(1),
+          y1: (tipY + 6).toFixed(1),
+          x2: (cx + 16).toFixed(1),
+          y2: (tipY + 10).toFixed(1),
+          stroke: '#fff8e7',
+          'stroke-width': '3',
+          'stroke-linecap': 'round',
+          class: 'tutorial-tip-spark'
+        });
+        g.appendChild(sparkLeft);
+        g.appendChild(sparkRight);
+
+        // Pass 1: Thick #171024 ink outline
+        g.appendChild(svgElCreate('path', {
+          d: shaftD,
+          fill: 'none',
+          stroke: '#171024',
+          'stroke-width': '16',
+          'stroke-linecap': 'round'
+        }));
+        g.appendChild(svgElCreate('polygon', {
+          points: headPts,
+          fill: '#171024',
+          stroke: '#171024',
+          'stroke-width': '7.5',
+          'stroke-linejoin': 'round'
+        }));
+
+        // Pass 2: Bright accent fill
+        g.appendChild(svgElCreate('path', {
+          d: shaftD,
+          fill: 'none',
+          stroke: cue.accent,
+          'stroke-width': '9',
+          'stroke-linecap': 'round'
+        }));
+        g.appendChild(svgElCreate('polygon', {
+          points: headPts,
+          fill: cue.accent,
+          stroke: 'none'
+        }));
+
+        // Pass 3: Inner specular highlight streak
+        g.appendChild(svgElCreate('line', {
+          x1: (cx - 2.2).toFixed(1),
+          y1: (tailY - 4).toFixed(1),
+          x2: (cx - 2.2).toFixed(1),
+          y2: (shaftTopY + 3).toFixed(1),
+          stroke: '#fff8e7',
+          'stroke-width': '2.4',
+          'stroke-linecap': 'round',
+          opacity: '0.85'
+        }));
+
+        svgEl.appendChild(g);
+
+        positionPillClamped(cx, tailY + 26);
+      }
+
+      function showCue(cue) {
+        const tut = ensureTutorialState();
+        if (!tut) return;
+        const overlay = ensureOverlay();
+        if (!overlay || !svgEl || !pillEl) return;
+
+        dismissTutorialCue(true);
+
+        tut.shown[cue.key] = true;
+        activeCueKey = cue.key;
+
+        pillEl.style.setProperty('--tut-accent', cue.accent);
+        pillEl.textContent = cue.caption;
+        overlay.classList.remove('is-leaving');
+
+        if (cue.mode === 'bounce') {
+          renderBounceCue(cue);
+        } else {
+          renderCurvedCue(cue);
+        }
+
+        // Trigger CSS entrance animation cleanly
+        void overlay.offsetWidth;
+        overlay.classList.add('is-visible');
+
+        autoHideTimer = setTimeout(() => {
+          dismissTutorialCue(false);
+        }, AUTO_DISMISS_MS);
+      }
+
+      function evaluateTutorialCues() {
+        evalTimer = null;
+        if (!canShowTutorials()) return;
+        if (activeCueKey) return;
+
+        const tut = ensureTutorialState();
+        if (!tut) return;
+
+        // Priority order: combine -> use -> switch -> flush
+        const checks = [
+          { key: 'combine', finder: findCombineCue },
+          { key: 'use', finder: findUseCue },
+          { key: 'switch', finder: findSwitchCue },
+          { key: 'flush', finder: findFlushCue }
+        ];
+
+        for (const { key, finder } of checks) {
+          if (tut.shown[key] || tut.done[key]) continue;
+          const cue = finder();
+          if (cue) {
+            showCue(cue);
+            return;
+          }
+        }
+      }
+
+      function scheduleTutorialEval(delayMs = EVAL_DEBOUNCE_MS) {
+        cancelEvalTimer();
+        evalTimer = setTimeout(evaluateTutorialCues, delayMs);
+      }
+
+      function snapshotFlags(flags) {
+        if (!flags) return {};
+        return Object.assign({}, flags);
+      }
+
+      function didFlagsChange(before, after) {
+        if (!before || !after) return false;
+        const keys = Object.keys(after);
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          if (before[k] !== after[k]) return true;
+        }
+        return false;
+      }
+
+      // ---- Non-invasive Function Wrappers ----
+      if (typeof syncVisuals === 'function') {
+        const origSyncVisuals = syncVisuals;
+        syncVisuals = function wrappedSyncVisuals() {
+          const ret = origSyncVisuals.apply(this, arguments);
+          scheduleTutorialEval(EVAL_DEBOUNCE_MS);
+          return ret;
+        };
+      }
+
+      if (typeof flushItemAcrossTime === 'function') {
+        const origFlushItemAcrossTime = flushItemAcrossTime;
+        flushItemAcrossTime = function wrappedFlushItemAcrossTime() {
+          markTutorialDone('flush');
+          dismissTutorialCue(true);
+          const ret = origFlushItemAcrossTime.apply(this, arguments);
+          // Let the Chrono-Chute orb land on the target portrait before showing switch cue
+          scheduleTutorialEval(540);
+          return ret;
+        };
+      }
+
+      if (typeof switchEra === 'function') {
+        const origSwitchEra = switchEra;
+        switchEra = function wrappedSwitchEra() {
+          const prevEra = (typeof worldState !== 'undefined' && worldState) ? worldState.activeEra : null;
+          const ret = origSwitchEra.apply(this, arguments);
+          const nextEra = (typeof worldState !== 'undefined' && worldState) ? worldState.activeEra : null;
+          if (prevEra && nextEra && prevEra !== nextEra) {
+            markTutorialDone('switch');
+            dismissTutorialCue(true);
+            scheduleTutorialEval(480);
+          }
+          return ret;
+        };
+      }
+
+      if (typeof handleCombineItems === 'function') {
+        const origHandleCombineItems = handleCombineItems;
+        handleCombineItems = function wrappedHandleCombineItems() {
+          const ret = origHandleCombineItems.apply(this, arguments);
+          if (ret === true) {
+            markTutorialDone('combine');
+            dismissTutorialCue(true);
+            scheduleTutorialEval(EVAL_DEBOUNCE_MS);
+          }
+          return ret;
+        };
+      }
+
+      if (typeof handleUseItem === 'function') {
+        const origHandleUseItem = handleUseItem;
+        handleUseItem = function wrappedHandleUseItem(itemId) {
+          const hasState = typeof worldState !== 'undefined' && worldState;
+          const era = hasState ? worldState.activeEra : null;
+          const beforeInv1926 = hasState ? worldState.inventories['1926'].length : 0;
+          const beforeInv2026 = hasState ? worldState.inventories['2026'].length : 0;
+          const hadItemBefore = hasState && era ? worldState.inventories[era].includes(itemId) : false;
+          const beforeFlags = hasState ? snapshotFlags(worldState.flags) : null;
+
+          const ret = origHandleUseItem.apply(this, arguments);
+
+          if (hasState) {
+            const afterInv1926 = worldState.inventories['1926'].length;
+            const afterInv2026 = worldState.inventories['2026'].length;
+            const hasItemAfter = era ? worldState.inventories[era].includes(itemId) : false;
+            const totalDecreased = (afterInv1926 + afterInv2026) < (beforeInv1926 + beforeInv2026);
+            const itemConsumed = hadItemBefore && !hasItemAfter;
+            const flagsChanged = didFlagsChange(beforeFlags, worldState.flags);
+
+            if (totalDecreased || itemConsumed || flagsChanged) {
+              markTutorialDone('use');
+              dismissTutorialCue(true);
+              scheduleTutorialEval(EVAL_DEBOUNCE_MS);
+            }
+          }
+          return ret;
+        };
+      }
+
+      if (typeof startNewGame === 'function') {
+        const origStartNewGame = startNewGame;
+        startNewGame = function wrappedStartNewGame() {
+          cancelEvalTimer();
+          dismissTutorialCue(true);
+          const ret = origStartNewGame.apply(this, arguments);
+          if (typeof worldState !== 'undefined' && worldState) {
+            worldState.tutorials = createTutorialState();
+          }
+          return ret;
+        };
+      }
+
+      if (typeof finishIntro === 'function') {
+        const origFinishIntro = finishIntro;
+        finishIntro = function wrappedFinishIntro() {
+          const ret = origFinishIntro.apply(this, arguments);
+          scheduleTutorialEval(EVAL_DEBOUNCE_MS);
+          return ret;
+        };
+      }
+
+      if (typeof openDialogue === 'function') {
+        const origOpenDialogue = openDialogue;
+        openDialogue = function wrappedOpenDialogue() {
+          cancelEvalTimer();
+          dismissTutorialCue(true);
+          return origOpenDialogue.apply(this, arguments);
+        };
+      }
+
+      if (typeof closeDialogue === 'function') {
+        const origCloseDialogue = closeDialogue;
+        closeDialogue = function wrappedCloseDialogue() {
+          const ret = origCloseDialogue.apply(this, arguments);
+          scheduleTutorialEval(EVAL_DEBOUNCE_MS);
+          return ret;
+        };
+      }
+
+      if (typeof startCutscene === 'function') {
+        const origStartCutscene = startCutscene;
+        startCutscene = function wrappedStartCutscene() {
+          cancelEvalTimer();
+          dismissTutorialCue(true);
+          return origStartCutscene.apply(this, arguments);
+        };
+      }
+
+      // Dismiss immediately on any pointerdown or viewport resize
+      document.addEventListener('pointerdown', () => {
+        if (activeCueKey) {
+          dismissTutorialCue(true);
+        }
+      }, { capture: true, passive: true });
+
+      window.addEventListener('resize', () => {
+        if (activeCueKey) {
+          dismissTutorialCue(true);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
