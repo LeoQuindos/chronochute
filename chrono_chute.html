@@ -1300,7 +1300,14 @@
       opacity: 0.78;
     }
 
-    .play-again-btn {
+    .victory-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .play-again-btn,
+    .replay-finale-btn {
       width: 100%;
       padding: 12px 18px;
       background: linear-gradient(180deg, #84cc16, #65a30d);
@@ -1315,7 +1322,16 @@
       transition: transform 0.12s ease;
     }
 
-    .play-again-btn:active {
+    .replay-finale-btn {
+      padding: 10px 16px;
+      background: #fef3c7;
+      font-size: 1.05rem;
+      letter-spacing: 0.9px;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .play-again-btn:active,
+    .replay-finale-btn:active {
       transform: translateY(3px);
       box-shadow: 0 2px 0 var(--ink);
     }
@@ -1826,6 +1842,10 @@
 
       .intro-mobile-speech.speaker-owl .intro-mobile-speech-speaker {
         color: #92400e;
+      }
+
+      .intro-mobile-speech.speaker-holo .intro-mobile-speech-speaker {
+        color: #0f766e;
       }
 
       .intro-mobile-speech-text {
@@ -4559,7 +4579,10 @@
           <div class="stat-lbl">Room Visits</div>
         </div>
       </div>
-      <button class="play-again-btn" id="btn-play-again">PLAY AGAIN!</button>
+      <div class="victory-actions">
+        <button class="play-again-btn" id="btn-play-again">PLAY AGAIN!</button>
+        <button type="button" class="replay-finale-btn" id="btn-replay-finale">REPLAY FINALE 🎬</button>
+      </div>
     </div>
   </div>
 
@@ -5274,6 +5297,441 @@
             <text x="355" y="106" font-family="Trebuchet MS, sans-serif" font-weight="900" font-size="17" fill="#6d28d9">VERA (2026):</text>
             <text x="355" y="132" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="18" fill="#171024">"Good news: the Chrono-Chute still links our eras! Drag items</text>
             <text x="355" y="156" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="18" fill="#171024">to flush tools across time—find 4 parts to bring Barnaby home!"</text>
+          </g>
+        </g>
+
+        <!-- FINALE PANEL 0: CENTURY RESCUE BEAM (1926 -> WARP) -->
+        <g id="finale-panel-0" class="intro-panel">
+          <rect width="1000" height="562.5" fill="url(#introBg1926)"/>
+          <!-- Skewed 1926 Workshop Window & Clockwork Gears -->
+          <polygon points="62,74 268,64 260,224 70,234" fill="#fde68a" stroke="#171024" stroke-width="5"/>
+          <line x1="165" y1="69" x2="165" y2="229" stroke="#171024" stroke-width="4"/>
+          <line x1="66" y1="150" x2="264" y2="142" stroke="#171024" stroke-width="4"/>
+          <g class="intro-vortex-spin" transform="translate(65, 310)">
+            <circle cx="0" cy="0" r="34" fill="#b45309" stroke="#171024" stroke-width="4"/>
+            <circle cx="0" cy="0" r="12" fill="#78350f" stroke="#171024" stroke-width="3"/>
+          </g>
+          <!-- 1926 Floor Planks -->
+          <polygon points="0,404 1000,392 1000,562.5 0,562.5" fill="#92400e" stroke="#171024" stroke-width="5"/>
+          <line x1="0" y1="466" x2="1000" y2="456" stroke="#451a03" stroke-width="3" opacity="0.45"/>
+          <line x1="0" y1="522" x2="1000" y2="514" stroke="#451a03" stroke-width="3" opacity="0.45"/>
+
+          <!-- Swirling 2026 Rescue Portal & Extraction Beam -->
+          <polygon points="410,95 615,95 570,478 245,478" fill="#22d3ee" opacity="0.24"/>
+          <polygon points="455,95 575,95 520,478 300,478" fill="#a3e635" opacity="0.22"/>
+          <g transform="translate(515, 102)">
+            <g class="intro-vortex-spin">
+              <ellipse cx="0" cy="0" rx="115" ry="42" fill="#1e1b4b" stroke="#171024" stroke-width="5"/>
+              <ellipse cx="0" cy="0" rx="92" ry="32" fill="none" stroke="#22d3ee" stroke-width="7" stroke-dasharray="28 14"/>
+              <ellipse cx="0" cy="0" rx="64" ry="21" fill="none" stroke="#a3e635" stroke-width="6" stroke-dasharray="20 12"/>
+              <ellipse cx="0" cy="0" rx="34" ry="11" fill="#ffffff" opacity="0.9"/>
+            </g>
+          </g>
+          <!-- Upward Speed Lines & Sparks -->
+          <g stroke="#a5f3fc" stroke-width="4" stroke-linecap="round" opacity="0.78">
+            <line x1="305" y1="418" x2="365" y2="232" stroke-dasharray="24 14"/>
+            <line x1="518" y1="428" x2="544" y2="210" stroke-dasharray="20 16"/>
+            <line x1="415" y1="460" x2="462" y2="175" stroke="#a3e635" stroke-dasharray="18 14"/>
+          </g>
+
+          <!-- Floor Shadow Shrinks as Barnaby Floats Up -->
+          <ellipse cx="412" cy="480" rx="44" ry="10" fill="#171024" opacity="0.28"/>
+
+          <!-- Floating, Cheerfully Waving Barnaby Getting Beamed Up -->
+          <g class="intro-float" transform="translate(415, 396) rotate(-9) scale(1.42)">
+            <!-- Dangling Legs & Boots -->
+            <g transform="translate(-12, -26) rotate(14)">
+              <polygon points="-7,-2 7,-2 5,28 -5,28" fill="#5c280a" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M-8 26 L7 26 Q14 27 14 34 L-9 34 Z" fill="#451a03" stroke="#171024" stroke-width="3.2" stroke-linejoin="round"/>
+              <rect x="-1" y="26" width="5" height="4" rx="1" fill="#fbbf24" stroke="#171024" stroke-width="1.5"/>
+            </g>
+            <g transform="translate(11, -26) rotate(-18)">
+              <polygon points="-7,-2 7,-2 6,28 -4,28" fill="#78350f" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M-7 26 L9 26 Q18 27 17 34 L-8 34 Z" fill="#7c2d12" stroke="#171024" stroke-width="3.2" stroke-linejoin="round"/>
+              <rect x="0" y="26" width="5.5" height="4" rx="1" fill="#facc15" stroke="#171024" stroke-width="1.5"/>
+            </g>
+            <!-- Left Arm Reaching Up Into Beam -->
+            <path d="M-19 -68 Q-36 -86 -34 -106" fill="none" stroke="#171024" stroke-width="13" stroke-linecap="round"/>
+            <path d="M-19 -68 Q-36 -86 -34 -106" fill="none" stroke="#fef3c7" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M-31 -90 L-34 -106" fill="none" stroke="#fed7aa" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="-34" cy="-108" r="6" fill="#fed7aa" stroke="#171024" stroke-width="3"/>
+            <!-- Torso -->
+            <polygon points="-22,-78 22,-79 19,-22 -18,-22" fill="#fef3c7" stroke="#171024" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="-21,-77 -9,-77 -8,-23 -17,-23" fill="#fde68a"/>
+            <polygon points="-19,-41 20,-42 19,-22 -18,-22" fill="#78350f" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+            <line x1="-11" y1="-77" x2="-11" y2="-40" stroke="#171024" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="-11" y1="-77" x2="-11" y2="-40" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="11" y1="-78" x2="11" y2="-40" stroke="#171024" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="11" y1="-78" x2="11" y2="-40" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+            <rect x="-14" y="-46" width="6" height="5" rx="1" fill="#fbbf24" stroke="#171024" stroke-width="1.8"/>
+            <rect x="8" y="-46" width="6" height="5" rx="1" fill="#fbbf24" stroke="#171024" stroke-width="1.8"/>
+            <g transform="translate(2, -71) rotate(8)">
+              <polygon points="-13,-7 0,-1 -12,6" fill="#dc2626" stroke="#171024" stroke-width="2.8" stroke-linejoin="round"/>
+              <polygon points="13,-6 0,-1 12,7" fill="#ef4444" stroke="#171024" stroke-width="2.8" stroke-linejoin="round"/>
+              <circle cx="0" cy="-0.5" r="3.8" fill="#b91c1c" stroke="#171024" stroke-width="2.5"/>
+            </g>
+            <!-- Right Arm Waving Goodbye to Hoot-O-Matic -->
+            <path d="M20 -68 Q40 -76 52 -92" fill="none" stroke="#171024" stroke-width="13" stroke-linecap="round"/>
+            <path d="M20 -68 Q40 -76 52 -92" fill="none" stroke="#eab308" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M40 -80 L52 -92" fill="none" stroke="#fdba74" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="53" cy="-94" r="6" fill="#fdba74" stroke="#171024" stroke-width="3"/>
+            <!-- Head (Excited Grin Looking Toward Owl / Future) -->
+            <g transform="translate(0, -78) rotate(5)">
+              <circle cx="-21" cy="-21" r="6" fill="#fdba74" stroke="#171024" stroke-width="3.2"/>
+              <ellipse cx="0" cy="-23" rx="22" ry="23" fill="#fed7aa" stroke="#171024" stroke-width="4"/>
+              <path d="M-20 -25 C-19 -6 -6 0 4 -2 C-9 -4 -14 -16 -14 -30 Z" fill="#fdba74"/>
+              <path d="M-23 -30 C-27 -48 -6 -57 4 -49 C12 -59 27 -50 22 -28 L15 -34 L-16 -34 Z" fill="#7c2d12" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+              <rect x="-23" y="-36" width="46" height="12" rx="5" fill="#92400e" stroke="#171024" stroke-width="3"/>
+              <circle cx="-6" cy="-29" r="9.5" fill="#bae6fd" stroke="#b45309" stroke-width="3.5"/>
+              <circle cx="11" cy="-29" r="9.5" fill="#bae6fd" stroke="#d97706" stroke-width="3.5"/>
+              <circle cx="-4" cy="-29" r="3" fill="#171024"/>
+              <circle cx="13" cy="-29" r="3" fill="#171024"/>
+              <circle cx="-5.5" cy="-30.5" r="1.2" fill="#ffffff"/>
+              <circle cx="11.5" cy="-30.5" r="1.2" fill="#ffffff"/>
+              <path d="M-8 -12 Q2 -2 12 -11 Z" fill="#ffffff" stroke="#171024" stroke-width="2.8" stroke-linejoin="round"/>
+            </g>
+          </g>
+
+          <!-- Hoot-O-Matic on Shelf Waving Wing Goodbye (Right) -->
+          <g transform="translate(790, 345) scale(1.36)">
+            <ellipse cx="0" cy="72" rx="34" ry="8" fill="#171024" opacity="0.35"/>
+            <rect x="-7" y="18" width="14" height="54" rx="3" fill="#451a03" stroke="#171024" stroke-width="3.5"/>
+            <rect x="-42" y="14" width="84" height="11" rx="5" fill="#78350f" stroke="#171024" stroke-width="3.5"/>
+            <path d="M30 -20 L44 -20 M44 -29 C54 -29 54 -11 44 -11 Z" fill="#fbbf24" stroke="#171024" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Left Wing Raised Waving -->
+            <path d="M-24 -26 Q-58 -52 -46 -18 Q-38 -8 -24 -12 Z" fill="#b45309" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M24 -26 Q46 -28 42 -6 Q34 0 24 -10 Z" fill="#b45309" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+            <ellipse cx="0" cy="-22" rx="30" ry="35" fill="#d97706" stroke="#171024" stroke-width="4"/>
+            <ellipse cx="0" cy="-11" rx="17" ry="19" fill="#fef3c7" stroke="#171024" stroke-width="3"/>
+            <polygon points="-26,-48 -18,-68 -6,-52" fill="#b45309" stroke="#171024" stroke-width="3.2" stroke-linejoin="round"/>
+            <polygon points="26,-48 18,-68 6,-52" fill="#b45309" stroke="#171024" stroke-width="3.2" stroke-linejoin="round"/>
+            <circle cx="-12" cy="-36" r="11.5" fill="#fef08a" stroke="#171024" stroke-width="3.2"/>
+            <circle cx="12" cy="-36" r="11.5" fill="#fef08a" stroke="#171024" stroke-width="3.2"/>
+            <circle cx="-14" cy="-36" r="4.2" fill="#171024"/>
+            <circle cx="10" cy="-36" r="4.2" fill="#171024"/>
+            <circle cx="-15.5" cy="-37.5" r="1.4" fill="#ffffff"/>
+            <circle cx="8.5" cy="-37.5" r="1.4" fill="#ffffff"/>
+            <polygon points="-6,-27 6,-27 0,-19" fill="#f59e0b" stroke="#171024" stroke-width="2.5" stroke-linejoin="round"/>
+            <polygon points="-5,-23 5,-23 0,-15" fill="#7f1d1d" stroke="#171024" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M-14 11 L-17 19 M-10 12 L-10 20 M-6 11 L-4 19" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M6 11 L4 19 M10 12 L10 20 M14 11 L17 19" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Caption Box -->
+          <g class="intro-caption">
+            <polygon points="24,18 355,14 348,54 20,58" fill="#a3e635" stroke="#171024" stroke-width="4"/>
+            <text x="188" y="43" text-anchor="middle" font-family="Impact, sans-serif" font-size="22" fill="#171024">1. CENTURY RESCUE BEAM!</text>
+          </g>
+
+          <!-- Speech Bubbles -->
+          <g class="intro-bubble">
+            <rect x="34" y="74" width="445" height="96" rx="22" fill="#fef3c7" stroke="#171024" stroke-width="4.5"/>
+            <polygon points="290,168 324,168 334,210" fill="#fef3c7" stroke="#171024" stroke-width="4"/>
+            <text x="56" y="102" font-family="Trebuchet MS, sans-serif" font-weight="900" font-size="17" fill="#b45309">BARNABY (1926):</text>
+            <text x="56" y="128" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="17.5" fill="#171024">"WHOA! The rescue beam locked on! Watch the</text>
+            <text x="56" y="152" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="17.5" fill="#171024">lab, Hoot-O-Matic—I'm heading back to the future!"</text>
+          </g>
+          <g class="intro-bubble-delay">
+            <rect x="645" y="150" width="315" height="72" rx="20" fill="#fff8e7" stroke="#171024" stroke-width="4.5"/>
+            <polygon points="775,220 802,220 790,254" fill="#fff8e7" stroke="#171024" stroke-width="4"/>
+            <text x="802" y="180" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-weight="900" font-size="16" fill="#92400e">HOOT-O-MATIC:</text>
+            <text x="802" y="205" text-anchor="middle" font-family="Impact, sans-serif" font-size="22" fill="#171024">"HOOT-CLANK! BON VOYAGE!"</text>
+          </g>
+        </g>
+
+        <!-- FINALE PANEL 1: 2026 REUNION & CENTURY VINEGAR GAG -->
+        <g id="finale-panel-1" class="intro-panel">
+          <rect width="1000" height="562.5" fill="url(#introBg2026)"/>
+          <!-- Twilight Stars & Crescent Moon -->
+          <circle cx="890" cy="78" r="24" fill="#fef08a" stroke="#171024" stroke-width="3.5"/>
+          <circle cx="902" cy="72" r="19" fill="#1e1b4b"/>
+          <circle cx="150" cy="76" r="3" fill="#fef08a"/>
+          <circle cx="445" cy="54" r="3.5" fill="#fef08a"/>
+          <circle cx="715" cy="64" r="3" fill="#fef08a"/>
+          <!-- Renovated Edison Labs 2026 Facade & Giant 100-Year Oak Tree -->
+          <polygon points="150,178 855,154 835,388 175,396" fill="#312e81" stroke="#171024" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="118,188 450,82 885,152 855,180 148,200" fill="#1e1b4b" stroke="#171024" stroke-width="5" stroke-linejoin="round"/>
+          <line x1="138" y1="186" x2="862" y2="164" stroke="#22d3ee" stroke-width="4"/>
+          <g transform="rotate(-1.5 510 156)">
+            <rect x="392" y="135" width="236" height="40" rx="9" fill="#0f172a" stroke="#22d3ee" stroke-width="3.5"/>
+            <text x="510" y="162" text-anchor="middle" font-family="Impact, sans-serif" font-size="22" fill="#67e8f9" letter-spacing="1.2">EDISON LABS • 2026</text>
+          </g>
+          <!-- Giant 100-Year-Old Oak Callback (Left) -->
+          <g transform="translate(-55, 10)">
+            <path d="M185 438 Q200 340 180 245 L162 206 L198 212 Q222 300 242 436 Z" fill="#78350f" stroke="#171024" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M186 276 Q142 256 122 238" fill="none" stroke="#171024" stroke-width="20" stroke-linecap="round"/>
+            <path d="M186 276 Q142 256 122 238" fill="none" stroke="#78350f" stroke-width="13" stroke-linecap="round"/>
+            <circle cx="176" cy="172" r="52" fill="#16a34a" stroke="#171024" stroke-width="5"/>
+            <circle cx="232" cy="186" r="44" fill="#22c55e" stroke="#171024" stroke-width="5"/>
+            <circle cx="132" cy="190" r="38" fill="#15803d" stroke="#171024" stroke-width="5"/>
+            <circle cx="198" cy="144" r="40" fill="#4ade80" stroke="#171024" stroke-width="5"/>
+          </g>
+          <!-- Modern Courtyard Ground -->
+          <polygon points="0,394 1000,378 1000,562.5 0,562.5" fill="#334155" stroke="#171024" stroke-width="5"/>
+          <line x1="0" y1="458" x2="1000" y2="444" stroke="#475569" stroke-width="2.5" opacity="0.5"/>
+
+          <!-- 4/4 GREEN LED Time-Stabilizer (Far Right) -->
+          <g transform="translate(776, 250)">
+            <ellipse cx="75" cy="166" rx="76" ry="12" fill="#09061a" opacity="0.42"/>
+            <rect x="0" y="0" width="150" height="164" rx="16" fill="#475569" stroke="#171024" stroke-width="5"/>
+            <rect x="18" y="18" width="114" height="44" rx="8" fill="#0f172a" stroke="#171024" stroke-width="3.5"/>
+            <text x="75" y="46" text-anchor="middle" font-family="Impact, sans-serif" font-size="20" fill="#a3e635">4 / 4 READY!</text>
+            <circle cx="34" cy="96" r="11" fill="#a3e635" stroke="#171024" stroke-width="3"/>
+            <circle cx="62" cy="96" r="11" fill="#a3e635" stroke="#171024" stroke-width="3"/>
+            <circle cx="90" cy="96" r="11" fill="#a3e635" stroke="#171024" stroke-width="3"/>
+            <circle cx="118" cy="96" r="11" fill="#a3e635" stroke="#171024" stroke-width="3"/>
+            <text x="75" y="140" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-weight="900" font-size="13" fill="#67e8f9">TIME-STABILIZER</text>
+          </g>
+
+          <!-- Century Super-Vinegar Stink Fumes Around Barnaby -->
+          <g class="intro-float" fill="none" stroke="#a3e635" stroke-width="4.5" stroke-linecap="round" opacity="0.88">
+            <path d="M275 375 Q260 342 282 315 Q300 292 282 268"/>
+            <path d="M432 365 Q450 336 428 308 Q412 286 432 260"/>
+            <path d="M352 252 Q368 228 348 205"/>
+            <circle cx="290" cy="245" r="7" fill="#a3e635" stroke="#171024" stroke-width="2.5"/>
+            <circle cx="424" cy="242" r="5.5" fill="#84cc16" stroke="#171024" stroke-width="2.2"/>
+          </g>
+
+          <!-- Barnaby Popping Back Triumphant in 2026 Courtyard -->
+          <g transform="translate(356, 462) scale(1.52)">
+            <ellipse cx="0" cy="4" rx="36" ry="10" fill="#09061a" opacity="0.38"/>
+            <polygon points="-18,-36 -4,-36 -7,-5 -18,-5" fill="#5c280a" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M-21 -7 L-5 -7 Q2 -6 2 2 L-22 2 Z" fill="#451a03" stroke="#171024" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="-13" y="-7" width="5" height="4" rx="1" fill="#fbbf24" stroke="#171024" stroke-width="1.5"/>
+            <polygon points="4,-36 18,-36 20,-5 9,-5" fill="#78350f" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M5 -7 L22 -7 Q31 -6 30 2 L4 2 Z" fill="#7c2d12" stroke="#171024" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="13" y="-7" width="5.5" height="4" rx="1" fill="#facc15" stroke="#171024" stroke-width="1.5"/>
+            <!-- Arms Flung Wide in Victory -->
+            <path d="M-20 -74 Q-40 -82 -48 -102" fill="none" stroke="#171024" stroke-width="13" stroke-linecap="round"/>
+            <path d="M-20 -74 Q-40 -82 -48 -102" fill="none" stroke="#fef3c7" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="-49" cy="-104" r="6" fill="#fed7aa" stroke="#171024" stroke-width="3"/>
+            <path d="M20 -74 Q40 -82 48 -102" fill="none" stroke="#171024" stroke-width="13" stroke-linecap="round"/>
+            <path d="M20 -74 Q40 -82 48 -102" fill="none" stroke="#eab308" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="49" cy="-104" r="6" fill="#fdba74" stroke="#171024" stroke-width="3"/>
+            <polygon points="-22,-84 22,-85 19,-28 -18,-28" fill="#fef3c7" stroke="#171024" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="-21,-83 -9,-83 -8,-29 -17,-29" fill="#fde68a"/>
+            <polygon points="-19,-47 20,-48 19,-28 -18,-28" fill="#78350f" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+            <line x1="-11" y1="-83" x2="-11" y2="-46" stroke="#171024" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="-11" y1="-83" x2="-11" y2="-46" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="11" y1="-84" x2="11" y2="-46" stroke="#171024" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="11" y1="-84" x2="11" y2="-46" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+            <rect x="-14" y="-52" width="6" height="5" rx="1" fill="#fbbf24" stroke="#171024" stroke-width="1.8"/>
+            <rect x="8" y="-52" width="6" height="5" rx="1" fill="#fbbf24" stroke="#171024" stroke-width="1.8"/>
+            <g transform="translate(2, -77) rotate(-4)">
+              <polygon points="-13,-7 0,-1 -12,6" fill="#dc2626" stroke="#171024" stroke-width="2.8" stroke-linejoin="round"/>
+              <polygon points="13,-6 0,-1 12,7" fill="#ef4444" stroke="#171024" stroke-width="2.8" stroke-linejoin="round"/>
+              <circle cx="0" cy="-0.5" r="3.8" fill="#b91c1c" stroke="#171024" stroke-width="2.5"/>
+            </g>
+            <!-- Head (Sheepish Sniffing Grin) -->
+            <g transform="translate(0, -84)">
+              <circle cx="-21" cy="-21" r="6" fill="#fdba74" stroke="#171024" stroke-width="3.2"/>
+              <ellipse cx="0" cy="-23" rx="22" ry="23" fill="#fed7aa" stroke="#171024" stroke-width="4"/>
+              <path d="M-23 -30 C-27 -48 -6 -57 4 -49 C12 -59 27 -50 22 -28 L15 -34 L-16 -34 Z" fill="#7c2d12" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+              <rect x="-23" y="-36" width="46" height="12" rx="5" fill="#92400e" stroke="#171024" stroke-width="3"/>
+              <circle cx="-6" cy="-29" r="9.5" fill="#bae6fd" stroke="#b45309" stroke-width="3.5"/>
+              <circle cx="11" cy="-29" r="9.5" fill="#bae6fd" stroke="#d97706" stroke-width="3.5"/>
+              <circle cx="-4" cy="-29" r="3" fill="#171024"/>
+              <circle cx="13" cy="-29" r="3" fill="#171024"/>
+              <path d="M-8 -12 Q3 -3 13 -11 Z" fill="#ffffff" stroke="#171024" stroke-width="2.8" stroke-linejoin="round"/>
+            </g>
+          </g>
+
+          <!-- Vera Pinching Nose While Giving Relieved Thumbs-Up (Center-Right) -->
+          <g transform="translate(642, 464) scale(1.52)">
+            <ellipse cx="0" cy="4" rx="36" ry="10" fill="#09061a" opacity="0.42"/>
+            <line x1="-11" y1="-32" x2="-15" y2="-6" stroke="#171024" stroke-width="11" stroke-linecap="round"/>
+            <line x1="-11" y1="-32" x2="-15" y2="-6" stroke="#312e81" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M-26 -7 L-9 -7 Q-2 -6 -2 1 L-27 1 Z" fill="#be185d" stroke="#171024" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="-25" y1="0.5" x2="-3" y2="0.5" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="10" y1="-32" x2="14" y2="-6" stroke="#171024" stroke-width="11" stroke-linecap="round"/>
+            <line x1="10" y1="-32" x2="14" y2="-6" stroke="#4338ca" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M4 -7 L21 -7 Q28 -6 28 1 L3 1 Z" fill="#ec4899" stroke="#171024" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="5" y1="0.5" x2="27" y2="0.5" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Left Arm Pinching Her Nose -->
+            <path d="M-19 -73 Q-32 -84 -10 -101" fill="none" stroke="#171024" stroke-width="12" stroke-linecap="round"/>
+            <path d="M-19 -73 Q-32 -84 -10 -101" fill="none" stroke="#f8fafc" stroke-width="6.8" stroke-linecap="round"/>
+            <circle cx="-8" cy="-102" r="5.5" fill="#6d28d9" stroke="#171024" stroke-width="2.5"/>
+            <!-- Right Arm Giving Thumbs-Up -->
+            <path d="M20 -73 Q36 -66 42 -84" fill="none" stroke="#171024" stroke-width="12" stroke-linecap="round"/>
+            <path d="M20 -73 Q36 -66 42 -84" fill="none" stroke="#cbd5e1" stroke-width="6.8" stroke-linecap="round"/>
+            <circle cx="43" cy="-87" r="5.6" fill="#7c3aed" stroke="#171024" stroke-width="2.5"/>
+            <polygon points="-24,-84 24,-85 27,-25 -26,-25" fill="#f8fafc" stroke="#171024" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="-10,-84 10,-84 6,-32 -6,-32" fill="#6d28d9" stroke="#171024" stroke-width="2.6"/>
+            <polygon points="-11,-84 -17,-68 -8,-65" fill="#e2e8f0" stroke="#171024" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="11,-84 17,-68 8,-65" fill="#ffffff" stroke="#171024" stroke-width="2.2" stroke-linejoin="round"/>
+            <g transform="translate(0, -84)">
+              <ellipse cx="0" cy="-22" rx="20" ry="21" fill="#fde4cf" stroke="#171024" stroke-width="4"/>
+              <path d="M-21 -25 L-27 -47 L-11 -41 L0 -55 L12 -41 L27 -47 L21 -25 Q9 -33 -21 -25 Z" fill="#ec4899" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M-23 -22 C-23 -52, 23 -52, 23 -22" fill="none" stroke="#22d3ee" stroke-width="5.2"/>
+              <rect x="-27" y="-30" width="9.5" height="18" rx="4.5" fill="#0f172a" stroke="#22d3ee" stroke-width="2.8"/>
+              <rect x="17.5" y="-30" width="9.5" height="18" rx="4.5" fill="#0f172a" stroke="#22d3ee" stroke-width="2.8"/>
+              <circle cx="-22.2" cy="-21" r="2.6" fill="#ec4899"/>
+              <circle cx="22.3" cy="-21" r="2.6" fill="#ec4899"/>
+              <circle cx="-8.5" cy="-22" r="3.2" fill="#171024"/>
+              <circle cx="6.5" cy="-22" r="3.2" fill="#171024"/>
+              <path d="M-8 -11 Q0 -6 9 -12" fill="none" stroke="#171024" stroke-width="2.8" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- Caption Box -->
+          <g class="intro-caption">
+            <polygon points="24,18 355,14 348,54 20,58" fill="#fde047" stroke="#171024" stroke-width="4"/>
+            <text x="188" y="43" text-anchor="middle" font-family="Impact, sans-serif" font-size="22" fill="#171024">2. SAFE RETURN (MOSTLY)!</text>
+          </g>
+
+          <!-- Speech Bubbles -->
+          <g class="intro-bubble">
+            <rect x="34" y="74" width="430" height="96" rx="22" fill="#fef3c7" stroke="#171024" stroke-width="4.5"/>
+            <polygon points="318,168 350,168 354,216" fill="#fef3c7" stroke="#171024" stroke-width="4"/>
+            <text x="56" y="102" font-family="Trebuchet MS, sans-serif" font-weight="900" font-size="17" fill="#b45309">BARNABY (1926):</text>
+            <text x="56" y="128" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="17" fill="#171024">"WOOHOO! Back in 2026! Wait—did I really</text>
+            <text x="56" y="152" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="17" fill="#171024">smell like century-old vinegar the whole time?"</text>
+          </g>
+          <g class="intro-bubble-delay">
+            <rect x="525" y="76" width="440" height="92" rx="22" fill="#fff8e7" stroke="#171024" stroke-width="4.5"/>
+            <polygon points="642,166 676,166 648,214" fill="#fff8e7" stroke="#171024" stroke-width="4"/>
+            <text x="548" y="104" font-family="Trebuchet MS, sans-serif" font-weight="900" font-size="17" fill="#6d28d9">VERA (2026):</text>
+            <text x="548" y="130" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="17.5" fill="#171024">"Ten decades of pickled socks, Barnaby.</text>
+            <text x="548" y="154" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="17.5" fill="#171024">Still glad the Stabilizer held!"</text>
+          </g>
+        </g>
+
+        <!-- FINALE PANEL 2: EPILOGUE CALLBACK ("WHAT COULD GO WRONG?!") -->
+        <g id="finale-panel-2" class="intro-panel">
+          <rect width="1000" height="562.5" fill="url(#introBg2026)"/>
+          <!-- Cyber-Lab Rib Panels & Neon Ceiling -->
+          <g stroke="#22d3ee" stroke-width="2.5" opacity="0.32">
+            <line x1="185" y1="0" x2="170" y2="405"/>
+            <line x1="455" y1="0" x2="465" y2="405"/>
+            <line x1="0" y1="92" x2="1000" y2="76"/>
+          </g>
+          <line x1="120" y1="42" x2="880" y2="28" stroke="#ec4899" stroke-width="6" stroke-linecap="round"/>
+          <!-- Lab Floor -->
+          <polygon points="0,415 1000,400 1000,562.5 0,562.5" fill="#312e81" stroke="#171024" stroke-width="5"/>
+          <line x1="140" y1="412" x2="40" y2="562.5" stroke="#22d3ee" stroke-width="2.5" opacity="0.35"/>
+          <line x1="650" y1="405" x2="720" y2="562.5" stroke="#22d3ee" stroke-width="2.5" opacity="0.35"/>
+
+          <!-- Shiny New 3026 Prototype Pod (Right) with Barnaby ALREADY inside! -->
+          <g transform="translate(595, 130)">
+            <ellipse cx="145" cy="298" rx="138" ry="26" fill="#171024" opacity="0.38"/>
+            <path d="M35 280 L55 85 Q145 25 235 85 L255 280 Z" fill="#4c1d95" stroke="#171024" stroke-width="5" stroke-linejoin="round"/>
+            <ellipse cx="145" cy="176" rx="82" ry="102" fill="#0f172a" stroke="#171024" stroke-width="4"/>
+            <ellipse cx="145" cy="176" rx="76" ry="96" fill="#ec4899" opacity="0.22"/>
+            <!-- Barnaby Inside Giving Cocky Thumbs-Up Again -->
+            <g transform="translate(145, 260) scale(1.12)">
+              <polygon points="-18,-36 -4,-36 -6,-5 -17,-5" fill="#5c280a" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M-21 -7 L-4 -7 Q3 -6 3 2 L-22 2 Z" fill="#451a03" stroke="#171024" stroke-width="3.2"/>
+              <polygon points="4,-36 19,-36 21,-5 9,-5" fill="#78350f" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M5 -7 L22 -7 Q31 -6 30 2 L4 2 Z" fill="#7c2d12" stroke="#171024" stroke-width="3.2"/>
+              <path d="M-20 -76 L-36 -56 L-19 -44" fill="none" stroke="#171024" stroke-width="13" stroke-linecap="round"/>
+              <path d="M-20 -76 L-36 -56 L-19 -44" fill="none" stroke="#fef3c7" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="-18" cy="-44" r="6" fill="#fed7aa" stroke="#171024" stroke-width="3"/>
+              <polygon points="-23,-86 23,-87 20,-28 -19,-28" fill="#fef3c7" stroke="#171024" stroke-width="4"/>
+              <polygon points="-20,-48 21,-49 20,-28 -19,-28" fill="#78350f" stroke="#171024" stroke-width="3.5"/>
+              <line x1="-11" y1="-85" x2="-11" y2="-47" stroke="#171024" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="-11" y1="-85" x2="-11" y2="-47" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="11" y1="-86" x2="11" y2="-47" stroke="#171024" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="11" y1="-86" x2="11" y2="-47" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+              <g transform="translate(1, -79) rotate(-5)">
+                <polygon points="-13,-7 0,-1 -12,6" fill="#dc2626" stroke="#171024" stroke-width="2.8"/>
+                <polygon points="13,-6 0,-1 12,7" fill="#ef4444" stroke="#171024" stroke-width="2.8"/>
+                <circle cx="0" cy="-0.5" r="3.8" fill="#b91c1c" stroke="#171024" stroke-width="2.5"/>
+              </g>
+              <!-- Thumbs-up Arm -->
+              <path d="M21 -75 Q39 -70 46 -86" fill="none" stroke="#171024" stroke-width="13" stroke-linecap="round"/>
+              <path d="M21 -75 Q39 -70 46 -86" fill="none" stroke="#fef3c7" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M40 -86 C40 -95 45 -103 50 -103 C53 -103 54 -96 52 -90 L57 -90 C60 -90 61 -84 57 -82 C60 -80 59 -75 54 -75 L43 -76 Z" fill="#fed7aa" stroke="#171024" stroke-width="3"/>
+              <!-- Head -->
+              <g transform="translate(0, -86) rotate(4)">
+                <circle cx="-21" cy="-21" r="6" fill="#fdba74" stroke="#171024" stroke-width="3"/>
+                <ellipse cx="0" cy="-23" rx="22" ry="23" fill="#fed7aa" stroke="#171024" stroke-width="4"/>
+                <path d="M-23 -30 C-27 -48 -6 -57 4 -49 C12 -59 27 -50 22 -28 L15 -34 L-16 -34 Z" fill="#7c2d12" stroke="#171024" stroke-width="3.5"/>
+                <rect x="-23" y="-36" width="46" height="12" rx="5" fill="#92400e" stroke="#171024" stroke-width="3"/>
+                <circle cx="-10" cy="-29" r="9.5" fill="#bae6fd" stroke="#b45309" stroke-width="3.5"/>
+                <circle cx="8" cy="-29" r="9.5" fill="#bae6fd" stroke="#d97706" stroke-width="3.5"/>
+                <circle cx="-12" cy="-29" r="3" fill="#171024"/>
+                <circle cx="6" cy="-29" r="3" fill="#171024"/>
+                <path d="M-12 -12 Q-2 -2 10 -12 Z" fill="#ffffff" stroke="#171024" stroke-width="2.8"/>
+              </g>
+            </g>
+            <ellipse cx="145" cy="176" rx="76" ry="96" fill="none" stroke="#ec4899" stroke-width="4.5"/>
+            <path d="M92 126 Q102 98 124 92" fill="none" stroke="#f9a8d4" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+            <polygon points="18,274 272,270 280,302 10,306" fill="#fde047" stroke="#171024" stroke-width="4"/>
+            <text x="145" y="293" text-anchor="middle" font-family="Impact, sans-serif" font-size="15.5" fill="#171024">3026 PROTOTYPE: UNTESTED!</text>
+          </g>
+
+          <!-- HootOS 9000 Hovering Deadpan on Holo Emitter (Center) -->
+          <g transform="translate(465, 340)">
+            <polygon points="-58,74 58,68 66,86 -66,92" fill="#0f172a" stroke="#22d3ee" stroke-width="3.5"/>
+            <polygon points="-44,72 44,68 24,-10 -24,-10" fill="#22d3ee" opacity="0.22"/>
+            <g class="intro-float" transform="translate(0, -48) scale(1.38)">
+              <ellipse cx="0" cy="0" rx="28" ry="33" fill="#06b6d4" fill-opacity="0.58" stroke="#67e8f9" stroke-width="3.5"/>
+              <polygon points="-24,-25 -17,-46 -6,-30" fill="#22d3ee" fill-opacity="0.65" stroke="#67e8f9" stroke-width="3"/>
+              <polygon points="24,-25 17,-46 6,-30" fill="#22d3ee" fill-opacity="0.65" stroke="#67e8f9" stroke-width="3"/>
+              <!-- Deadpan Half-Lidded Visor Eyes -->
+              <rect x="-20" y="-19" width="40" height="15" rx="6" fill="#0f172a" stroke="#ec4899" stroke-width="3"/>
+              <circle cx="-10" cy="-11" r="3.8" fill="#ec4899"/>
+              <circle cx="10" cy="-11" r="3.8" fill="#ec4899"/>
+              <line x1="-17" y1="-13" x2="-3" y2="-13" stroke="#0f172a" stroke-width="4"/>
+              <line x1="3" y1="-13" x2="17" y2="-13" stroke="#0f172a" stroke-width="4"/>
+              <polygon points="-5,-2 5,-2 0,6" fill="#fef08a"/>
+            </g>
+          </g>
+
+          <!-- Vera Facepalming in Sheer Disbelief (Left) -->
+          <g transform="translate(185, 456) scale(1.6)">
+            <ellipse cx="0" cy="4" rx="36" ry="10" fill="#09061a" opacity="0.42"/>
+            <line x1="-11" y1="-32" x2="-15" y2="-6" stroke="#171024" stroke-width="11" stroke-linecap="round"/>
+            <line x1="-11" y1="-32" x2="-15" y2="-6" stroke="#312e81" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M-26 -7 L-9 -7 Q-2 -6 -2 1 L-27 1 Z" fill="#be185d" stroke="#171024" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="-25" y1="0.5" x2="-3" y2="0.5" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="10" y1="-32" x2="14" y2="-6" stroke="#171024" stroke-width="11" stroke-linecap="round"/>
+            <line x1="10" y1="-32" x2="14" y2="-6" stroke="#4338ca" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M4 -7 L21 -7 Q28 -6 28 1 L3 1 Z" fill="#ec4899" stroke="#171024" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="5" y1="0.5" x2="27" y2="0.5" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Drooping Clipboard Arm -->
+            <path d="M-19 -72 L-28 -44" fill="none" stroke="#171024" stroke-width="12" stroke-linecap="round"/>
+            <path d="M-19 -72 L-28 -44" fill="none" stroke="#f8fafc" stroke-width="6.8" stroke-linecap="round"/>
+            <polygon points="-40,-44 -20,-42 -23,-14 -43,-16" fill="#d97706" stroke="#171024" stroke-width="2.8"/>
+            <circle cx="-28" cy="-43" r="5.5" fill="#7c3aed" stroke="#171024" stroke-width="2.5"/>
+            <polygon points="-24,-84 24,-85 27,-25 -26,-25" fill="#f8fafc" stroke="#171024" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="-10,-84 10,-84 6,-32 -6,-32" fill="#6d28d9" stroke="#171024" stroke-width="2.6"/>
+            <g transform="translate(0, -84) rotate(-5)">
+              <ellipse cx="0" cy="-22" rx="20" ry="21" fill="#fde4cf" stroke="#171024" stroke-width="4"/>
+              <path d="M-21 -25 L-27 -47 L-11 -41 L0 -55 L12 -41 L27 -47 L21 -25 Q9 -33 -21 -25 Z" fill="#ec4899" stroke="#171024" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M-23 -22 C-23 -52, 23 -52, 23 -22" fill="none" stroke="#22d3ee" stroke-width="5.2"/>
+              <rect x="-27" y="-30" width="9.5" height="18" rx="4.5" fill="#0f172a" stroke="#22d3ee" stroke-width="2.8"/>
+              <rect x="17.5" y="-30" width="9.5" height="18" rx="4.5" fill="#0f172a" stroke="#22d3ee" stroke-width="2.8"/>
+              <circle cx="-22.2" cy="-21" r="2.6" fill="#ec4899"/>
+              <circle cx="22.3" cy="-21" r="2.6" fill="#ec4899"/>
+              <path d="M-6 -10 Q3 -15 11 -10" fill="none" stroke="#171024" stroke-width="2.8" stroke-linecap="round"/>
+            </g>
+            <!-- Right Arm Raised in Classic Facepalm Over Eyes -->
+            <path d="M20 -74 Q32 -92 6 -107" fill="none" stroke="#171024" stroke-width="12" stroke-linecap="round"/>
+            <path d="M20 -74 Q32 -92 6 -107" fill="none" stroke="#cbd5e1" stroke-width="6.8" stroke-linecap="round"/>
+            <ellipse cx="3" cy="-108" rx="8" ry="6" fill="#7c3aed" stroke="#171024" stroke-width="2.6"/>
+          </g>
+
+          <!-- Caption Box -->
+          <g class="intro-caption">
+            <polygon points="24,18 370,14 362,54 20,58" fill="#a3e635" stroke="#171024" stroke-width="4"/>
+            <text x="195" y="43" text-anchor="middle" font-family="Impact, sans-serif" font-size="22" fill="#171024">3. WHAT COULD GO WRONG?!</text>
+          </g>
+
+          <!-- Speech Bubbles -->
+          <g class="intro-bubble">
+            <rect x="475" y="28" width="490" height="92" rx="22" fill="#fef3c7" stroke="#171024" stroke-width="4.5"/>
+            <polygon points="725,118 758,118 738,162" fill="#fef3c7" stroke="#171024" stroke-width="4"/>
+            <text x="498" y="56" font-family="Trebuchet MS, sans-serif" font-weight="900" font-size="17" fill="#d97706">BARNABY:</text>
+            <text x="498" y="82" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="17.5" fill="#171024">"Anyway, while I was in 1926 I had an idea for</text>
+            <text x="498" y="106" font-family="Trebuchet MS, sans-serif" font-weight="800" font-size="17.5" fill="#171024">a 3026 jump—what's the worst that could—"</text>
+          </g>
+          <g class="intro-bubble-delay">
+            <rect x="52" y="88" width="385" height="84" rx="20" fill="#fff8e7" stroke="#171024" stroke-width="4.5"/>
+            <polygon points="365,170 400,170 432,218" fill="#fff8e7" stroke="#171024" stroke-width="4"/>
+            <text x="74" y="118" font-family="Trebuchet MS, sans-serif" font-weight="900" font-size="16" fill="#0f766e">HOOTOS 9000:</text>
+            <text x="74" y="144" font-family="Impact, sans-serif" font-size="20" fill="#171024">"HOOT-ERROR: STATISTICALLY,</text>
+            <text x="74" y="164" font-family="Impact, sans-serif" font-size="20" fill="#ec4899">EVERYTHING."</text>
           </g>
         </g>
       </svg>
@@ -6405,6 +6863,7 @@
       statSwitches: document.getElementById('stat-switches'),
       statRooms: document.getElementById('stat-rooms'),
       btnPlayAgain: document.getElementById('btn-play-again'),
+      btnReplayFinale: document.getElementById('btn-replay-finale'),
       titleScreen: document.getElementById('title-screen'),
       btnTitlePlay: document.getElementById('btn-title-play'),
       btnTitleSkip: document.getElementById('btn-title-skip'),
@@ -6415,6 +6874,12 @@
         document.getElementById('intro-panel-2'),
         document.getElementById('intro-panel-3')
       ],
+      finalePanels: [
+        document.getElementById('finale-panel-0'),
+        document.getElementById('finale-panel-1'),
+        document.getElementById('finale-panel-2')
+      ],
+      introDotsWrap: document.getElementById('intro-dots'),
       introDots: document.querySelectorAll('#intro-dots .intro-dot'),
       introTapHint: document.querySelector('#intro-cutscene .intro-tap-hint'),
       introMobileTitle: document.getElementById('intro-mobile-title'),
@@ -6741,823 +7206,6 @@
     // =====================================================================
     // 5. DIALOGUE, TIMELINE BANNER, ROOM TRANSITIONS & WALKING
     // =====================================================================
-    const VOICE_AUDIO_LOCAL_BASE = './audio/';
-    const VOICE_AUDIO_GITHUB_BASE = 'https://raw.githubusercontent.com/LeoQuindos/chronochute/main/audio/';
-
-    function voiceHashKey(speakerId, text) {
-      const str = `${speakerId}::${String(text || '').trim()}`;
-      let h = 0x811c9dc5;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 0x01000193);
-      }
-      return (h >>> 0).toString(16).padStart(8, '0');
-    }
-
-    const VOICE_MANIFEST = {
-      "006bff71": "say/say_1926_006bff71.mp3",
-      "00a6c2a0": "say/say_2026_00a6c2a0.mp3",
-      "0221ac9c": "say/say_1926_0221ac9c.mp3",
-      "0258851b": "say/say_1926_0258851b.mp3",
-      "031da848": "say/say_1926_031da848.mp3",
-      "03951d8b": "say/say_1926_03951d8b.mp3",
-      "03c59fc3": "say/say_2026_03c59fc3.mp3",
-      "03d8b12d": "say/say_2026_03d8b12d.mp3",
-      "03e00abe": "say/say_1926_03e00abe.mp3",
-      "044d5302": "say/say_2026_044d5302.mp3",
-      "04b998dc": "say/say_2026_04b998dc.mp3",
-      "054dd78e": "say/say_1926_054dd78e.mp3",
-      "05a6a9f5": "say/say_2026_05a6a9f5.mp3",
-      "0681def1": "say/say_1926_0681def1.mp3",
-      "07ab907d": "npc/npc_owl1926_07ab907d.mp3",
-      "08658f3c": "say/say_1926_08658f3c.mp3",
-      "09e1294d": "say/say_1926_09e1294d.mp3",
-      "0a2676f2": "say/say_2026_0a2676f2.mp3",
-      "0a672f23": "say/say_2026_0a672f23.mp3",
-      "0ad738d4": "say/say_1926_0ad738d4.mp3",
-      "0b5edf03": "say/say_2026_0b5edf03.mp3",
-      "0b61c718": "say/say_2026_0b61c718.mp3",
-      "0b99b588": "say/say_2026_0b99b588.mp3",
-      "0c85e8f7": "say/say_1926_0c85e8f7.mp3",
-      "0ce7c823": "npc/npc_owl2026_0ce7c823.mp3",
-      "0cf53f58": "say/say_1926_0cf53f58.mp3",
-      "0d07297b": "say/say_2026_0d07297b.mp3",
-      "0d282236": "say/say_1926_0d282236.mp3",
-      "0d8d96e1": "say/say_1926_0d8d96e1.mp3",
-      "0d93161f": "say/say_1926_0d93161f.mp3",
-      "0db98d72": "npc/npc_owl2026_0db98d72.mp3",
-      "0dfb2444": "say/say_1926_0dfb2444.mp3",
-      "0e8c0a95": "say/say_1926_0e8c0a95.mp3",
-      "0ed3d802": "say/say_2026_0ed3d802.mp3",
-      "0eeaaba0": "say/say_1926_0eeaaba0.mp3",
-      "0f2b4ec8": "say/say_2026_0f2b4ec8.mp3",
-      "10047632": "say/say_1926_10047632.mp3",
-      "108ad55b": "say/say_1926_108ad55b.mp3",
-      "10c2cc42": "say/say_2026_10c2cc42.mp3",
-      "10c87142": "say/say_1926_10c87142.mp3",
-      "11215b05": "say/say_2026_11215b05.mp3",
-      "11d264b4": "say/say_2026_11d264b4.mp3",
-      "12578888": "say/say_1926_12578888.mp3",
-      "1265ca3b": "say/say_1926_1265ca3b.mp3",
-      "12a1f7dd": "say/say_1926_12a1f7dd.mp3",
-      "12edb66d": "say/say_2026_12edb66d.mp3",
-      "130af24e": "say/say_2026_130af24e.mp3",
-      "1373cf44": "say/say_1926_1373cf44.mp3",
-      "13b9b8ae": "say/say_1926_13b9b8ae.mp3",
-      "13da8689": "say/say_1926_13da8689.mp3",
-      "13faf260": "npc/npc_granny_13faf260.mp3",
-      "13ff1ea9": "say/say_2026_13ff1ea9.mp3",
-      "14abc2c4": "say/say_2026_14abc2c4.mp3",
-      "14f21ec4": "say/say_1926_14f21ec4.mp3",
-      "1552a020": "say/say_1926_1552a020.mp3",
-      "15b1b0a9": "say/say_1926_15b1b0a9.mp3",
-      "15d5fd29": "say/say_2026_15d5fd29.mp3",
-      "15e12ad0": "say/say_2026_15e12ad0.mp3",
-      "16a4ec2d": "say/say_2026_16a4ec2d.mp3",
-      "16ca81fb": "say/say_2026_16ca81fb.mp3",
-      "1755f7a2": "say/say_1926_1755f7a2.mp3",
-      "176c3684": "say/say_2026_176c3684.mp3",
-      "1773ccb5": "say/say_2026_1773ccb5.mp3",
-      "17a2642f": "say/say_2026_17a2642f.mp3",
-      "17a6d482": "say/say_1926_17a6d482.mp3",
-      "17b6ca75": "say/say_2026_17b6ca75.mp3",
-      "186546f4": "say/say_1926_186546f4.mp3",
-      "186dce43": "say/say_1926_186dce43.mp3",
-      "189be4c8": "npc/npc_solbot_189be4c8.mp3",
-      "18d89e48": "say/say_1926_18d89e48.mp3",
-      "18e3f85b": "say/say_2026_18e3f85b.mp3",
-      "18e6f9be": "say/say_1926_18e6f9be.mp3",
-      "1957823c": "say/say_1926_1957823c.mp3",
-      "19f57b42": "say/say_2026_19f57b42.mp3",
-      "1a3623fa": "say/say_1926_1a3623fa.mp3",
-      "1a74d210": "say/say_2026_1a74d210.mp3",
-      "1b049da3": "say/say_1926_1b049da3.mp3",
-      "1b0a24cb": "say/say_1926_1b0a24cb.mp3",
-      "1b3dfb6e": "say/say_2026_1b3dfb6e.mp3",
-      "1b4dafb1": "say/say_2026_1b4dafb1.mp3",
-      "1b7a6707": "say/say_1926_1b7a6707.mp3",
-      "1bf6b04d": "say/say_1926_1bf6b04d.mp3",
-      "1c15e981": "say/say_2026_1c15e981.mp3",
-      "1ce35126": "npc/npc_owl2026_1ce35126.mp3",
-      "1d75c4cb": "say/say_2026_1d75c4cb.mp3",
-      "1d95b0d9": "say/say_2026_1d95b0d9.mp3",
-      "1d9bec3c": "say/say_2026_1d9bec3c.mp3",
-      "1f625ed8": "say/say_1926_1f625ed8.mp3",
-      "1fdbd42e": "say/say_1926_1fdbd42e.mp3",
-      "1fdfc25b": "say/say_1926_1fdfc25b.mp3",
-      "1ff83062": "say/say_2026_1ff83062.mp3",
-      "215dbfb9": "say/say_2026_215dbfb9.mp3",
-      "22459be3": "say/say_1926_22459be3.mp3",
-      "2269c2b5": "say/say_1926_2269c2b5.mp3",
-      "227d6e35": "say/say_2026_227d6e35.mp3",
-      "22ac2d1d": "say/say_1926_22ac2d1d.mp3",
-      "22b29005": "say/say_2026_22b29005.mp3",
-      "2300d005": "say/say_2026_2300d005.mp3",
-      "230962b2": "npc/npc_owl2026_230962b2.mp3",
-      "2355d30d": "say/say_2026_2355d30d.mp3",
-      "237c5a73": "say/say_1926_237c5a73.mp3",
-      "23c7090c": "say/say_1926_23c7090c.mp3",
-      "25654eba": "say/say_2026_25654eba.mp3",
-      "258af436": "npc/npc_granny_258af436.mp3",
-      "2600bb8f": "npc/npc_owl1926_2600bb8f.mp3",
-      "2616bc90": "say/say_1926_2616bc90.mp3",
-      "262d3799": "say/say_1926_262d3799.mp3",
-      "264a9a68": "npc/npc_solbot_264a9a68.mp3",
-      "26bda472": "say/say_1926_26bda472.mp3",
-      "26ec6567": "say/say_1926_26ec6567.mp3",
-      "270e403b": "say/say_2026_270e403b.mp3",
-      "27174000": "say/say_1926_27174000.mp3",
-      "27a9fc45": "say/say_1926_27a9fc45.mp3",
-      "27b6e7ee": "say/say_2026_27b6e7ee.mp3",
-      "2868e46a": "say/say_1926_2868e46a.mp3",
-      "28a57813": "say/say_2026_28a57813.mp3",
-      "28afb9d7": "say/say_2026_28afb9d7.mp3",
-      "290d40ad": "say/say_1926_290d40ad.mp3",
-      "29218094": "say/say_2026_29218094.mp3",
-      "296915b8": "say/say_2026_296915b8.mp3",
-      "29d3dd5e": "say/say_2026_29d3dd5e.mp3",
-      "29f35ab8": "say/say_1926_29f35ab8.mp3",
-      "2a95cf18": "say/say_1926_2a95cf18.mp3",
-      "2b2e646e": "say/say_1926_2b2e646e.mp3",
-      "2c21081a": "say/say_1926_2c21081a.mp3",
-      "2c3b60b3": "say/say_1926_2c3b60b3.mp3",
-      "2d2fffe9": "say/say_1926_2d2fffe9.mp3",
-      "2d4f57a1": "say/say_2026_2d4f57a1.mp3",
-      "2daa0aa3": "say/say_2026_2daa0aa3.mp3",
-      "2dc49f72": "say/say_2026_2dc49f72.mp3",
-      "2e389f32": "say/say_1926_2e389f32.mp3",
-      "2e41c544": "say/say_1926_2e41c544.mp3",
-      "2efdfb86": "npc/npc_solbot_2efdfb86.mp3",
-      "2f4f3f17": "say/say_1926_2f4f3f17.mp3",
-      "30889f70": "say/say_1926_30889f70.mp3",
-      "3093c310": "say/say_2026_3093c310.mp3",
-      "30a9d2d9": "say/say_2026_30a9d2d9.mp3",
-      "312b7809": "say/say_2026_312b7809.mp3",
-      "313e5162": "say/say_1926_313e5162.mp3",
-      "3256ce2a": "say/say_2026_3256ce2a.mp3",
-      "336a5504": "say/say_2026_336a5504.mp3",
-      "33d06449": "say/say_2026_33d06449.mp3",
-      "3403aa19": "say/say_2026_3403aa19.mp3",
-      "3523c548": "npc/npc_owl2026_3523c548.mp3",
-      "355bac95": "say/say_2026_355bac95.mp3",
-      "363c87c2": "say/say_1926_363c87c2.mp3",
-      "364b1478": "say/say_2026_364b1478.mp3",
-      "3765b7ec": "say/say_1926_3765b7ec.mp3",
-      "378d0dde": "say/say_1926_378d0dde.mp3",
-      "37a32e1c": "say/say_2026_37a32e1c.mp3",
-      "3811aeb1": "say/say_2026_3811aeb1.mp3",
-      "382f252d": "say/say_1926_382f252d.mp3",
-      "38b50729": "say/say_2026_38b50729.mp3",
-      "393ef75b": "say/say_2026_393ef75b.mp3",
-      "395bca6f": "say/say_2026_395bca6f.mp3",
-      "398e41c9": "say/say_1926_398e41c9.mp3",
-      "399b9078": "say/say_1926_399b9078.mp3",
-      "39ede0e2": "say/say_2026_39ede0e2.mp3",
-      "3a29fb0e": "say/say_1926_3a29fb0e.mp3",
-      "3a6dbe56": "say/say_1926_3a6dbe56.mp3",
-      "3ab2e4f9": "say/say_2026_3ab2e4f9.mp3",
-      "3ae8169f": "say/say_2026_3ae8169f.mp3",
-      "3b605690": "say/say_2026_3b605690.mp3",
-      "3bd2fba1": "npc/npc_owl2026_3bd2fba1.mp3",
-      "3ca53d36": "say/say_2026_3ca53d36.mp3",
-      "3cf94bf8": "say/say_2026_3cf94bf8.mp3",
-      "3d3920eb": "say/say_1926_3d3920eb.mp3",
-      "3d3cf496": "say/say_1926_3d3cf496.mp3",
-      "3dd6a968": "say/say_1926_3dd6a968.mp3",
-      "3ddb404b": "say/say_1926_3ddb404b.mp3",
-      "3df852f0": "say/say_2026_3df852f0.mp3",
-      "3e2241b5": "say/say_2026_3e2241b5.mp3",
-      "3f691d83": "say/say_2026_3f691d83.mp3",
-      "3fb04f88": "say/say_2026_3fb04f88.mp3",
-      "41594d90": "npc/npc_granny_41594d90.mp3",
-      "41b9c9c0": "npc/npc_solbot_41b9c9c0.mp3",
-      "41ea9326": "npc/npc_solbot_41ea9326.mp3",
-      "42ab9d69": "say/say_2026_42ab9d69.mp3",
-      "42c62476": "say/say_2026_42c62476.mp3",
-      "43ebf641": "say/say_2026_43ebf641.mp3",
-      "447b515b": "say/say_1926_447b515b.mp3",
-      "44c518f8": "say/say_1926_44c518f8.mp3",
-      "451f1ab9": "say/say_2026_451f1ab9.mp3",
-      "45532c64": "say/say_2026_45532c64.mp3",
-      "4577d1f4": "say/say_2026_4577d1f4.mp3",
-      "459fe085": "say/say_2026_459fe085.mp3",
-      "45bb8338": "say/say_2026_45bb8338.mp3",
-      "45be2954": "say/say_1926_45be2954.mp3",
-      "4650872c": "say/say_2026_4650872c.mp3",
-      "4673305b": "say/say_2026_4673305b.mp3",
-      "46c37753": "say/say_1926_46c37753.mp3",
-      "477136db": "say/say_1926_477136db.mp3",
-      "47a0b696": "say/say_1926_47a0b696.mp3",
-      "47ac1a64": "say/say_1926_47ac1a64.mp3",
-      "47b7ed87": "say/say_2026_47b7ed87.mp3",
-      "47de4376": "say/say_2026_47de4376.mp3",
-      "480d0aed": "say/say_2026_480d0aed.mp3",
-      "48327d8b": "say/say_1926_48327d8b.mp3",
-      "4899ec79": "say/say_2026_4899ec79.mp3",
-      "49adc317": "npc/npc_owl1926_49adc317.mp3",
-      "49b725f5": "say/say_2026_49b725f5.mp3",
-      "4a28d484": "say/say_2026_4a28d484.mp3",
-      "4a485e1e": "npc/npc_solbot_4a485e1e.mp3",
-      "4b09110d": "say/say_2026_4b09110d.mp3",
-      "4b4d7aac": "say/say_2026_4b4d7aac.mp3",
-      "4b8eaec1": "say/say_2026_4b8eaec1.mp3",
-      "4b962fc5": "say/say_1926_4b962fc5.mp3",
-      "4c098dfb": "say/say_2026_4c098dfb.mp3",
-      "4c29146a": "npc/npc_owl2026_4c29146a.mp3",
-      "4c4605ec": "say/say_1926_4c4605ec.mp3",
-      "4d0e0969": "say/say_1926_4d0e0969.mp3",
-      "4d40b4be": "say/say_1926_4d40b4be.mp3",
-      "4d60823b": "say/say_2026_4d60823b.mp3",
-      "4e6819e0": "say/say_1926_4e6819e0.mp3",
-      "4e896b01": "say/say_2026_4e896b01.mp3",
-      "4ec8489b": "say/say_1926_4ec8489b.mp3",
-      "4f023d9f": "say/say_1926_4f023d9f.mp3",
-      "4f080ae3": "npc/npc_owl2026_4f080ae3.mp3",
-      "4f56dbba": "say/say_2026_4f56dbba.mp3",
-      "50bb3bc2": "npc/npc_solbot_50bb3bc2.mp3",
-      "50fa6eed": "say/say_1926_50fa6eed.mp3",
-      "511210f7": "say/say_1926_511210f7.mp3",
-      "5140d3ef": "say/say_1926_5140d3ef.mp3",
-      "516a3349": "say/say_1926_516a3349.mp3",
-      "51da5937": "say/say_1926_51da5937.mp3",
-      "5235feda": "say/say_1926_5235feda.mp3",
-      "5267a3d2": "say/say_2026_5267a3d2.mp3",
-      "52bbd9f6": "say/say_1926_52bbd9f6.mp3",
-      "53172faf": "say/say_2026_53172faf.mp3",
-      "536e5ab9": "say/say_1926_536e5ab9.mp3",
-      "53bf1e60": "say/say_2026_53bf1e60.mp3",
-      "53c2691f": "npc/npc_owl2026_53c2691f.mp3",
-      "53e2aa7e": "say/say_2026_53e2aa7e.mp3",
-      "5446a4db": "say/say_2026_5446a4db.mp3",
-      "545ed66d": "say/say_2026_545ed66d.mp3",
-      "547476ea": "say/say_1926_547476ea.mp3",
-      "5496cf3d": "say/say_1926_5496cf3d.mp3",
-      "5571eed0": "say/say_2026_5571eed0.mp3",
-      "55df818f": "say/say_1926_55df818f.mp3",
-      "55f3454c": "npc/npc_owl2026_55f3454c.mp3",
-      "564390a6": "say/say_1926_564390a6.mp3",
-      "56bbe451": "say/say_1926_56bbe451.mp3",
-      "5748c20b": "npc/npc_owl2026_5748c20b.mp3",
-      "57605e8c": "say/say_2026_57605e8c.mp3",
-      "582d437d": "say/say_2026_582d437d.mp3",
-      "584ac55e": "say/say_1926_584ac55e.mp3",
-      "58d2b93c": "say/say_1926_58d2b93c.mp3",
-      "58e75c44": "say/say_1926_58e75c44.mp3",
-      "59364395": "say/say_2026_59364395.mp3",
-      "5955398c": "say/say_1926_5955398c.mp3",
-      "596b08e0": "say/say_1926_596b08e0.mp3",
-      "5999b348": "say/say_2026_5999b348.mp3",
-      "59c683d7": "say/say_2026_59c683d7.mp3",
-      "5a25b828": "npc/npc_solbot_5a25b828.mp3",
-      "5a26ee7f": "say/say_1926_5a26ee7f.mp3",
-      "5a5ea727": "say/say_1926_5a5ea727.mp3",
-      "5a7d5111": "npc/npc_owl1926_5a7d5111.mp3",
-      "5b0163ed": "say/say_1926_5b0163ed.mp3",
-      "5b719712": "npc/npc_granny_5b719712.mp3",
-      "5b9bb11b": "say/say_2026_5b9bb11b.mp3",
-      "5c5cfa9b": "say/say_2026_5c5cfa9b.mp3",
-      "5c9d0e52": "say/say_2026_5c9d0e52.mp3",
-      "5cb617ff": "say/say_2026_5cb617ff.mp3",
-      "5d30549c": "say/say_2026_5d30549c.mp3",
-      "5d34e2a1": "say/say_1926_5d34e2a1.mp3",
-      "5d7dccb8": "say/say_1926_5d7dccb8.mp3",
-      "5de43375": "say/say_2026_5de43375.mp3",
-      "5e5163a3": "say/say_2026_5e5163a3.mp3",
-      "5e9fc9b6": "say/say_1926_5e9fc9b6.mp3",
-      "5ef595bf": "say/say_2026_5ef595bf.mp3",
-      "5ef9606c": "say/say_2026_5ef9606c.mp3",
-      "5f90595e": "say/say_2026_5f90595e.mp3",
-      "5fa4ed34": "say/say_1926_5fa4ed34.mp3",
-      "601941c4": "say/say_2026_601941c4.mp3",
-      "60498d92": "say/say_1926_60498d92.mp3",
-      "6062ee74": "say/say_1926_6062ee74.mp3",
-      "6076b263": "say/say_1926_6076b263.mp3",
-      "609b1b75": "say/say_2026_609b1b75.mp3",
-      "61b39e8b": "say/say_1926_61b39e8b.mp3",
-      "61c3c278": "say/say_1926_61c3c278.mp3",
-      "623265f9": "say/say_1926_623265f9.mp3",
-      "62b9a6f9": "say/say_2026_62b9a6f9.mp3",
-      "6310dc69": "say/say_2026_6310dc69.mp3",
-      "63112d26": "say/say_1926_63112d26.mp3",
-      "634a6850": "say/say_2026_634a6850.mp3",
-      "63e00fbc": "say/say_2026_63e00fbc.mp3",
-      "6480d5bd": "say/say_1926_6480d5bd.mp3",
-      "65c5997f": "say/say_1926_65c5997f.mp3",
-      "65ccff1c": "say/say_1926_65ccff1c.mp3",
-      "6659cc5c": "say/say_2026_6659cc5c.mp3",
-      "6683f260": "say/say_2026_6683f260.mp3",
-      "66c6355e": "npc/npc_granny_66c6355e.mp3",
-      "66c8580b": "npc/npc_owl1926_66c8580b.mp3",
-      "66f3a8d9": "say/say_1926_66f3a8d9.mp3",
-      "66ff48c9": "say/say_2026_66ff48c9.mp3",
-      "6776fe6a": "say/say_2026_6776fe6a.mp3",
-      "67f2a60a": "say/say_1926_67f2a60a.mp3",
-      "6816fc40": "say/say_2026_6816fc40.mp3",
-      "69013642": "say/say_2026_69013642.mp3",
-      "6926a819": "say/say_2026_6926a819.mp3",
-      "692d3b06": "say/say_2026_692d3b06.mp3",
-      "6a0ccabe": "say/say_1926_6a0ccabe.mp3",
-      "6a25d37d": "say/say_1926_6a25d37d.mp3",
-      "6a264ac0": "say/say_1926_6a264ac0.mp3",
-      "6b2d8af2": "say/say_2026_6b2d8af2.mp3",
-      "6bb382ae": "npc/npc_owl2026_6bb382ae.mp3",
-      "6c0b95a7": "npc/npc_owl2026_6c0b95a7.mp3",
-      "6cd2c88b": "say/say_1926_6cd2c88b.mp3",
-      "6d158a53": "npc/npc_owl2026_6d158a53.mp3",
-      "6e0f3b1d": "say/say_1926_6e0f3b1d.mp3",
-      "6e80e1e7": "say/say_2026_6e80e1e7.mp3",
-      "6eac5419": "npc/npc_owl1926_6eac5419.mp3",
-      "6f3d4a68": "npc/npc_solbot_6f3d4a68.mp3",
-      "6fb33cca": "say/say_1926_6fb33cca.mp3",
-      "6fe6afcc": "say/say_1926_6fe6afcc.mp3",
-      "6ffb5d12": "say/say_2026_6ffb5d12.mp3",
-      "70488753": "say/say_1926_70488753.mp3",
-      "709613bc": "say/say_2026_709613bc.mp3",
-      "71925dcb": "say/say_2026_71925dcb.mp3",
-      "72a28051": "say/say_2026_72a28051.mp3",
-      "72cfe82a": "say/say_2026_72cfe82a.mp3",
-      "733c12f7": "say/say_1926_733c12f7.mp3",
-      "73a4fa75": "say/say_1926_73a4fa75.mp3",
-      "73af0066": "say/say_2026_73af0066.mp3",
-      "740bf37c": "say/say_2026_740bf37c.mp3",
-      "747f9076": "say/say_2026_747f9076.mp3",
-      "74e64bfd": "say/say_1926_74e64bfd.mp3",
-      "754843d2": "say/say_2026_754843d2.mp3",
-      "7557ccda": "say/say_1926_7557ccda.mp3",
-      "7650ea1d": "say/say_2026_7650ea1d.mp3",
-      "77026646": "say/say_1926_77026646.mp3",
-      "77a90994": "say/say_1926_77a90994.mp3",
-      "77ba50a0": "npc/npc_owl1926_77ba50a0.mp3",
-      "78a1fda9": "say/say_1926_78a1fda9.mp3",
-      "78f611c4": "say/say_1926_78f611c4.mp3",
-      "79252dfd": "say/say_2026_79252dfd.mp3",
-      "7a8ecd8e": "say/say_2026_7a8ecd8e.mp3",
-      "7aa7b4b9": "say/say_1926_7aa7b4b9.mp3",
-      "7ab9ac12": "say/say_2026_7ab9ac12.mp3",
-      "7ae8d390": "say/say_1926_7ae8d390.mp3",
-      "7b800dc2": "say/say_2026_7b800dc2.mp3",
-      "7bc84367": "say/say_1926_7bc84367.mp3",
-      "7bc922bd": "say/say_2026_7bc922bd.mp3",
-      "7c89ff66": "say/say_2026_7c89ff66.mp3",
-      "7c96afb6": "say/say_1926_7c96afb6.mp3",
-      "7cc25519": "say/say_1926_7cc25519.mp3",
-      "7cc42add": "say/say_2026_7cc42add.mp3",
-      "7d007196": "say/say_1926_7d007196.mp3",
-      "7dc977d9": "say/say_1926_7dc977d9.mp3",
-      "7ea9522e": "say/say_2026_7ea9522e.mp3",
-      "7f29dc8a": "say/say_2026_7f29dc8a.mp3",
-      "7f91f4b6": "npc/npc_owl1926_7f91f4b6.mp3",
-      "7f971bef": "say/say_1926_7f971bef.mp3",
-      "7fdd279b": "say/say_2026_7fdd279b.mp3",
-      "7ff229f8": "say/say_1926_7ff229f8.mp3",
-      "801e5131": "say/say_1926_801e5131.mp3",
-      "80dc0f71": "say/say_2026_80dc0f71.mp3",
-      "80e40553": "npc/npc_owl2026_80e40553.mp3",
-      "81bd39a2": "say/say_1926_81bd39a2.mp3",
-      "82038bd7": "npc/npc_solbot_82038bd7.mp3",
-      "8216f2df": "say/say_2026_8216f2df.mp3",
-      "821c219c": "say/say_1926_821c219c.mp3",
-      "82699e4b": "say/say_2026_82699e4b.mp3",
-      "8274ce18": "say/say_1926_8274ce18.mp3",
-      "8301144f": "say/say_2026_8301144f.mp3",
-      "8336d167": "say/say_1926_8336d167.mp3",
-      "83394150": "say/say_2026_83394150.mp3",
-      "83a606e1": "say/say_1926_83a606e1.mp3",
-      "8450ea1e": "say/say_1926_8450ea1e.mp3",
-      "84811e31": "say/say_1926_84811e31.mp3",
-      "848142bf": "say/say_1926_848142bf.mp3",
-      "84bdc504": "say/say_2026_84bdc504.mp3",
-      "84fc1767": "say/say_2026_84fc1767.mp3",
-      "85be5eeb": "say/say_2026_85be5eeb.mp3",
-      "86387f58": "say/say_2026_86387f58.mp3",
-      "867e694e": "say/say_2026_867e694e.mp3",
-      "869f9792": "say/say_1926_869f9792.mp3",
-      "86f4a3a9": "say/say_1926_86f4a3a9.mp3",
-      "86ffbe0b": "say/say_2026_86ffbe0b.mp3",
-      "8755291b": "say/say_2026_8755291b.mp3",
-      "88526df3": "say/say_2026_88526df3.mp3",
-      "8868b3f5": "say/say_1926_8868b3f5.mp3",
-      "8868c61d": "say/say_1926_8868c61d.mp3",
-      "88a2924d": "say/say_2026_88a2924d.mp3",
-      "88a7767d": "say/say_1926_88a7767d.mp3",
-      "88e78973": "say/say_2026_88e78973.mp3",
-      "892e646d": "say/say_2026_892e646d.mp3",
-      "89607648": "say/say_1926_89607648.mp3",
-      "899b8acc": "say/say_1926_899b8acc.mp3",
-      "89bcb8b6": "say/say_2026_89bcb8b6.mp3",
-      "89c53552": "say/say_1926_89c53552.mp3",
-      "89cb9e47": "say/say_1926_89cb9e47.mp3",
-      "8a1900bd": "say/say_1926_8a1900bd.mp3",
-      "8a51617e": "say/say_1926_8a51617e.mp3",
-      "8b7325b8": "say/say_2026_8b7325b8.mp3",
-      "8ba53aa3": "say/say_2026_8ba53aa3.mp3",
-      "8c0b52a9": "npc/npc_solbot_8c0b52a9.mp3",
-      "8c56357c": "say/say_1926_8c56357c.mp3",
-      "8d55cc66": "npc/npc_owl2026_8d55cc66.mp3",
-      "8d77347d": "say/say_2026_8d77347d.mp3",
-      "8db84dba": "say/say_2026_8db84dba.mp3",
-      "8e7add69": "say/say_1926_8e7add69.mp3",
-      "8f84524c": "npc/npc_owl2026_8f84524c.mp3",
-      "9034f0f3": "say/say_2026_9034f0f3.mp3",
-      "9058b5dc": "say/say_2026_9058b5dc.mp3",
-      "90efcca2": "say/say_1926_90efcca2.mp3",
-      "9101df50": "say/say_2026_9101df50.mp3",
-      "910b6428": "say/say_2026_910b6428.mp3",
-      "91457f6e": "say/say_1926_91457f6e.mp3",
-      "9164f6fd": "npc/npc_owl1926_9164f6fd.mp3",
-      "918d6935": "say/say_1926_918d6935.mp3",
-      "9215eeb4": "say/say_1926_9215eeb4.mp3",
-      "92571880": "say/say_1926_92571880.mp3",
-      "9262d925": "say/say_1926_9262d925.mp3",
-      "92ec3b9b": "say/say_2026_92ec3b9b.mp3",
-      "931ac744": "say/say_2026_931ac744.mp3",
-      "93727e5f": "say/say_1926_93727e5f.mp3",
-      "93aa5427": "say/say_2026_93aa5427.mp3",
-      "93e7ba51": "npc/npc_owl2026_93e7ba51.mp3",
-      "94430e9a": "npc/npc_owl2026_94430e9a.mp3",
-      "957b7f1c": "say/say_1926_957b7f1c.mp3",
-      "95b6d598": "say/say_2026_95b6d598.mp3",
-      "95d89e51": "npc/npc_owl2026_95d89e51.mp3",
-      "965ac1f0": "say/say_1926_965ac1f0.mp3",
-      "975c846a": "say/say_2026_975c846a.mp3",
-      "978c610b": "say/say_2026_978c610b.mp3",
-      "97b141fb": "npc/npc_owl1926_97b141fb.mp3",
-      "97b8e0e2": "npc/npc_granny_97b8e0e2.mp3",
-      "981e138e": "say/say_1926_981e138e.mp3",
-      "99a0e7a2": "say/say_1926_99a0e7a2.mp3",
-      "9a2276ce": "say/say_1926_9a2276ce.mp3",
-      "9a9f8414": "say/say_2026_9a9f8414.mp3",
-      "9b8f62bf": "say/say_2026_9b8f62bf.mp3",
-      "9c154f40": "say/say_1926_9c154f40.mp3",
-      "9d0e8772": "say/say_2026_9d0e8772.mp3",
-      "9d1d8144": "say/say_1926_9d1d8144.mp3",
-      "9d598401": "say/say_2026_9d598401.mp3",
-      "9dd3a0e4": "say/say_1926_9dd3a0e4.mp3",
-      "9e61f27f": "say/say_1926_9e61f27f.mp3",
-      "9e793a68": "say/say_1926_9e793a68.mp3",
-      "9e7f69b4": "say/say_1926_9e7f69b4.mp3",
-      "9f4a6eee": "say/say_1926_9f4a6eee.mp3",
-      "9f5b7cec": "say/say_2026_9f5b7cec.mp3",
-      "a0ef15d5": "npc/npc_granny_a0ef15d5.mp3",
-      "a1303617": "say/say_1926_a1303617.mp3",
-      "a1873b13": "say/say_2026_a1873b13.mp3",
-      "a225e3aa": "say/say_1926_a225e3aa.mp3",
-      "a35d81a6": "say/say_2026_a35d81a6.mp3",
-      "a3a639a3": "say/say_2026_a3a639a3.mp3",
-      "a3d9b434": "say/say_1926_a3d9b434.mp3",
-      "a40c9c46": "npc/npc_owl2026_a40c9c46.mp3",
-      "a44bd3c8": "say/say_1926_a44bd3c8.mp3",
-      "a5087e04": "say/say_2026_a5087e04.mp3",
-      "a54518c4": "say/say_1926_a54518c4.mp3",
-      "a54fb583": "say/say_2026_a54fb583.mp3",
-      "a552c860": "say/say_2026_a552c860.mp3",
-      "a671bd84": "say/say_2026_a671bd84.mp3",
-      "a7491df9": "say/say_2026_a7491df9.mp3",
-      "a7b3e421": "say/say_2026_a7b3e421.mp3",
-      "a7ba14b2": "say/say_2026_a7ba14b2.mp3",
-      "a7d1b572": "say/say_2026_a7d1b572.mp3",
-      "a7d2efbb": "say/say_1926_a7d2efbb.mp3",
-      "a7d613bb": "say/say_1926_a7d613bb.mp3",
-      "a8340055": "say/say_1926_a8340055.mp3",
-      "a866fd62": "say/say_2026_a866fd62.mp3",
-      "a8a3d49f": "say/say_1926_a8a3d49f.mp3",
-      "a90ba99f": "say/say_2026_a90ba99f.mp3",
-      "a9c0a0e1": "say/say_2026_a9c0a0e1.mp3",
-      "a9f57061": "say/say_2026_a9f57061.mp3",
-      "aa45bf17": "say/say_2026_aa45bf17.mp3",
-      "aa57e57b": "npc/npc_owl1926_aa57e57b.mp3",
-      "aa5f18e5": "npc/npc_solbot_aa5f18e5.mp3",
-      "aaa1e88e": "say/say_1926_aaa1e88e.mp3",
-      "aaeca64e": "say/say_2026_aaeca64e.mp3",
-      "ab20250a": "say/say_1926_ab20250a.mp3",
-      "acfce5bb": "say/say_1926_acfce5bb.mp3",
-      "ad4456d0": "say/say_1926_ad4456d0.mp3",
-      "adc16b02": "say/say_1926_adc16b02.mp3",
-      "add3e05f": "say/say_1926_add3e05f.mp3",
-      "adfe24e1": "say/say_1926_adfe24e1.mp3",
-      "ae497ade": "say/say_1926_ae497ade.mp3",
-      "ae548fb9": "say/say_1926_ae548fb9.mp3",
-      "ae82672d": "say/say_1926_ae82672d.mp3",
-      "ae895b4f": "say/say_2026_ae895b4f.mp3",
-      "aed2fe1e": "say/say_2026_aed2fe1e.mp3",
-      "afa9bd94": "say/say_1926_afa9bd94.mp3",
-      "b01e7b0f": "say/say_1926_b01e7b0f.mp3",
-      "b02e7d1a": "say/say_2026_b02e7d1a.mp3",
-      "b0c4d0d4": "say/say_1926_b0c4d0d4.mp3",
-      "b0ee46da": "say/say_1926_b0ee46da.mp3",
-      "b179aaa9": "say/say_2026_b179aaa9.mp3",
-      "b17dc7da": "say/say_1926_b17dc7da.mp3",
-      "b251e7de": "say/say_1926_b251e7de.mp3",
-      "b290fe79": "say/say_1926_b290fe79.mp3",
-      "b2c18e18": "say/say_2026_b2c18e18.mp3",
-      "b3757635": "say/say_1926_b3757635.mp3",
-      "b3910d04": "say/say_2026_b3910d04.mp3",
-      "b3db8a10": "say/say_1926_b3db8a10.mp3",
-      "b3e9962f": "say/say_2026_b3e9962f.mp3",
-      "b4005179": "npc/npc_owl2026_b4005179.mp3",
-      "b48f6d6e": "say/say_2026_b48f6d6e.mp3",
-      "b4ab45e4": "say/say_1926_b4ab45e4.mp3",
-      "b58d5f6b": "say/say_1926_b58d5f6b.mp3",
-      "b65d0855": "say/say_2026_b65d0855.mp3",
-      "b71ae533": "say/say_1926_b71ae533.mp3",
-      "b725b898": "say/say_1926_b725b898.mp3",
-      "b7a6ed3a": "npc/npc_solbot_b7a6ed3a.mp3",
-      "b7e3c151": "say/say_2026_b7e3c151.mp3",
-      "b813129f": "say/say_2026_b813129f.mp3",
-      "b89e6af6": "say/say_2026_b89e6af6.mp3",
-      "b8ba59c1": "say/say_1926_b8ba59c1.mp3",
-      "b959f469": "npc/npc_owl2026_b959f469.mp3",
-      "b996d3b8": "say/say_2026_b996d3b8.mp3",
-      "ba9b234f": "say/say_2026_ba9b234f.mp3",
-      "bbd95524": "say/say_2026_bbd95524.mp3",
-      "bc7d9c4c": "say/say_2026_bc7d9c4c.mp3",
-      "bc9ea796": "say/say_2026_bc9ea796.mp3",
-      "bce837f1": "say/say_2026_bce837f1.mp3",
-      "bceac761": "say/say_1926_bceac761.mp3",
-      "bd84e9c6": "say/say_2026_bd84e9c6.mp3",
-      "be0afd37": "say/say_2026_be0afd37.mp3",
-      "bf96b82a": "say/say_1926_bf96b82a.mp3",
-      "bf9984de": "say/say_1926_bf9984de.mp3",
-      "bf9a1f97": "say/say_2026_bf9a1f97.mp3",
-      "bfdc5c00": "say/say_1926_bfdc5c00.mp3",
-      "c10b83c2": "say/say_1926_c10b83c2.mp3",
-      "c150a02b": "say/say_2026_c150a02b.mp3",
-      "c2a042ac": "say/say_1926_c2a042ac.mp3",
-      "c36a3a45": "say/say_1926_c36a3a45.mp3",
-      "c3798a5a": "say/say_2026_c3798a5a.mp3",
-      "c42afbfb": "say/say_1926_c42afbfb.mp3",
-      "c44d7ee0": "say/say_1926_c44d7ee0.mp3",
-      "c50eed96": "say/say_2026_c50eed96.mp3",
-      "c540490b": "say/say_2026_c540490b.mp3",
-      "c5511a60": "say/say_2026_c5511a60.mp3",
-      "c593f20f": "say/say_2026_c593f20f.mp3",
-      "c5a9368f": "say/say_2026_c5a9368f.mp3",
-      "c5c8ac08": "say/say_2026_c5c8ac08.mp3",
-      "c625b002": "say/say_1926_c625b002.mp3",
-      "c633ff8f": "npc/npc_owl2026_c633ff8f.mp3",
-      "c6727c42": "say/say_1926_c6727c42.mp3",
-      "c6c4d44f": "say/say_2026_c6c4d44f.mp3",
-      "c6e75c4b": "say/say_1926_c6e75c4b.mp3",
-      "c7160c7c": "say/say_2026_c7160c7c.mp3",
-      "c743ba4b": "say/say_2026_c743ba4b.mp3",
-      "c767cf60": "say/say_2026_c767cf60.mp3",
-      "c81003d8": "say/say_1926_c81003d8.mp3",
-      "c8417084": "say/say_1926_c8417084.mp3",
-      "c94082b5": "say/say_1926_c94082b5.mp3",
-      "c9d8f5b6": "npc/npc_granny_c9d8f5b6.mp3",
-      "ca116baf": "say/say_1926_ca116baf.mp3",
-      "ca3455f0": "say/say_1926_ca3455f0.mp3",
-      "cb082dfe": "say/say_2026_cb082dfe.mp3",
-      "cb6743f5": "say/say_2026_cb6743f5.mp3",
-      "cb9324a2": "say/say_1926_cb9324a2.mp3",
-      "cbdc5a8c": "npc/npc_owl1926_cbdc5a8c.mp3",
-      "cbdf72f4": "say/say_1926_cbdf72f4.mp3",
-      "cc42ebbb": "say/say_1926_cc42ebbb.mp3",
-      "cca4a054": "say/say_2026_cca4a054.mp3",
-      "cce15cf4": "say/say_1926_cce15cf4.mp3",
-      "ce760ec5": "say/say_1926_ce760ec5.mp3",
-      "cf5d167e": "say/say_2026_cf5d167e.mp3",
-      "cfb95ccc": "say/say_1926_cfb95ccc.mp3",
-      "cfdd15d7": "say/say_2026_cfdd15d7.mp3",
-      "cff4374c": "say/say_2026_cff4374c.mp3",
-      "d0df8023": "say/say_2026_d0df8023.mp3",
-      "d12e2e79": "say/say_1926_d12e2e79.mp3",
-      "d13ca869": "say/say_2026_d13ca869.mp3",
-      "d196abb4": "npc/npc_owl1926_d196abb4.mp3",
-      "d1a439e6": "say/say_2026_d1a439e6.mp3",
-      "d31d3a2d": "say/say_1926_d31d3a2d.mp3",
-      "d33c0301": "say/say_1926_d33c0301.mp3",
-      "d358749b": "say/say_1926_d358749b.mp3",
-      "d35a39db": "say/say_2026_d35a39db.mp3",
-      "d38ed8a7": "npc/npc_owl2026_d38ed8a7.mp3",
-      "d3975d3b": "say/say_2026_d3975d3b.mp3",
-      "d4328837": "say/say_2026_d4328837.mp3",
-      "d557cfbb": "say/say_2026_d557cfbb.mp3",
-      "d57abcdf": "say/say_1926_d57abcdf.mp3",
-      "d5bf4c7b": "say/say_2026_d5bf4c7b.mp3",
-      "d5faabfc": "npc/npc_owl2026_d5faabfc.mp3",
-      "d699c448": "say/say_1926_d699c448.mp3",
-      "d6dcafb4": "say/say_1926_d6dcafb4.mp3",
-      "d6f9cdb6": "npc/npc_owl1926_d6f9cdb6.mp3",
-      "d707c7ae": "say/say_1926_d707c7ae.mp3",
-      "d7ce65d7": "say/say_1926_d7ce65d7.mp3",
-      "d99f5131": "say/say_1926_d99f5131.mp3",
-      "d9a23de7": "say/say_1926_d9a23de7.mp3",
-      "d9d097e7": "npc/npc_owl1926_d9d097e7.mp3",
-      "da084b5b": "say/say_1926_da084b5b.mp3",
-      "da8914c1": "say/say_1926_da8914c1.mp3",
-      "daa49ee3": "say/say_1926_daa49ee3.mp3",
-      "dc0a11e8": "say/say_2026_dc0a11e8.mp3",
-      "dc1cd656": "say/say_1926_dc1cd656.mp3",
-      "dc231537": "npc/npc_owl2026_dc231537.mp3",
-      "dc323e67": "say/say_2026_dc323e67.mp3",
-      "dce7dbee": "say/say_2026_dce7dbee.mp3",
-      "dd41472c": "say/say_1926_dd41472c.mp3",
-      "dd52504e": "say/say_1926_dd52504e.mp3",
-      "dd848402": "say/say_2026_dd848402.mp3",
-      "dd9b5d57": "npc/npc_owl1926_dd9b5d57.mp3",
-      "ddff28c1": "say/say_2026_ddff28c1.mp3",
-      "de72aa28": "say/say_2026_de72aa28.mp3",
-      "de76ddcd": "say/say_1926_de76ddcd.mp3",
-      "df44bad0": "say/say_1926_df44bad0.mp3",
-      "df6949d0": "say/say_1926_df6949d0.mp3",
-      "dfaa8bac": "say/say_1926_dfaa8bac.mp3",
-      "dfdc1cb7": "npc/npc_owl2026_dfdc1cb7.mp3",
-      "dff76e24": "say/say_2026_dff76e24.mp3",
-      "e03e0a06": "npc/npc_owl2026_e03e0a06.mp3",
-      "e07feb39": "say/say_2026_e07feb39.mp3",
-      "e0bd320a": "say/say_2026_e0bd320a.mp3",
-      "e0cfb0e6": "say/say_1926_e0cfb0e6.mp3",
-      "e1185b36": "npc/npc_granny_e1185b36.mp3",
-      "e19f45ad": "say/say_2026_e19f45ad.mp3",
-      "e1a23beb": "npc/npc_owl2026_e1a23beb.mp3",
-      "e1a5ab4a": "say/say_2026_e1a5ab4a.mp3",
-      "e29df0d4": "say/say_2026_e29df0d4.mp3",
-      "e2c9f26c": "say/say_2026_e2c9f26c.mp3",
-      "e3153588": "say/say_2026_e3153588.mp3",
-      "e3a70045": "npc/npc_owl2026_e3a70045.mp3",
-      "e3ad7ba7": "say/say_1926_e3ad7ba7.mp3",
-      "e498d768": "say/say_1926_e498d768.mp3",
-      "e4fb61b0": "say/say_2026_e4fb61b0.mp3",
-      "e581f74a": "say/say_2026_e581f74a.mp3",
-      "e5c977d9": "say/say_2026_e5c977d9.mp3",
-      "e5cd9894": "say/say_2026_e5cd9894.mp3",
-      "e6044f09": "say/say_2026_e6044f09.mp3",
-      "e655e9e3": "say/say_1926_e655e9e3.mp3",
-      "e702339e": "say/say_2026_e702339e.mp3",
-      "e7137f49": "say/say_1926_e7137f49.mp3",
-      "e721998f": "say/say_1926_e721998f.mp3",
-      "e7493f6b": "say/say_1926_e7493f6b.mp3",
-      "e750c25c": "say/say_2026_e750c25c.mp3",
-      "e850d28b": "say/say_1926_e850d28b.mp3",
-      "e8642efc": "say/say_2026_e8642efc.mp3",
-      "e8d1ea1d": "say/say_2026_e8d1ea1d.mp3",
-      "e8d701c3": "npc/npc_owl1926_e8d701c3.mp3",
-      "e8fdf924": "say/say_2026_e8fdf924.mp3",
-      "e92cb264": "say/say_2026_e92cb264.mp3",
-      "e97d98d0": "say/say_1926_e97d98d0.mp3",
-      "e9d862b5": "say/say_2026_e9d862b5.mp3",
-      "ea450bf9": "npc/npc_owl2026_ea450bf9.mp3",
-      "ea7d7426": "say/say_1926_ea7d7426.mp3",
-      "eb08d956": "say/say_1926_eb08d956.mp3",
-      "eba00771": "say/say_2026_eba00771.mp3",
-      "ec499c62": "say/say_2026_ec499c62.mp3",
-      "ecb6b881": "say/say_1926_ecb6b881.mp3",
-      "ecd9cdac": "npc/npc_granny_ecd9cdac.mp3",
-      "ecf2d841": "say/say_2026_ecf2d841.mp3",
-      "ed6aa81e": "say/say_2026_ed6aa81e.mp3",
-      "edb2aca6": "say/say_2026_edb2aca6.mp3",
-      "edb89433": "say/say_1926_edb89433.mp3",
-      "ee035f7a": "say/say_1926_ee035f7a.mp3",
-      "ee0ea7ae": "say/say_1926_ee0ea7ae.mp3",
-      "ee1383fb": "say/say_2026_ee1383fb.mp3",
-      "ee48fc01": "say/say_2026_ee48fc01.mp3",
-      "eea70237": "say/say_1926_eea70237.mp3",
-      "ef12bba0": "say/say_1926_ef12bba0.mp3",
-      "ef461b7b": "say/say_1926_ef461b7b.mp3",
-      "efadf348": "say/say_1926_efadf348.mp3",
-      "f0916431": "say/say_2026_f0916431.mp3",
-      "f0b4be71": "say/say_2026_f0b4be71.mp3",
-      "f11665ae": "say/say_1926_f11665ae.mp3",
-      "f14c4bb3": "npc/npc_owl2026_f14c4bb3.mp3",
-      "f189d2a7": "say/say_2026_f189d2a7.mp3",
-      "f20547c8": "say/say_1926_f20547c8.mp3",
-      "f23cd1b7": "say/say_2026_f23cd1b7.mp3",
-      "f25ec751": "say/say_2026_f25ec751.mp3",
-      "f2e7da24": "say/say_1926_f2e7da24.mp3",
-      "f3cf1218": "say/say_1926_f3cf1218.mp3",
-      "f3e0fddc": "say/say_2026_f3e0fddc.mp3",
-      "f4186123": "say/say_1926_f4186123.mp3",
-      "f528adf7": "say/say_1926_f528adf7.mp3",
-      "f622573f": "say/say_2026_f622573f.mp3",
-      "f642c766": "say/say_1926_f642c766.mp3",
-      "f667845b": "say/say_1926_f667845b.mp3",
-      "f6f9da9e": "say/say_1926_f6f9da9e.mp3",
-      "f71a7063": "say/say_1926_f71a7063.mp3",
-      "f724b9e2": "say/say_2026_f724b9e2.mp3",
-      "f776de3d": "say/say_1926_f776de3d.mp3",
-      "f7921eea": "say/say_1926_f7921eea.mp3",
-      "f7c16bdf": "say/say_1926_f7c16bdf.mp3",
-      "f82725ee": "say/say_1926_f82725ee.mp3",
-      "f8348f5b": "say/say_2026_f8348f5b.mp3",
-      "f876185d": "say/say_1926_f876185d.mp3",
-      "fa1b37ea": "npc/npc_owl1926_fa1b37ea.mp3",
-      "fadef662": "say/say_2026_fadef662.mp3",
-      "fb23fc34": "say/say_2026_fb23fc34.mp3",
-      "fc6fbdb3": "say/say_1926_fc6fbdb3.mp3",
-      "fc701349": "say/say_2026_fc701349.mp3",
-      "fca4021e": "say/say_2026_fca4021e.mp3",
-      "fd36f9c0": "say/say_2026_fd36f9c0.mp3",
-      "fd4baa9d": "say/say_2026_fd4baa9d.mp3",
-      "fdb8b63f": "say/say_1926_fdb8b63f.mp3",
-      "fe054511": "say/say_2026_fe054511.mp3",
-      "fe2922ba": "say/say_1926_fe2922ba.mp3",
-      "fea6dce3": "say/say_2026_fea6dce3.mp3",
-      "ff531c52": "say/say_1926_ff531c52.mp3",
-      "ff695495": "say/say_1926_ff695495.mp3",
-      "ffc71a89": "say/say_1926_ffc71a89.mp3"
-    };
-
-    const gameplayVoiceBufCache = new Map();
-    const gameplayVoiceRawCache = new Map();
-    let activeGameplayVoiceHandle = null;
-    let gameplayVoiceToken = 0;
-
-    function getGameplayVoiceUrls(relPath) {
-      if (!relPath) return [];
-      if (window.location && window.location.protocol === 'file:') {
-        return [VOICE_AUDIO_GITHUB_BASE + relPath];
-      }
-      return [VOICE_AUDIO_LOCAL_BASE + relPath, VOICE_AUDIO_GITHUB_BASE + relPath];
-    }
-
-    function fetchGameplayVoiceArrayBuffer(relPath) {
-      if (gameplayVoiceRawCache.has(relPath)) return gameplayVoiceRawCache.get(relPath);
-      const urls = getGameplayVoiceUrls(relPath);
-      const p = (async () => {
-        for (const url of urls) {
-          try {
-            const res = await fetch(url, { mode: 'cors' });
-            if (res.ok) return await res.arrayBuffer();
-          } catch (_) {}
-        }
-        gameplayVoiceRawCache.delete(relPath);
-        return null;
-      })();
-      gameplayVoiceRawCache.set(relPath, p);
-      return p;
-    }
-
-    async function getDecodedGameplayVoiceBuffer(relPath, ctx) {
-      if (gameplayVoiceBufCache.has(relPath)) return gameplayVoiceBufCache.get(relPath);
-      const raw = await fetchGameplayVoiceArrayBuffer(relPath);
-      if (!raw || !ctx) return null;
-      try {
-        const decoded = await ctx.decodeAudioData(raw.slice(0));
-        gameplayVoiceBufCache.set(relPath, decoded);
-        return decoded;
-      } catch (_) {
-        gameplayVoiceRawCache.delete(relPath);
-        return null;
-      }
-    }
-
-    function stopGameplayVoice() {
-      gameplayVoiceToken += 1;
-      if (activeGameplayVoiceHandle) {
-        activeGameplayVoiceHandle.stop();
-        activeGameplayVoiceHandle = null;
-      }
-    }
-
-    function playGameplayVoice(speakerId, text, onFallback, { onEnded = null } = {}) {
-      stopGameplayVoice();
-      const relPath = VOICE_MANIFEST[voiceHashKey(speakerId, text)];
-      if (!relPath) {
-        if (typeof onFallback === 'function') onFallback();
-        return false;
-      }
-      if (SoundFX.isMuted()) {
-        if (typeof onEnded === 'function') onEnded();
-        return true;
-      }
-
-      const token = gameplayVoiceToken;
-      SoundFX.unlock();
-      const ctx = SoundFX.getContext();
-      if (!ctx) {
-        if (typeof onFallback === 'function') onFallback();
-        return false;
-      }
-
-      (async () => {
-        const buffer = await getDecodedGameplayVoiceBuffer(relPath, ctx);
-        if (token !== gameplayVoiceToken || SoundFX.isMuted()) return;
-        if (!buffer) {
-          if (typeof onFallback === 'function') onFallback();
-          return;
-        }
-        if (ctx.state === 'suspended') {
-          try { await ctx.resume(); } catch (_) {}
-        }
-        if (token !== gameplayVoiceToken || SoundFX.isMuted()) return;
-        const handle = SoundFX.playBuffer(buffer, {
-          volume: 1.15,
-          onEnded: () => {
-            if (token !== gameplayVoiceToken) return;
-            activeGameplayVoiceHandle = null;
-            if (typeof onEnded === 'function') onEnded();
-          }
-        });
-        if (handle) {
-          activeGameplayVoiceHandle = handle;
-        } else if (typeof onFallback === 'function') {
-          onFallback();
-        }
-      })();
-      return true;
-    }
-
     let speechTypeTimer = null;
     let speechTypeToken = 0;
     const speechTyping = {
@@ -7589,7 +7237,7 @@
       if (typeof doneCb === 'function') doneCb();
     }
 
-    function typewriteSpeech({ el, text, speaker, onDone = null, silent = false }) {
+    function typewriteSpeech({ el, text, speaker, onDone = null }) {
       stopSpeechTypewriter();
       if (!el) return;
       const token = speechTypeToken;
@@ -7625,9 +7273,7 @@
       const baseDelay = speeds[speaker] || 30;
       const isQuestion = str.includes('?');
       const isExclaim = str.includes('!');
-      if (!silent) {
-        SoundFX.duck(Math.min(5000, Math.max(900, str.length * 36)));
-      }
+      SoundFX.duck(Math.min(5000, Math.max(900, str.length * 36)));
 
       let idx = 0;
       let syllableCooldown = 0;
@@ -7652,14 +7298,12 @@
         idx += 1;
         el.textContent = str.slice(0, idx);
 
-        if (!silent) {
-          const isLetter = /[a-zA-Z0-9]/.test(ch);
-          if (isLetter && syllableCooldown <= 0) {
-            SoundFX.gibberishSyllable(speaker, ch, idx / str.length, isQuestion, isExclaim);
-            syllableCooldown = speaker === 'owl1926' ? 2 : 1;
-          } else if (isLetter) {
-            syllableCooldown -= 1;
-          }
+        const isLetter = /[a-zA-Z0-9]/.test(ch);
+        if (isLetter && syllableCooldown <= 0) {
+          SoundFX.gibberishSyllable(speaker, ch, idx / str.length, isQuestion, isExclaim);
+          syllableCooldown = speaker === 'owl1926' ? 2 : 1;
+        } else if (isLetter) {
+          syllableCooldown -= 1;
         }
 
         let delay = baseDelay;
@@ -7704,7 +7348,6 @@
     function dismissSpeech() {
       clearTimeout(speechTimer);
       stopSpeechTypewriter();
-      stopGameplayVoice();
       activeSpeechAnchorEl = null;
       dom.speechBubble.classList.remove('visible', 'is-typing', 'is-complete', 'tail-left', 'tail-right');
       dom.rig1926.classList.remove('talking');
@@ -7742,51 +7385,16 @@
       dom.rig2026.classList.remove('talking');
       if (!speaker.startsWith('owl')) rig.classList.add('talking');
 
-      stopGameplayVoice();
       clearTimeout(speechTimer);
-      const stopTalking = () => {
-        dom.rig1926.classList.remove('talking');
-        dom.rig2026.classList.remove('talking');
-      };
-      if (VOICE_MANIFEST[voiceHashKey(speaker, text)]) {
-        let typingDone = false;
-        let voiceDone = SoundFX.isMuted();
-        const maybeStopTalking = () => {
-          if (typingDone && voiceDone) stopTalking();
-        };
-        typewriteSpeech({
-          el: dom.speechText,
-          text,
-          speaker,
-          silent: true,
-          onDone: () => {
-            typingDone = true;
-            maybeStopTalking();
-          }
-        });
-        playGameplayVoice(speaker, text, () => {
-          typewriteSpeech({
-            el: dom.speechText,
-            text,
-            speaker,
-            onDone: stopTalking
-          });
-        }, {
-          onEnded: () => {
-            voiceDone = true;
-            maybeStopTalking();
-          }
-        });
-      } else {
-        playGameplayVoice(speaker, text, () => {
-          typewriteSpeech({
-            el: dom.speechText,
-            text,
-            speaker,
-            onDone: stopTalking
-          });
-        });
-      }
+      typewriteSpeech({
+        el: dom.speechText,
+        text,
+        speaker,
+        onDone: () => {
+          dom.rig1926.classList.remove('talking');
+          dom.rig2026.classList.remove('talking');
+        }
+      });
     }
 
     let suppressBubbleClick = false;
@@ -8681,7 +8289,6 @@
 
     function closeDialogue(silent = false) {
       stopSpeechTypewriter();
-      stopGameplayVoice();
       if (!dialogueState.active) return;
       dialogueState.active = false;
       dialogueState.npcId = null;
@@ -8691,7 +8298,6 @@
     }
 
     function renderDialogueNode() {
-      stopGameplayVoice();
       const tree = DIALOGUE_TREES[dialogueState.npcId];
       if (!tree) return;
       const node = tree.nodes[dialogueState.nodeId];
@@ -8705,20 +8311,10 @@
       }
 
       const replyText = typeof node.text === 'function' ? node.text(f, inv) : node.text;
-      if (VOICE_MANIFEST[voiceHashKey(tree.speakerId, replyText)]) {
-        typewriteSpeech({
-          el: dom.dlgReply,
-          text: replyText,
-          speaker: tree.speakerId,
-          silent: true
-        });
-      }
-      playGameplayVoice(tree.speakerId, replyText, () => {
-        typewriteSpeech({
-          el: dom.dlgReply,
-          text: replyText,
-          speaker: tree.speakerId
-        });
+      typewriteSpeech({
+        el: dom.dlgReply,
+        text: replyText,
+        speaker: tree.speakerId
       });
 
       const choices = (typeof node.choices === 'function' ? node.choices(f, inv) : node.choices).slice(0, 3);
@@ -9886,29 +9482,38 @@
     // =====================================================================
     // 8. FINALE & CONTEXT-AWARE HINT SYSTEM
     // =====================================================================
+    function showVictoryModal() {
+      const elapsed = Number.isFinite(worldState.finishElapsedSec)
+        ? worldState.finishElapsedSec
+        : Math.floor((Date.now() - worldState.startTime) / 1000);
+      const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
+      const secs = String(elapsed % 60).padStart(2, '0');
+      dom.statTime.textContent = `${mins}:${secs}`;
+      dom.statSwitches.textContent = String(worldState.eraSwitches);
+      dom.statRooms.textContent = String(worldState.roomVisits);
+      dom.victoryModal.classList.add('show');
+    }
+
     function triggerFinale() {
       worldState.won = true;
+      worldState.finishElapsedSec = Math.max(0, Math.floor((Date.now() - worldState.startTime) / 1000));
+      dismissSpeech();
       dom.warpOverlay.classList.remove('active');
       void dom.warpOverlay.offsetWidth;
       dom.warpOverlay.classList.add('active');
       SoundFX.warp();
       spawnBurstEffect(565, 410, '2026');
       syncVisuals();
+      if (typeof preloadCutsceneAudio === 'function') preloadCutsceneAudio('finale');
 
       setTimeout(() => {
-        SoundFX.victory();
-        say('WOOHOO! Back in 2026! Wait—did I really smell like century-old vinegar the whole time?', '1926', 3200);
-      }, 420);
-
-      setTimeout(() => {
-        const elapsed = Math.floor((Date.now() - worldState.startTime) / 1000);
-        const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
-        const secs = String(elapsed % 60).padStart(2, '0');
-        dom.statTime.textContent = `${mins}:${secs}`;
-        dom.statSwitches.textContent = String(worldState.eraSwitches);
-        dom.statRooms.textContent = String(worldState.roomVisits);
-        dom.victoryModal.classList.add('show');
-      }, 3100);
+        if (typeof startFinaleCutscene === 'function') {
+          startFinaleCutscene();
+        } else {
+          SoundFX.victory();
+          showVictoryModal();
+        }
+      }, 680);
     }
 
     function giveHint() {
@@ -10518,11 +10123,6 @@
       SoundFX.unlock();
       const muted = SoundFX.toggleMute();
       if (muted && typeof stopIntroVoice === 'function') stopIntroVoice();
-      if (muted && typeof stopGameplayVoice === 'function') {
-        stopGameplayVoice();
-        dom.rig1926.classList.remove('talking');
-        dom.rig2026.classList.remove('talking');
-      }
       if (muted && typeof introActive !== 'undefined' && introActive && typeof revealAllIntroBubbles === 'function') {
         revealAllIntroBubbles(introIndex);
       }
@@ -10539,6 +10139,17 @@
       dom.victoryModal.classList.remove('show');
       startNewGame();
     });
+
+    if (dom.btnReplayFinale) {
+      dom.btnReplayFinale.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.uiClick(1.1);
+        dom.victoryModal.classList.remove('show');
+        if (typeof startFinaleCutscene === 'function') {
+          startFinaleCutscene();
+        }
+      });
+    }
 
     // Pocket Horizontal Scroll Slider Controller
     let sliderDrag = null;
@@ -10629,46 +10240,291 @@
     window.addEventListener('keydown', unlockAudioOnGesture);
 
     // =====================================================================
-    // 11. TITLE SPLASH & 4-PANEL ANIMATED INTRO CONTROLLER (TAP-ONLY)
+    // 11. TITLE SPLASH & ANIMATED COMIC CUTSCENE CONTROLLER (INTRO + FINALE)
     // =====================================================================
     let introActive = false;
     let introIndex = 0;
+    let activeCutsceneId = 'intro';
     let introSfxTimers = [];
 
-    const INTRO_AUDIO_LOCAL_BASE = './audio/';
-    const INTRO_AUDIO_GITHUB_BASE = 'https://raw.githubusercontent.com/LeoQuindos/chronochute/main/audio/';
-    const INTRO_AUDIO_FILES = [
-      'intro_panel1.mp3',
-      'intro_panel2.mp3',
-      'intro_panel3.mp3',
-      'intro_panel4.mp3'
-    ];
-    const INTRO_BUBBLE_CUES = [
-      [{ slot: 0, at: 0.0 }, { slot: 1, at: 5.5 }],
-      [{ slot: 0, at: 0.0 }],
-      [{ slot: 0, at: 0.0 }, { slot: 1, at: 11.7 }],
-      [{ slot: 0, at: 0.0 }]
-    ];
-    const introRawCache = new Map();
-    const introBufCache = new Map();
+    const CUTSCENE_AUDIO_LOCAL_BASE = './audio/';
+    const CUTSCENE_AUDIO_GITHUB_BASE = 'https://raw.githubusercontent.com/LeoQuindos/chronochute/main/audio/';
+
+    const CUTSCENES = {
+      intro: {
+        getPanels: () => dom.introPanels,
+        audioFiles: [
+          'intro_panel1.mp3',
+          'intro_panel2.mp3',
+          'intro_panel3.mp3',
+          'intro_panel4.mp3'
+        ],
+        bubbleCues: [
+          [{ slot: 0, at: 0.0 }, { slot: 1, at: 5.5 }],
+          [{ slot: 0, at: 0.0 }],
+          [{ slot: 0, at: 0.0 }, { slot: 1, at: 11.7 }],
+          [{ slot: 0, at: 0.0 }]
+        ],
+        mobileSpeech: [
+          {
+            title: '1. THE OVERCONFIDENT TEST RUN',
+            top: {
+              speaker: 'VERA (2026):',
+              speakerCls: 'speaker-2026',
+              text: '“Barnaby, get out! That pod isn’t calibrated for a full century jump!”',
+              tailX: '24%'
+            },
+            bottom: {
+              speaker: 'BARNABY:',
+              speakerCls: 'speaker-1926',
+              text: '“Relax, Vera! Watch me prove it works—what’s the worst that could—”',
+              tailX: '69%',
+              delayed: true
+            }
+          },
+          {
+            title: '2. SHORT-CIRCUIT ACROSS TIME!',
+            top: null,
+            bottom: {
+              speaker: null,
+              speakerCls: 'speaker-narrator',
+              text: 'SNAP! Four quantum parts blow right off the Stabilizer as Barnaby tumbles 100 years into the past!',
+              tailX: '50%'
+            }
+          },
+          {
+            title: '3. CRASH LANDING IN 1926!',
+            top: {
+              speaker: 'BARNABY (1926):',
+              speakerCls: 'speaker-1926',
+              text: '“Good news: time travel works! Bad news: it’s 1926, and the Stabilizer fried on impact!”',
+              tailX: '37%'
+            },
+            bottom: {
+              speaker: 'HOOT-O-MATIC:',
+              speakerCls: 'speaker-owl',
+              text: '“HOOT-CLANK! STRANDED!”',
+              tailX: '77%',
+              delayed: true
+            }
+          },
+          {
+            title: '4. TEAM UP ACROSS 100 YEARS!',
+            titleLime: true,
+            top: {
+              speaker: 'VERA (2026):',
+              speakerCls: 'speaker-2026',
+              text: '“Good news: the Chrono-Chute still links our eras! Drag items to flush tools across time—find 4 parts to bring Barnaby home!”',
+              tailX: '80%'
+            },
+            bottom: null
+          }
+        ],
+        finalHint: 'Tap anywhere to start!',
+        playAudio: (idx) => {
+          if (idx === 0) {
+            SoundFX.setEra('2026', 'cyberlab', false);
+            SoundFX.beamCharge();
+            playCutsceneVoice('intro', 0, () => {
+              if (!introActive) return;
+              revealIntroBubble(0, 0);
+              SoundFX.voiceBlip('2026', 'Barnaby get out!');
+              introSfxTimers.push(setTimeout(() => {
+                if (!introActive) return;
+                revealIntroBubble(0, 1);
+                SoundFX.voiceBlip('1926', 'Relax Vera watch me!');
+              }, 660));
+            });
+          } else if (idx === 1) {
+            SoundFX.warp();
+            introSfxTimers.push(setTimeout(() => { if (introActive) SoundFX.clang(); }, 320));
+            playCutsceneVoice('intro', 1);
+          } else if (idx === 2) {
+            SoundFX.setEra('1926', 'workshop', false);
+            SoundFX.error();
+            SoundFX.fizz();
+            playCutsceneVoice('intro', 2, () => {
+              if (!introActive) return;
+              revealIntroBubble(2, 0);
+              SoundFX.voiceBlip('1926', 'Good news it works!');
+              introSfxTimers.push(setTimeout(() => {
+                if (!introActive) return;
+                revealIntroBubble(2, 1);
+                SoundFX.voiceBlip('owl1926');
+              }, 600));
+            });
+          } else if (idx === 3) {
+            SoundFX.setEra('2026', 'courtyard', false);
+            SoundFX.chuteFlush();
+            introSfxTimers.push(setTimeout(() => { if (introActive) SoundFX.timelineAltered(); }, 420));
+            playCutsceneVoice('intro', 3, () => {
+              if (!introActive) return;
+              revealIntroBubble(3, 0);
+              SoundFX.voiceBlip('2026', 'Flush me tools across time!');
+            });
+          }
+        },
+        onFinish: () => {
+          if (worldState) {
+            worldState.startTime = Date.now();
+            SoundFX.setEra(worldState.activeEra, worldState.room[worldState.activeEra], false);
+            updateCameraLayout({ snap: true, followChar: true });
+          }
+          setTimeout(() => {
+            say('Barnaby’s stuck in 1926! Explore the Courtyard, Cyber-Lab, and beyond to find 4 parts for the Time-Stabilizer!', '2026', 5000);
+          }, 240);
+        }
+      },
+      finale: {
+        getPanels: () => dom.finalePanels,
+        audioFiles: [
+          'finale_panel1.mp3',
+          'finale_panel2.mp3',
+          'finale_panel3.mp3'
+        ],
+        bubbleCues: [
+          [{ slot: 0, at: 0.0 }, { slot: 1, at: 6.55 }],
+          [{ slot: 0, at: 0.0 }, { slot: 1, at: 9.15 }],
+          [{ slot: 0, at: 0.0 }, { slot: 1, at: 7.5 }]
+        ],
+        mobileSpeech: [
+          {
+            title: '1. CENTURY RESCUE BEAM!',
+            titleLime: true,
+            top: {
+              speaker: 'BARNABY (1926):',
+              speakerCls: 'speaker-1926',
+              text: '“WHOA! The rescue beam locked on! Watch the lab, Hoot-O-Matic—I’m heading back to the future!”',
+              tailX: '38%'
+            },
+            bottom: {
+              speaker: 'HOOT-O-MATIC:',
+              speakerCls: 'speaker-owl',
+              text: '“HOOT-CLANK! BON VOYAGE!”',
+              tailX: '79%',
+              delayed: true
+            }
+          },
+          {
+            title: '2. SAFE RETURN (MOSTLY)!',
+            top: {
+              speaker: 'BARNABY (1926):',
+              speakerCls: 'speaker-1926',
+              text: '“WOOHOO! Back in 2026! Wait—did I really smell like century-old vinegar the whole time?”',
+              tailX: '36%'
+            },
+            bottom: {
+              speaker: 'VERA (2026):',
+              speakerCls: 'speaker-2026',
+              text: '“Ten decades of pickled socks, Barnaby. Still glad the Stabilizer held!”',
+              tailX: '64%',
+              delayed: true
+            }
+          },
+          {
+            title: '3. WHAT COULD GO WRONG?!',
+            titleLime: true,
+            top: {
+              speaker: 'BARNABY:',
+              speakerCls: 'speaker-1926',
+              text: '“Anyway, while I was in 1926 I had an idea for a 3026 jump—what’s the worst that could—”',
+              tailX: '74%'
+            },
+            bottom: {
+              speaker: 'HOOTOS 9000:',
+              speakerCls: 'speaker-holo',
+              text: '“HOOT-ERROR: STATISTICALLY, EVERYTHING.”',
+              tailX: '46%',
+              delayed: true
+            }
+          }
+        ],
+        finalHint: 'Tap anywhere for results!',
+        playAudio: (idx) => {
+          if (idx === 0) {
+            SoundFX.setEra('1926', 'workshop', false);
+            SoundFX.beamCharge();
+            introSfxTimers.push(setTimeout(() => { if (introActive) SoundFX.warp(); }, 340));
+            playCutsceneVoice('finale', 0, () => {
+              if (!introActive) return;
+              revealIntroBubble(0, 0);
+              SoundFX.voiceBlip('1926', 'WHOA! Heading back to the future!');
+              introSfxTimers.push(setTimeout(() => {
+                if (!introActive) return;
+                revealIntroBubble(0, 1);
+                SoundFX.voiceBlip('owl1926');
+              }, 680));
+            });
+          } else if (idx === 1) {
+            SoundFX.setEra('2026', 'courtyard', false);
+            SoundFX.victory();
+            playCutsceneVoice('finale', 1, () => {
+              if (!introActive) return;
+              revealIntroBubble(1, 0);
+              SoundFX.voiceBlip('1926', 'Woohoo! Back in 2026!');
+              introSfxTimers.push(setTimeout(() => {
+                if (!introActive) return;
+                revealIntroBubble(1, 1);
+                SoundFX.voiceBlip('2026', 'Ten decades of pickled socks!');
+              }, 720));
+            });
+          } else if (idx === 2) {
+            SoundFX.setEra('2026', 'cyberlab', false);
+            SoundFX.beamCharge();
+            playCutsceneVoice('finale', 2, () => {
+              if (!introActive) return;
+              revealIntroBubble(2, 0);
+              SoundFX.voiceBlip('1926', 'What is the worst that could—');
+              introSfxTimers.push(setTimeout(() => {
+                if (!introActive) return;
+                revealIntroBubble(2, 1);
+                SoundFX.voiceBlip('owl2026');
+              }, 720));
+            });
+          }
+        },
+        onFinish: () => {
+          if (worldState) {
+            SoundFX.setEra(worldState.activeEra, worldState.room[worldState.activeEra], false);
+            updateCameraLayout({ snap: true, followChar: true });
+          }
+          if (typeof showVictoryModal === 'function') {
+            showVictoryModal();
+          }
+        }
+      }
+    };
+
+    const cutsceneRawCache = new Map();
+    const cutsceneBufCache = new Map();
     let activeVoiceHandle = null;
     let introVoiceAudio = new Audio();
     introVoiceAudio.preload = 'auto';
     let introVoiceToken = 0;
     let introCueTimer = null;
 
-    function getIntroVoiceUrls(idx) {
-      const file = INTRO_AUDIO_FILES[idx];
-      if (!file) return [];
-      if (window.location && window.location.protocol === 'file:') {
-        return [INTRO_AUDIO_GITHUB_BASE + file];
-      }
-      return [INTRO_AUDIO_LOCAL_BASE + file, INTRO_AUDIO_GITHUB_BASE + file];
+    function getActiveCutscene() {
+      return CUTSCENES[activeCutsceneId] || CUTSCENES.intro;
     }
 
-    function fetchIntroArrayBuffer(idx) {
-      if (introRawCache.has(idx)) return introRawCache.get(idx);
-      const urls = getIntroVoiceUrls(idx);
+    function getAllCutscenePanels() {
+      return [...(dom.introPanels || []), ...(dom.finalePanels || [])].filter(Boolean);
+    }
+
+    function getCutsceneVoiceUrls(cutsceneId, idx) {
+      const cfg = CUTSCENES[cutsceneId];
+      const file = cfg && cfg.audioFiles[idx];
+      if (!file) return [];
+      if (window.location && window.location.protocol === 'file:') {
+        return [CUTSCENE_AUDIO_GITHUB_BASE + file];
+      }
+      return [CUTSCENE_AUDIO_LOCAL_BASE + file, CUTSCENE_AUDIO_GITHUB_BASE + file];
+    }
+
+    function fetchCutsceneArrayBuffer(cutsceneId, idx) {
+      const key = `${cutsceneId}:${idx}`;
+      if (cutsceneRawCache.has(key)) return cutsceneRawCache.get(key);
+      const urls = getCutsceneVoiceUrls(cutsceneId, idx);
       const p = (async () => {
         for (const url of urls) {
           try {
@@ -10678,32 +10534,35 @@
         }
         return null;
       })();
-      introRawCache.set(idx, p);
+      cutsceneRawCache.set(key, p);
       return p;
     }
 
-    async function getDecodedIntroBuffer(idx, ctx) {
-      if (introBufCache.has(idx)) return introBufCache.get(idx);
-      const raw = await fetchIntroArrayBuffer(idx);
+    async function getDecodedCutsceneBuffer(cutsceneId, idx, ctx) {
+      const key = `${cutsceneId}:${idx}`;
+      if (cutsceneBufCache.has(key)) return cutsceneBufCache.get(key);
+      const raw = await fetchCutsceneArrayBuffer(cutsceneId, idx);
       if (!raw || !ctx) return null;
       try {
         const decoded = await ctx.decodeAudioData(raw.slice(0));
-        introBufCache.set(idx, decoded);
+        cutsceneBufCache.set(key, decoded);
         return decoded;
       } catch (_) {
         return null;
       }
     }
 
-    function preloadIntroAudio() {
-      for (let i = 0; i < INTRO_AUDIO_FILES.length; i++) {
-        fetchIntroArrayBuffer(i);
+    function preloadCutsceneAudio(cutsceneId) {
+      const cfg = CUTSCENES[cutsceneId];
+      if (!cfg) return;
+      for (let i = 0; i < cfg.audioFiles.length; i++) {
+        fetchCutsceneArrayBuffer(cutsceneId, i);
       }
     }
-    preloadIntroAudio();
+    preloadCutsceneAudio('intro');
 
     function resetIntroBubbles(idx) {
-      const panel = dom.introPanels[idx];
+      const panel = getActiveCutscene().getPanels()[idx];
       if (panel) {
         panel.querySelectorAll('.intro-bubble, .intro-bubble-delay').forEach(el => {
           el.classList.remove('is-shown');
@@ -10714,7 +10573,7 @@
     }
 
     function revealIntroBubble(idx, slot) {
-      const panel = dom.introPanels[idx];
+      const panel = getActiveCutscene().getPanels()[idx];
       if (panel) {
         const selector = slot === 0 ? '.intro-bubble' : '.intro-bubble-delay';
         const svgBubble = panel.querySelector(selector);
@@ -10739,7 +10598,7 @@
     }
 
     function revealAllIntroBubbles(idx) {
-      const cues = INTRO_BUBBLE_CUES[idx] || [{ slot: 0, at: 0.0 }];
+      const cues = getActiveCutscene().bubbleCues[idx] || [{ slot: 0, at: 0.0 }];
       cues.forEach(c => revealIntroBubble(idx, c.slot));
     }
 
@@ -10766,11 +10625,12 @@
       } catch (_) {}
     }
 
-    async function playIntroVoice(idx, fallbackFn) {
+    async function playCutsceneVoice(cutsceneId, idx, fallbackFn) {
       stopIntroVoice();
-      if (!introActive) return;
+      if (!introActive || activeCutsceneId !== cutsceneId) return;
 
-      const cues = INTRO_BUBBLE_CUES[idx] || [{ slot: 0, at: 0.0 }];
+      const cfg = CUTSCENES[cutsceneId];
+      const cues = cfg.bubbleCues[idx] || [{ slot: 0, at: 0.0 }];
       const shownSlots = new Set();
 
       function syncCues(currentSec) {
@@ -10794,13 +10654,13 @@
       SoundFX.unlock();
       const ctx = SoundFX.getContext();
       if (ctx) {
-        const buffer = await getDecodedIntroBuffer(idx, ctx);
-        if (token !== introVoiceToken || !introActive || SoundFX.isMuted()) return;
+        const buffer = await getDecodedCutsceneBuffer(cutsceneId, idx, ctx);
+        if (token !== introVoiceToken || !introActive || activeCutsceneId !== cutsceneId || SoundFX.isMuted()) return;
         if (buffer) {
           if (ctx.state === 'suspended') {
             try { await ctx.resume(); } catch (_) {}
           }
-          if (token !== introVoiceToken || !introActive || SoundFX.isMuted()) return;
+          if (token !== introVoiceToken || !introActive || activeCutsceneId !== cutsceneId || SoundFX.isMuted()) return;
           const handle = SoundFX.playBuffer(buffer, {
             volume: 1.15,
             onEnded: () => {
@@ -10832,7 +10692,7 @@
       }
 
       // Offline / file:// HTMLAudio fallback with strict per-attempt guard
-      const urls = getIntroVoiceUrls(idx);
+      const urls = getCutsceneVoiceUrls(cutsceneId, idx);
       if (!urls.length) {
         revealIntroBubble(idx, 0);
         if (typeof fallbackFn === 'function') fallbackFn();
@@ -10843,7 +10703,7 @@
       let settled = false;
 
       function tryNext() {
-        if (settled || token !== introVoiceToken || !introActive || SoundFX.isMuted()) return;
+        if (settled || token !== introVoiceToken || !introActive || activeCutsceneId !== cutsceneId || SoundFX.isMuted()) return;
         if (urlIdx >= urls.length) {
           settled = true;
           stopIntroVoice();
@@ -10915,106 +10775,6 @@
       stopIntroVoice();
     }
 
-    function playIntroPanelAudio(idx) {
-      if (idx === 0) {
-        SoundFX.setEra('2026', 'cyberlab', false);
-        SoundFX.beamCharge();
-        playIntroVoice(0, () => {
-          if (!introActive) return;
-          revealIntroBubble(0, 0);
-          SoundFX.voiceBlip('2026', 'Barnaby get out!');
-          introSfxTimers.push(setTimeout(() => {
-            if (!introActive) return;
-            revealIntroBubble(0, 1);
-            SoundFX.voiceBlip('1926', 'Relax Vera watch me!');
-          }, 660));
-        });
-      } else if (idx === 1) {
-        SoundFX.warp();
-        introSfxTimers.push(setTimeout(() => { if (introActive) SoundFX.clang(); }, 320));
-        playIntroVoice(1);
-      } else if (idx === 2) {
-        SoundFX.setEra('1926', 'workshop', false);
-        SoundFX.error();
-        SoundFX.fizz();
-        playIntroVoice(2, () => {
-          if (!introActive) return;
-          revealIntroBubble(2, 0);
-          SoundFX.voiceBlip('1926', 'Good news it works!');
-          introSfxTimers.push(setTimeout(() => {
-            if (!introActive) return;
-            revealIntroBubble(2, 1);
-            SoundFX.voiceBlip('owl1926');
-          }, 600));
-        });
-      } else if (idx === 3) {
-        SoundFX.setEra('2026', 'courtyard', false);
-        SoundFX.chuteFlush();
-        introSfxTimers.push(setTimeout(() => { if (introActive) SoundFX.timelineAltered(); }, 420));
-        playIntroVoice(3, () => {
-          if (!introActive) return;
-          revealIntroBubble(3, 0);
-          SoundFX.voiceBlip('2026', 'Flush me tools across time!');
-        });
-      }
-    }
-
-    const INTRO_MOBILE_SPEECH = [
-      {
-        title: '1. THE OVERCONFIDENT TEST RUN',
-        top: {
-          speaker: 'VERA (2026):',
-          speakerCls: 'speaker-2026',
-          text: '“Barnaby, get out! That pod isn’t calibrated for a full century jump!”',
-          tailX: '24%'
-        },
-        bottom: {
-          speaker: 'BARNABY:',
-          speakerCls: 'speaker-1926',
-          text: '“Relax, Vera! Watch me prove it works—what’s the worst that could—”',
-          tailX: '69%',
-          delayed: true
-        }
-      },
-      {
-        title: '2. SHORT-CIRCUIT ACROSS TIME!',
-        top: null,
-        bottom: {
-          speaker: null,
-          speakerCls: 'speaker-narrator',
-          text: 'SNAP! Four quantum parts blow right off the Stabilizer as Barnaby tumbles 100 years into the past!',
-          tailX: '50%'
-        }
-      },
-      {
-        title: '3. CRASH LANDING IN 1926!',
-        top: {
-          speaker: 'BARNABY (1926):',
-          speakerCls: 'speaker-1926',
-          text: '“Good news: time travel works! Bad news: it’s 1926, and the Stabilizer fried on impact!”',
-          tailX: '37%'
-        },
-        bottom: {
-          speaker: 'HOOT-O-MATIC:',
-          speakerCls: 'speaker-owl',
-          text: '“HOOT-CLANK! STRANDED!”',
-          tailX: '77%',
-          delayed: true
-        }
-      },
-      {
-        title: '4. TEAM UP ACROSS 100 YEARS!',
-        titleLime: true,
-        top: {
-          speaker: 'VERA (2026):',
-          speakerCls: 'speaker-2026',
-          text: '“Good news: the Chrono-Chute still links our eras! Drag items to flush tools across time—find 4 parts to bring Barnaby home!”',
-          tailX: '80%'
-        },
-        bottom: null
-      }
-    ];
-
     function renderIntroSpeechCard(el, data) {
       if (!el) return;
       el.className = 'intro-mobile-speech';
@@ -11038,21 +10798,34 @@
       el.appendChild(txt);
     }
 
+    function buildCutsceneDots(count) {
+      if (!dom.introDotsWrap) return;
+      dom.introDotsWrap.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'intro-dot';
+        dom.introDotsWrap.appendChild(dot);
+      }
+      dom.introDots = dom.introDotsWrap.querySelectorAll('.intro-dot');
+    }
+
     function showIntroPanel(idx) {
       clearIntroTimers();
-      if (idx >= dom.introPanels.length) {
+      const cfg = getActiveCutscene();
+      const panels = cfg.getPanels();
+      if (idx >= panels.length) {
         finishIntro();
         return;
       }
       introIndex = idx;
-      dom.introPanels.forEach((panel, i) => {
-        panel.classList.remove('active');
-        if (i === idx) {
-          void panel.getBoundingClientRect();
-          panel.classList.add('active');
-        }
-      });
-      const speech = INTRO_MOBILE_SPEECH[idx] || { title: '', top: null, bottom: null };
+      getAllCutscenePanels().forEach(p => p.classList.remove('active'));
+      const activePanel = panels[idx];
+      if (activePanel) {
+        void activePanel.getBoundingClientRect();
+        activePanel.classList.add('active');
+      }
+
+      const speech = cfg.mobileSpeech[idx] || { title: '', top: null, bottom: null };
       if (dom.introMobileTitle) {
         dom.introMobileTitle.textContent = speech.title || '';
         dom.introMobileTitle.classList.toggle('is-lime', Boolean(speech.titleLime));
@@ -11065,36 +10838,46 @@
         dot.classList.toggle('done', i < idx);
       });
       if (dom.introTapHint) {
-        dom.introTapHint.textContent = idx === dom.introPanels.length - 1
-          ? 'Tap anywhere to start!'
+        dom.introTapHint.textContent = idx === panels.length - 1
+          ? cfg.finalHint
           : 'Tap anywhere for next panel';
       }
-      playIntroPanelAudio(idx);
+      cfg.playAudio(idx);
     }
 
-    function startIntro() {
+    function startCutscene(cutsceneId) {
       SoundFX.unlock();
+      activeCutsceneId = CUTSCENES[cutsceneId] ? cutsceneId : 'intro';
+      const cfg = getActiveCutscene();
+      preloadCutsceneAudio(activeCutsceneId);
+      buildCutsceneDots(cfg.getPanels().length);
       dom.titleScreen.classList.remove('show');
+      dom.victoryModal.classList.remove('show');
+      dom.introCutscene.dataset.cutscene = activeCutsceneId;
       dom.introCutscene.classList.add('show');
       introActive = true;
       showIntroPanel(0);
     }
 
+    function startIntro() {
+      startCutscene('intro');
+    }
+
+    function startFinaleCutscene() {
+      startCutscene('finale');
+    }
+
     function finishIntro() {
       clearIntroTimers();
-      stopGameplayVoice();
+      const finishedId = activeCutsceneId;
       introActive = false;
       dom.titleScreen.classList.remove('show');
       dom.introCutscene.classList.remove('show');
-      dom.introPanels.forEach(p => p.classList.remove('active'));
-      if (worldState) {
-        worldState.startTime = Date.now();
-        SoundFX.setEra(worldState.activeEra, worldState.room[worldState.activeEra], false);
-        updateCameraLayout({ snap: true, followChar: true });
+      getAllCutscenePanels().forEach(p => p.classList.remove('active'));
+      const cfg = CUTSCENES[finishedId];
+      if (cfg && typeof cfg.onFinish === 'function') {
+        cfg.onFinish();
       }
-      setTimeout(() => {
-        say('Barnaby’s stuck in 1926! Explore the Courtyard, Cyber-Lab, and beyond to find 4 parts for the Time-Stabilizer!', '2026', 5000);
-      }, 240);
     }
 
     dom.btnTitlePlay.addEventListener('click', () => {
@@ -11106,6 +10889,7 @@
     dom.btnTitleSkip.addEventListener('click', () => {
       SoundFX.unlock();
       SoundFX.uiClick(1.0);
+      activeCutsceneId = 'intro';
       finishIntro();
     });
 
@@ -11145,8 +10929,10 @@
       dom.rig2026.classList.remove('using');
       if (!silentIntro) {
         introActive = false;
+        activeCutsceneId = 'intro';
         dom.titleScreen.classList.remove('show');
         dom.introCutscene.classList.remove('show');
+        getAllCutscenePanels().forEach(p => p.classList.remove('active'));
       }
       worldState = createInitialState();
       SoundFX.setEra(worldState.activeEra, worldState.room[worldState.activeEra], false);
