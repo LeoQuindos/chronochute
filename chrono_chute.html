@@ -2511,6 +2511,47 @@
         transform: translate(-50%, -120%);
       }
     }
+
+    /* ---- Outside Storyteller / Narrator Caption Box ---- */
+    #speech-bubble.speaker-narrator {
+      left: 50%;
+      top: 14px;
+      max-width: min(440px, calc(100% - 28px));
+      padding: 11px 16px 10px;
+      background: rgba(24, 17, 42, 0.86);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #fff8e7;
+      border: 3.5px solid #fbbf24;
+      border-radius: 16px;
+      box-shadow: 0 5px 0 #171024, 0 12px 26px rgba(0, 0, 0, 0.5);
+      transform: translate(-50%, -10px) scale(0.92);
+    }
+
+    #speech-bubble.speaker-narrator.visible {
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    #speech-bubble.speaker-narrator::before,
+    #speech-bubble.speaker-narrator::after {
+      display: none;
+    }
+
+    #speech-bubble.speaker-narrator #speech-speaker {
+      color: #fbbf24;
+      letter-spacing: 1.2px;
+      margin-bottom: 3px;
+    }
+
+    #speech-bubble.speaker-narrator #speech-text {
+      font-style: italic;
+      color: #fff8e7;
+    }
+
+    #speech-bubble.speaker-narrator .speech-hint,
+    #speech-bubble.speaker-narrator.is-complete .speech-hint::after {
+      color: #fde68a;
+    }
     /* =====================================================================
        QUICK TUTORIAL ARROW CUE OVERLAY
        ===================================================================== */
@@ -2731,6 +2772,577 @@
         animation: none !important;
       }
     }
+    /* =====================================================================
+       ENHANCEMENTS: CAUSALITY PINGS, CONTINUE SAVE, CLUE LOG & BADGES
+       ===================================================================== */
+
+    /* Cross-Era Causality Ping ("!") Badge on Portrait Buttons */
+    .era-ping {
+      position: absolute;
+      top: -7px;
+      left: -7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fde047 0%, #f97316 100%);
+      border: 2.5px solid var(--ink);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 var(--ink), 0 0 12px rgba(250, 204, 21, 0.85);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .era-ping.active {
+      display: flex;
+      animation: eraPingPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes eraPingPulse {
+      0%, 100% {
+        transform: scale(1) rotate(-6deg);
+        box-shadow: 0 2px 0 var(--ink), 0 0 8px rgba(250, 204, 21, 0.7);
+      }
+      50% {
+        transform: scale(1.22) rotate(6deg);
+        box-shadow: 0 3px 0 var(--ink), 0 0 16px rgba(249, 115, 22, 0.95);
+      }
+    }
+
+    /* Title Screen Continue Button & Save Meta */
+    .title-continue-btn,
+    #btn-title-continue {
+      padding: 12px 30px;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: var(--cream);
+      border: 4px solid var(--ink);
+      border-radius: 16px;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      letter-spacing: 1.5px;
+      text-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .title-continue-btn:hover,
+    #btn-title-continue:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--ink);
+    }
+
+    .title-continue-btn:active,
+    #btn-title-continue:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .title-save-meta,
+    #title-save-meta {
+      display: inline-block;
+      margin: 10px auto 0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #2d1e4a;
+      color: #fde68a;
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    /* Reset Confirmation Modal */
+    #reset-confirm-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 106;
+      background: rgba(14, 9, 28, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    #reset-confirm-modal.show {
+      display: flex;
+      animation: modalFadeIn 0.16s ease-out;
+    }
+
+    #reset-confirm-modal > div,
+    .reset-confirm-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--cream);
+      color: var(--ink);
+      border: 5px solid var(--ink);
+      border-radius: 22px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 10px 0 var(--ink), 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    #reset-confirm-modal h2,
+    #reset-confirm-modal h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      color: #b45309;
+      margin: 0 0 8px 0;
+    }
+
+    #reset-confirm-modal p {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0 0 16px 0;
+    }
+
+    .reset-actions,
+    #reset-confirm-modal .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    #btn-reset-cancel,
+    #btn-reset-confirm {
+      flex: 1 1 130px;
+      padding: 10px 16px;
+      border: 3.5px solid var(--ink);
+      border-radius: 13px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.1s ease;
+    }
+
+    #btn-reset-cancel {
+      background: #fef3c7;
+      color: var(--ink);
+    }
+
+    #btn-reset-confirm {
+      background: linear-gradient(180deg, #f87171 0%, #dc2626 100%);
+      color: var(--cream);
+      text-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+
+    #btn-reset-cancel:active,
+    #btn-reset-confirm:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    /* Pocket Clue & Stabilizer Log Modal */
+    #clue-log-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 102;
+      background: rgba(14, 9, 28, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    #clue-log-modal.show {
+      display: flex;
+      animation: modalFadeIn 0.16s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    #clue-log-modal > div,
+    .clue-log-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: min(88dvh, 720px);
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      color: var(--ink);
+      border: 5px solid var(--ink);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 0 var(--ink), 0 22px 52px rgba(0, 0, 0, 0.65);
+    }
+
+    .clue-log-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, #2d1e4a 0%, #1c1233 100%);
+      color: var(--cream);
+      border-bottom: 4px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .clue-log-title,
+    #clue-log-title,
+    .clue-log-header .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 1px;
+      color: #fde68a;
+      text-shadow: 2px 2px 0 var(--ink);
+      margin: 0;
+    }
+
+    #btn-log-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 3px solid var(--ink);
+      background: #ef4444;
+      color: var(--cream);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      line-height: 1;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    #btn-log-close:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .clue-log-body {
+      padding: 14px 16px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .log-section-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      letter-spacing: 0.9px;
+      color: #4c1d95;
+      text-transform: uppercase;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #log-parts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .log-part-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      background: #fef3c7;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .log-part-card.status-installed {
+      background: #dcfce7;
+      border-color: #166534;
+    }
+
+    .log-part-card.status-2026 {
+      background: #cffafe;
+    }
+
+    .log-part-card.status-1926 {
+      background: #fde68a;
+    }
+
+    .log-part-card.status-missing {
+      background: #f1f5f9;
+      opacity: 0.88;
+    }
+
+    .log-part-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #221638;
+      border: 2.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .log-part-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .log-part-name {
+      font-size: 0.82rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .log-part-source {
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+
+    .log-status-pill {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .log-status-pill.status-installed {
+      background: #84cc16;
+      color: var(--ink);
+    }
+
+    .log-status-pill.status-2026 {
+      background: #22d3ee;
+      color: var(--ink);
+    }
+
+    .log-status-pill.status-1926 {
+      background: #fbbf24;
+      color: var(--ink);
+    }
+
+    .log-status-pill.status-missing {
+      background: #cbd5e1;
+      color: #334155;
+    }
+
+    #log-clues-list,
+    #log-leads-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .log-entry-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 11px;
+      border-radius: 13px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      background: #ffffff;
+    }
+
+    .log-entry-card.is-clue {
+      background: #fef9c3;
+    }
+
+    .log-entry-card.is-lead {
+      flex-direction: column;
+      gap: 4px;
+      background: #ede9fe;
+    }
+
+    .log-entry-icon {
+      font-size: 1.1rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .log-entry-body {
+      min-width: 0;
+    }
+
+    .log-entry-title {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 1px;
+    }
+
+    .log-entry-detail {
+      font-size: 0.77rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #2e1f47;
+    }
+
+    .log-lead-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #2d1e4a;
+      color: #67e8f9;
+      border: 2px solid var(--ink);
+      font-size: 0.63rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+
+    .log-empty {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2.5px dashed rgba(23, 16, 36, 0.35);
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-style: italic;
+      color: #4c3673;
+      text-align: center;
+    }
+
+    /* Victory Modal Extras: 5-Stat Grid, New Record Pill, Chrononaut Badges */
+    #victory-modal .victory-card {
+      max-width: 480px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #victory-modal .stats-grid {
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      margin-bottom: 12px;
+    }
+
+    .victory-record-pill,
+    #victory-record-pill {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 auto 12px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fde047, #a3e635);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      animation: recordBounce 1.1s ease-in-out infinite;
+    }
+
+    @keyframes recordBounce {
+      0%, 100% { transform: scale(1) rotate(-1deg); }
+      50% { transform: scale(1.06) rotate(1deg); }
+    }
+
+    .victory-badges,
+    #victory-badges {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .victory-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .victory-badge.earned {
+      background: linear-gradient(135deg, #fef08a 0%, #dcfce7 100%);
+    }
+
+    .victory-badge.locked {
+      background: #e2e8f0;
+      opacity: 0.65;
+    }
+
+    .victory-badge-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .victory-badge-meta {
+      min-width: 0;
+    }
+
+    .victory-badge-title {
+      font-size: 0.74rem;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .victory-badge-desc {
+      font-size: 0.64rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #3b285c;
+    }
+
+    /* Responsive Mobile Adjustments */
+    @media (max-width: 520px) {
+      #log-parts-grid,
+      .victory-badges,
+      #victory-badges {
+        grid-template-columns: 1fr;
+      }
+
+      .clue-log-body {
+        padding: 12px;
+      }
+
+      .title-continue-btn,
+      #btn-title-continue {
+        padding: 10px 22px;
+        font-size: 1.24rem;
+      }
+    }
+
+    /* Reduced-Motion Graceful Fallback */
+    @media (prefers-reduced-motion: reduce) {
+      .era-ping.active,
+      .victory-record-pill,
+      #victory-record-pill,
+      #clue-log-modal.show,
+      #reset-confirm-modal.show {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2760,6 +3372,7 @@
             <span class="portrait-name">Barnaby</span>
           </div>
           <span class="inv-badge" id="badge-1926">0</span>
+          <span class="era-ping" id="ping-1926" aria-hidden="true">!</span>
         </button>
 
         <!-- 2026 Vera Portrait (Drop target to flush items to 2026 from ANY room!) -->
@@ -2783,6 +3396,7 @@
             <span class="portrait-name">Vera</span>
           </div>
           <span class="inv-badge" id="badge-2026">0</span>
+          <span class="era-ping" id="ping-2026" aria-hidden="true">!</span>
         </button>
       </div>
 
@@ -2797,6 +3411,7 @@
         </button>
         <button class="hud-btn" id="btn-peek" title="Hotspot Peek">🔍</button>
         <button class="hud-btn" id="btn-hint" title="Context Hint">❓</button>
+        <button class="hud-btn" id="btn-log" title="Clue Log">📓</button>
         <button class="hud-btn active" id="btn-music" title="Toggle Music">🎵</button>
         <button class="hud-btn" id="btn-mute" title="Toggle Audio">🔊</button>
         <button class="hud-btn" id="btn-reset" title="Reset Game">↺</button>
@@ -4798,6 +5413,7 @@
     <div class="victory-card">
       <h1 class="victory-title">TIMELINE SAVED!</h1>
       <p class="victory-sub">Barnaby popped safely out of 1926, HootOS 9000 stopped complaining, and all 4 quantum components held together!</p>
+      <div class="victory-record-pill" id="victory-record-pill" style="display:none;">🏆 NEW RECORD!</div>
       <div class="stats-grid">
         <div class="stat-box">
           <div class="stat-val" id="stat-time">00:00</div>
@@ -4811,10 +5427,55 @@
           <div class="stat-val" id="stat-rooms">0</div>
           <div class="stat-lbl">Room Visits</div>
         </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-hints">0</div>
+          <div class="stat-lbl">Hints Used</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-best">--:--</div>
+          <div class="stat-lbl">Best Time</div>
+        </div>
       </div>
+      <div class="victory-badges" id="victory-badges"></div>
       <div class="victory-actions">
         <button class="play-again-btn" id="btn-play-again">PLAY AGAIN!</button>
         <button type="button" class="replay-finale-btn" id="btn-replay-finale">REPLAY FINALE 🎬</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRM MODAL -->
+  <div id="reset-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="reset-confirm-title">
+    <div class="modal-card reset-confirm-card">
+      <h2 class="modal-title" id="reset-confirm-title">START OVER?</h2>
+      <p class="modal-sub">This will erase your current timeline progress and start a brand-new run.</p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-btn-cancel" id="btn-reset-cancel">KEEP PLAYING</button>
+        <button type="button" class="modal-btn modal-btn-danger" id="btn-reset-confirm">RESET RUN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLUE LOG MODAL -->
+  <div id="clue-log-modal" role="dialog" aria-modal="true" aria-labelledby="clue-log-title">
+    <div class="modal-card clue-log-card">
+      <div class="clue-log-header">
+        <h2 class="modal-title" id="clue-log-title">📓 CHRONO-LOG</h2>
+        <button type="button" class="clue-log-close" id="btn-log-close" aria-label="Close Clue Log">✕</button>
+      </div>
+      <div class="clue-log-body">
+        <section class="log-section">
+          <h3 class="log-section-title">TIME-STABILIZER PARTS</h3>
+          <div class="log-parts-grid" id="log-parts-grid"></div>
+        </section>
+        <section class="log-section">
+          <h3 class="log-section-title">DISCOVERED CLUES</h3>
+          <div class="log-clues-list" id="log-clues-list"></div>
+        </section>
+        <section class="log-section">
+          <h3 class="log-section-title">ACTIVE LEADS</h3>
+          <div class="log-leads-list" id="log-leads-list"></div>
+        </section>
       </div>
     </div>
   </div>
@@ -4884,9 +5545,11 @@
       </div>
       <p class="title-tagline">One overconfident test run. Two eras 100 years apart. Flush tools across the century to rescue Barnaby!</p>
       <div class="title-actions">
+        <button type="button" class="title-continue-btn" id="btn-title-continue" style="display:none;">CONTINUE</button>
         <button type="button" class="title-play-btn" id="btn-title-play">PLAY!</button>
         <button type="button" class="title-skip-btn" id="btn-title-skip">SKIP INTRO →</button>
       </div>
+      <div class="title-save-meta" id="title-save-meta" style="display:none;"></div>
     </div>
   </section>
 
@@ -6003,9 +6666,31 @@
       let masterGain = null;
       let sfxBus = null;
       let musicBus = null;
+      let ambientBus = null;
       let warpFilter = null;
       let era1926Bus = null;
       let era2026Bus = null;
+
+      // Hybrid per-room ambient audio state (noise-only room tone + sparse MP3 accents + milestone loops)
+      const AMBIENT_LOCAL_BASE = './audio/ambient/';
+      const AMBIENT_GITHUB_BASE = 'https://raw.githubusercontent.com/LeoQuindos/chronochute/main/audio/ambient/';
+      const ambientRawCache = new Map();
+      const ambientBufCache = new Map();
+      const ambientDecodeCache = new Map();
+
+      let ambNodes = null;
+      let ambDetailTimer = null;
+      let ambDetailKey = '';
+      let ambAccentToken = 0;
+      let ambLastAccentIdx = -1;
+      let activeAccent = null;
+
+      let ambientFlags = {};
+      let lastAmbientFlagsKey = '';
+      let activeMilestone = null;
+      let pendingMilestoneFile = null;
+      let milestoneToken = 0;
+      const fadingMilestoneTimers = new Set();
 
       // Music scheduler state
       const BPM = 116;
@@ -6017,6 +6702,7 @@
       let duckUntil = 0;
       let duckRestoreTimer = null;
       let noiseBuffer = null;
+      let ambientNoiseBuffer = null;
 
       // Shared 8-bar progression (Cmaj7 - A7 - Dm7 - G7 - Em7 - A7 - Dm7 - G7)
       const BARS = [
@@ -6078,6 +6764,9 @@
           musicBus = ctx.createGain();
           musicBus.connect(masterGain);
 
+          ambientBus = ctx.createGain();
+          ambientBus.connect(masterGain);
+
           warpFilter = ctx.createBiquadFilter();
           warpFilter.type = 'lowpass';
           warpFilter.Q.setValueAtTime(1.2, ctx.currentTime);
@@ -6090,13 +6779,19 @@
           era2026Bus = ctx.createGain();
           era2026Bus.connect(warpFilter);
 
-          // Pre-build reusable 1.2s white noise buffer
+          // Pre-build reusable 1.2s white noise buffer for SFX
           const len = Math.floor(ctx.sampleRate * 1.2);
           noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
           const data = noiseBuffer.getChannelData(0);
           for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
 
+          // Pre-build dedicated ~10s Paul Kellet pink + warm brown noise buffer with 0.5s cosine loop wrap
+          ambientNoiseBuffer = buildAmbientNoiseBuffer(ctx);
+
           updateBusGains(false);
+          if (ctx.state === 'running') {
+            startAmbience();
+          }
         }
         return ctx;
       }
@@ -6105,7 +6800,11 @@
         const c = initGraph();
         if (!c) return null;
         if (c.state === 'suspended') {
-          c.resume().catch(() => {});
+          c.resume().then(() => {
+            startAmbience();
+          }).catch(() => {});
+        } else {
+          startAmbience();
         }
         if (muted) return null;
         return c;
@@ -6123,8 +6822,10 @@
         if (!ctx || !masterGain) return;
         const now = ctx.currentTime;
         const duckFactor = now < duckUntil ? 0.48 : 1.0;
+        const ambDuckFactor = now < duckUntil ? 0.45 : 1.0;
         const mTarget = muted ? 0 : 1.15;
         const musTarget = musicEnabled ? 0.78 * duckFactor : 0;
+        const ambTarget = 0.15 * ambDuckFactor;
         const g1926 = activeEra === '1926' ? 1 : 0;
         const g2026 = activeEra === '2026' ? 1 : 0;
         const roomCutoff = getRoomCutoff();
@@ -6132,12 +6833,14 @@
         if (smooth) {
           masterGain.gain.setTargetAtTime(mTarget, now, 0.025);
           musicBus.gain.setTargetAtTime(musTarget, now, 0.08);
+          if (ambientBus) ambientBus.gain.setTargetAtTime(ambTarget, now, 0.12);
           era1926Bus.gain.setTargetAtTime(g1926, now, 0.14);
           era2026Bus.gain.setTargetAtTime(g2026, now, 0.14);
           warpFilter.frequency.setTargetAtTime(roomCutoff, now, 0.18);
         } else {
           masterGain.gain.setValueAtTime(mTarget, now);
           musicBus.gain.setValueAtTime(musTarget, now);
+          if (ambientBus) ambientBus.gain.setValueAtTime(ambTarget, now);
           era1926Bus.gain.setValueAtTime(g1926, now);
           era2026Bus.gain.setValueAtTime(g2026, now);
           warpFilter.frequency.setValueAtTime(roomCutoff, now);
@@ -6303,6 +7006,550 @@
         }
       }
 
+      function buildAmbientNoiseBuffer(audioCtx) {
+        const durationSec = 10;
+        const wrapSec = 0.5;
+        const len = Math.floor(audioCtx.sampleRate * durationSec);
+        const wrapLen = Math.min(Math.floor(audioCtx.sampleRate * wrapSec), Math.floor(len * 0.25));
+        const warmup = Math.min(4096, Math.floor(audioCtx.sampleRate * 0.1));
+        const totalGen = len + wrapLen;
+        const raw = new Float32Array(totalGen);
+
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        let brown = 0;
+
+        for (let i = -warmup; i < totalGen; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+          b6 = white * 0.115926;
+
+          brown = (brown + 0.02 * white) / 1.02;
+          const sample = pink * 0.65 + (brown * 3.2) * 0.35;
+          if (i >= 0) {
+            raw[i] = Math.max(-0.98, Math.min(0.98, sample));
+          }
+        }
+
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const out = buf.getChannelData(0);
+        for (let i = 0; i < wrapLen; i++) {
+          const angle = (i / wrapLen) * (Math.PI * 0.5);
+          out[i] = raw[i] * Math.sin(angle) + raw[len + i] * Math.cos(angle);
+        }
+        for (let i = wrapLen; i < len; i++) {
+          out[i] = raw[i];
+        }
+        return buf;
+      }
+
+      const AMBIENT_PRESETS = {
+        '1926:courtyard': {
+          airType: 'bandpass', airFreq: 520, airQ: 1.0, airGain: 0.32,
+          lfoFreq: 0.14, lfoFilterDepth: 160, lfoAmpDepth: 0.06,
+          lowFreq: 140, lowGain: 0.04,
+          accents: ['amb_1926_courtyard_birds.mp3', 'amb_1926_courtyard_rustle.mp3'],
+          milestone: 'loop_1926_water_trickle.mp3'
+        },
+        '1926:workshop': {
+          airType: 'lowpass', airFreq: 440, airQ: 0.7, airGain: 0.24,
+          lfoFreq: 0.10, lfoFilterDepth: 55, lfoAmpDepth: 0.03,
+          lowFreq: 165, lowGain: 0.16,
+          accents: ['amb_1926_workshop_clockwork.mp3', 'amb_1926_workshop_woodcreak.mp3'],
+          milestone: null
+        },
+        '1926:observatory': {
+          airType: 'bandpass', airFreq: 740, airQ: 1.4, airGain: 0.30,
+          lfoFreq: 0.17, lfoFilterDepth: 220, lfoAmpDepth: 0.06,
+          lowFreq: 150, lowGain: 0.10,
+          accents: ['amb_1926_observatory_rafter.mp3', 'amb_1926_observatory_orrery.mp3'],
+          milestone: null
+        },
+        '1926:basement': {
+          airType: 'lowpass', airFreq: 310, airQ: 0.85, airGain: 0.26,
+          lfoFreq: 0.13, lfoFilterDepth: 50, lfoAmpDepth: 0.035,
+          lowFreq: 135, lowGain: 0.28,
+          accents: ['amb_1926_basement_drip.mp3', 'amb_1926_basement_yeast.mp3'],
+          milestone: 'loop_1926_boiler_fire.mp3'
+        },
+        '2026:courtyard': {
+          airType: 'bandpass', airFreq: 620, airQ: 1.15, airGain: 0.28,
+          lfoFreq: 0.12, lfoFilterDepth: 175, lfoAmpDepth: 0.05,
+          lowFreq: 140, lowGain: 0.05,
+          accents: ['amb_2026_courtyard_crickets.mp3', 'amb_2026_courtyard_leaves.mp3'],
+          milestone: 'loop_2026_stabilizer_hum.mp3'
+        },
+        '2026:cyberlab': {
+          airType: 'bandpass', airFreq: 540, airQ: 0.85, airGain: 0.20,
+          lfoFreq: 0.08, lfoFilterDepth: 40, lfoAmpDepth: 0.02,
+          lowFreq: 170, lowGain: 0.15,
+          accents: ['amb_2026_cyberlab_telemetry.mp3', 'amb_2026_cyberlab_holo.mp3'],
+          milestone: null
+        },
+        '2026:rooftop': {
+          airType: 'bandpass', airFreq: 860, airQ: 0.95, airGain: 0.34,
+          lfoFreq: 0.19, lfoFilterDepth: 260, lfoAmpDepth: 0.075,
+          lowFreq: 145, lowGain: 0.05,
+          accents: ['amb_2026_rooftop_solbot.mp3', 'amb_2026_rooftop_panels.mp3'],
+          milestone: 'loop_2026_solar_beam.mp3'
+        },
+        '2026:sublab': {
+          airType: 'bandpass', airFreq: 1350, airQ: 0.9, airGain: 0.20,
+          lfoFreq: 0.11, lfoFilterDepth: 150, lfoAmpDepth: 0.025,
+          lowFreq: 125, lowGain: 0.28,
+          accents: ['amb_2026_sublab_cryo.mp3', 'amb_2026_sublab_mainframe.mp3'],
+          milestone: null
+        }
+      };
+
+      function getRoomAmbientPreset(era, room) {
+        const key = `${era}:${room}`;
+        if (AMBIENT_PRESETS[key]) return AMBIENT_PRESETS[key];
+        return era === '1926' ? AMBIENT_PRESETS['1926:courtyard'] : AMBIENT_PRESETS['2026:courtyard'];
+      }
+
+      function getAmbientUrls(filename) {
+        if (!filename) return [];
+        if (typeof window !== 'undefined' && window.location && window.location.protocol === 'file:') {
+          return [AMBIENT_GITHUB_BASE + filename];
+        }
+        return [AMBIENT_LOCAL_BASE + filename, AMBIENT_GITHUB_BASE + filename];
+      }
+
+      function fetchAmbientArrayBuffer(filename) {
+        if (!filename) return Promise.resolve(null);
+        if (ambientRawCache.has(filename)) return ambientRawCache.get(filename);
+        if (typeof fetch !== 'function') return Promise.resolve(null);
+        const urls = getAmbientUrls(filename);
+        const p = (async () => {
+          for (const url of urls) {
+            try {
+              const res = await fetch(url, { mode: 'cors' });
+              if (res.ok) return await res.arrayBuffer();
+            } catch (_) {}
+          }
+          return null;
+        })();
+        ambientRawCache.set(filename, p);
+        return p;
+      }
+
+      async function getDecodedAmbientBuffer(filename, audioCtx) {
+        if (!filename || !audioCtx) return null;
+        if (ambientBufCache.has(filename)) return ambientBufCache.get(filename);
+        if (ambientDecodeCache.has(filename)) return ambientDecodeCache.get(filename);
+        const p = (async () => {
+          const raw = await fetchAmbientArrayBuffer(filename);
+          if (!raw) return null;
+          try {
+            const decoded = await audioCtx.decodeAudioData(raw.slice(0));
+            ambientBufCache.set(filename, decoded);
+            return decoded;
+          } catch (_) {
+            return null;
+          } finally {
+            ambientDecodeCache.delete(filename);
+          }
+        })();
+        ambientDecodeCache.set(filename, p);
+        return p;
+      }
+
+      function prefetchRoomAmbient(roomKey) {
+        const preset = AMBIENT_PRESETS[roomKey];
+        if (!preset) return;
+        const files = [...(preset.accents || [])];
+        if (preset.milestone) files.push(preset.milestone);
+        files.forEach((file) => {
+          if (ctx) {
+            getDecodedAmbientBuffer(file, ctx).catch(() => {});
+          } else {
+            fetchAmbientArrayBuffer(file).catch(() => {});
+          }
+        });
+      }
+
+      function getAmbientFlagsKey(flags) {
+        const f = flags || {};
+        return [
+          f.pumpFixed ? 1 : 0,
+          f.waterOn ? 1 : 0,
+          f.boilerLit ? 1 : 0,
+          f.mirrorAligned ? 1 : 0,
+          f.batteryInstalled ? 1 : 0,
+          f.coilInstalled ? 1 : 0,
+          f.prismInstalled ? 1 : 0,
+          f.crystalInstalled ? 1 : 0
+        ].join('');
+      }
+
+      function getDesiredMilestone(roomKey, flags) {
+        const f = flags || {};
+        if (roomKey === '1926:courtyard' && f.pumpFixed && f.waterOn) {
+          return { file: 'loop_1926_water_trickle.mp3', gain: 0.72 };
+        }
+        if (roomKey === '1926:basement' && f.boilerLit) {
+          return { file: 'loop_1926_boiler_fire.mp3', gain: 0.75 };
+        }
+        if (roomKey === '2026:courtyard') {
+          const installedCount = [
+            f.batteryInstalled,
+            f.coilInstalled,
+            f.prismInstalled,
+            f.crystalInstalled
+          ].filter(Boolean).length;
+          if (installedCount > 0) {
+            return { file: 'loop_2026_stabilizer_hum.mp3', gain: 0.38 + installedCount * 0.12 };
+          }
+        }
+        if (roomKey === '2026:rooftop' && f.mirrorAligned) {
+          return { file: 'loop_2026_solar_beam.mp3', gain: 0.72 };
+        }
+        return null;
+      }
+
+      function fadeOutMilestone(m) {
+        if (!m || !ctx) return;
+        const now = ctx.currentTime;
+        try {
+          m.gainNode.gain.cancelScheduledValues(now);
+          m.gainNode.gain.setValueAtTime(m.gainNode.gain.value, now);
+          m.gainNode.gain.setTargetAtTime(0, now, 0.11);
+        } catch (_) {}
+        const timer = setTimeout(() => {
+          fadingMilestoneTimers.delete(timer);
+          try { m.srcNode.stop(); } catch (_) {}
+          try { m.srcNode.disconnect(); m.gainNode.disconnect(); } catch (_) {}
+        }, 420);
+        fadingMilestoneTimers.add(timer);
+      }
+
+      function syncMilestoneLoop() {
+        if (!ctx || ctx.state !== 'running' || !ambientBus) return;
+        const roomKey = `${activeEra}:${activeRoom}`;
+        const desired = getDesiredMilestone(roomKey, ambientFlags);
+
+        if (!desired) {
+          milestoneToken += 1;
+          pendingMilestoneFile = null;
+          if (activeMilestone) {
+            fadeOutMilestone(activeMilestone);
+            activeMilestone = null;
+          }
+          return;
+        }
+
+        if (activeMilestone && activeMilestone.file === desired.file) {
+          milestoneToken += 1;
+          pendingMilestoneFile = null;
+          if (Math.abs(activeMilestone.targetGain - desired.gain) > 0.005) {
+            activeMilestone.targetGain = desired.gain;
+            activeMilestone.gainNode.gain.setTargetAtTime(desired.gain, ctx.currentTime, 0.11);
+          }
+          return;
+        }
+
+        if (pendingMilestoneFile === desired.file) {
+          return;
+        }
+
+        if (activeMilestone) {
+          fadeOutMilestone(activeMilestone);
+          activeMilestone = null;
+        }
+
+        const token = ++milestoneToken;
+        pendingMilestoneFile = desired.file;
+        getDecodedAmbientBuffer(desired.file, ctx).then((buf) => {
+          if (token !== milestoneToken) return;
+          pendingMilestoneFile = null;
+          if (!buf || !ctx || ctx.state !== 'running' || !ambientBus) return;
+          const currentDesired = getDesiredMilestone(`${activeEra}:${activeRoom}`, ambientFlags);
+          if (!currentDesired || currentDesired.file !== desired.file) return;
+
+          const srcNode = ctx.createBufferSource();
+          srcNode.buffer = buf;
+          srcNode.loop = true;
+
+          const gainNode = ctx.createGain();
+          const now = ctx.currentTime;
+          gainNode.gain.setValueAtTime(0.0001, now);
+          srcNode.connect(gainNode);
+          gainNode.connect(ambientBus);
+
+          srcNode.start(now);
+          gainNode.gain.setTargetAtTime(currentDesired.gain, now, 0.11);
+          activeMilestone = {
+            file: desired.file,
+            srcNode,
+            gainNode,
+            targetGain: currentDesired.gain
+          };
+        }).catch(() => {
+          if (token === milestoneToken) pendingMilestoneFile = null;
+        });
+      }
+
+      function clearAmbientDetailTimer() {
+        ambAccentToken += 1;
+        if (ambDetailTimer) {
+          clearTimeout(ambDetailTimer);
+          ambDetailTimer = null;
+        }
+      }
+
+      function fadeOutActiveAccent() {
+        if (!activeAccent || !ctx) {
+          activeAccent = null;
+          return;
+        }
+        const old = activeAccent;
+        activeAccent = null;
+        const now = ctx.currentTime;
+        try {
+          old.gainNode.gain.cancelScheduledValues(now);
+          old.gainNode.gain.setValueAtTime(old.gainNode.gain.value, now);
+          old.gainNode.gain.setTargetAtTime(0, now, 0.04);
+        } catch (_) {}
+        setTimeout(() => {
+          try { old.src.stop(); } catch (_) {}
+          try { old.src.disconnect(); old.gainNode.disconnect(); } catch (_) {}
+        }, 180);
+      }
+
+      function playFallbackProceduralAccent(key) {
+        if (!ctx || ctx.state !== 'running' || !ambientBus || muted) return;
+        const t = ctx.currentTime + 0.015;
+        if (key === '1926:courtyard') {
+          if (Math.random() < 0.55) {
+            const count = Math.random() < 0.5 ? 2 : 3;
+            const f = 3700 + Math.random() * 340;
+            for (let i = 0; i < count; i++) {
+              schedTone(f, t + i * 0.07, 0.036, 'sine', 0.08, ambientBus, f * 1.03);
+            }
+          } else {
+            schedNoise(t, 0.28, 1250, 'bandpass', 0.07, ambientBus, 920);
+          }
+        } else if (key === '1926:workshop') {
+          if (Math.random() < 0.65) {
+            schedNoise(t, 0.018, 2300, 'bandpass', 0.09, ambientBus);
+            schedNoise(t + 0.36, 0.018, 1900, 'bandpass', 0.08, ambientBus);
+          } else {
+            schedTone(175, t, 0.14, 'triangle', 0.06, ambientBus, 145, 520);
+          }
+        } else if (key === '1926:observatory') {
+          if (Math.random() < 0.6) {
+            schedNoise(t, 0.34, 880, 'bandpass', 0.07, ambientBus, 640);
+          } else {
+            schedTone(540, t, 0.08, 'triangle', 0.055, ambientBus, 510, 1400);
+          }
+        } else if (key === '1926:basement') {
+          if (Math.random() < 0.6) {
+            const f = 660 + Math.random() * 240;
+            schedTone(f, t, 0.062, 'sine', 0.12, ambientBus, f * 1.72);
+          } else {
+            schedTone(280 + Math.random() * 90, t, 0.07, 'sine', 0.08, ambientBus, 410);
+          }
+        } else if (key === '2026:courtyard') {
+          if (Math.random() < 0.6) {
+            const f = 4150 + Math.random() * 220;
+            for (let i = 0; i < 3; i++) {
+              schedTone(f, t + i * 0.048, 0.022, 'sine', 0.055, ambientBus);
+            }
+          } else {
+            schedNoise(t, 0.26, 1750, 'bandpass', 0.065, ambientBus, 1200);
+          }
+        } else if (key === '2026:cyberlab') {
+          if (Math.random() < 0.5) {
+            schedTone(980, t, 0.045, 'sine', 0.05, ambientBus, 1240);
+          } else {
+            schedNoise(t, 0.18, 1400, 'bandpass', 0.05, ambientBus);
+          }
+        } else if (key === '2026:rooftop') {
+          if (Math.random() < 0.65) {
+            schedNoise(t, 0.38, 1100, 'bandpass', 0.075, ambientBus, 780);
+          } else {
+            schedTone(620, t, 0.06, 'sine', 0.05, ambientBus, 790);
+          }
+        } else if (key === '2026:sublab') {
+          if (Math.random() < 0.55) {
+            schedNoise(t, 0.24, 3400, 'highpass', 0.055, ambientBus);
+          } else {
+            schedNoise(t, 0.025, 2600, 'bandpass', 0.06, ambientBus);
+          }
+        }
+      }
+
+      function scheduleAmbientDetail(forceReschedule = false, isEntry = false) {
+        const key = `${activeEra}:${activeRoom}`;
+        const preset = getRoomAmbientPreset(activeEra, activeRoom);
+
+        if (!forceReschedule && ambDetailKey === key && ambDetailTimer) {
+          return;
+        }
+
+        ambDetailKey = key;
+        clearAmbientDetailTimer();
+
+        if (!ctx || ctx.state !== 'running' || !ambientBus) return;
+
+        const delayMs = isEntry
+          ? 1800 + Math.random() * 800
+          : 6000 + Math.random() * 9000;
+
+        const token = ++ambAccentToken;
+        ambDetailTimer = setTimeout(() => {
+          ambDetailTimer = null;
+          if (token !== ambAccentToken) return;
+          if (!ctx || ctx.state !== 'running' || !ambientBus) return;
+
+          const currentKey = `${activeEra}:${activeRoom}`;
+          if (currentKey !== key) {
+            scheduleAmbientDetail(true, true);
+            return;
+          }
+
+          if (!muted && preset.accents && preset.accents.length > 0) {
+            const accents = preset.accents;
+            let idx = Math.floor(Math.random() * accents.length);
+            if (accents.length > 1 && idx === ambLastAccentIdx) {
+              idx = (idx + 1 + Math.floor(Math.random() * (accents.length - 1))) % accents.length;
+            }
+            ambLastAccentIdx = idx;
+            const file = accents[idx];
+
+            getDecodedAmbientBuffer(file, ctx).then((buf) => {
+              if (token !== ambAccentToken) return;
+              if (!ctx || ctx.state !== 'running' || !ambientBus || muted) return;
+              if (`${activeEra}:${activeRoom}` !== key) return;
+
+              if (buf) {
+                fadeOutActiveAccent();
+                const src = ctx.createBufferSource();
+                src.buffer = buf;
+                src.playbackRate.setValueAtTime(0.96 + Math.random() * 0.08, ctx.currentTime);
+
+                const gainNode = ctx.createGain();
+                const gainVal = 0.82 + Math.random() * 0.23;
+                gainNode.gain.setValueAtTime(gainVal, ctx.currentTime);
+
+                src.connect(gainNode);
+                gainNode.connect(ambientBus);
+
+                const entry = { src, gainNode };
+                activeAccent = entry;
+                src.onended = () => {
+                  if (activeAccent === entry) activeAccent = null;
+                  try { src.disconnect(); gainNode.disconnect(); } catch (_) {}
+                };
+                src.start(ctx.currentTime + 0.01);
+              } else {
+                playFallbackProceduralAccent(key);
+              }
+            }).catch(() => {
+              if (token === ambAccentToken && !muted && `${activeEra}:${activeRoom}` === key) {
+                playFallbackProceduralAccent(key);
+              }
+            });
+          }
+
+          scheduleAmbientDetail(true, false);
+        }, delayMs);
+      }
+
+      function updateRoomAmbience(smooth = true) {
+        if (!ctx || !ambNodes) return;
+        const p = getRoomAmbientPreset(activeEra, activeRoom);
+        const now = ctx.currentTime;
+        const tc = 0.24;
+
+        ambNodes.airFilter.type = p.airType;
+
+        const setParam = (param, val) => {
+          if (smooth) {
+            param.setTargetAtTime(val, now, tc);
+          } else {
+            param.setValueAtTime(val, now);
+          }
+        };
+
+        setParam(ambNodes.airFilter.frequency, p.airFreq);
+        setParam(ambNodes.airFilter.Q, p.airQ);
+        setParam(ambNodes.airGain.gain, p.airGain);
+        setParam(ambNodes.lowFilter.frequency, p.lowFreq);
+        setParam(ambNodes.lowGain.gain, p.lowGain);
+        setParam(ambNodes.lfo.frequency, p.lfoFreq);
+        setParam(ambNodes.lfoFilterGain.gain, p.lfoFilterDepth);
+        setParam(ambNodes.lfoAmpGain.gain, p.lfoAmpDepth);
+      }
+
+      function startAmbience() {
+        if (!ctx || ctx.state !== 'running' || !ambientBus || !ambientNoiseBuffer) return;
+        if (ambNodes) {
+          syncMilestoneLoop();
+          if (!ambDetailTimer) scheduleAmbientDetail(false, true);
+          return;
+        }
+
+        const airSrc = ctx.createBufferSource();
+        airSrc.buffer = ambientNoiseBuffer;
+        airSrc.loop = true;
+
+        const airFilter = ctx.createBiquadFilter();
+        const airGain = ctx.createGain();
+
+        const lowFilter = ctx.createBiquadFilter();
+        lowFilter.type = 'lowpass';
+        lowFilter.Q.setValueAtTime(0.7, ctx.currentTime);
+        const lowGain = ctx.createGain();
+
+        const lfo = ctx.createOscillator();
+        lfo.type = 'sine';
+        const lfoFilterGain = ctx.createGain();
+        const lfoAmpGain = ctx.createGain();
+
+        airSrc.connect(airFilter);
+        airFilter.connect(airGain);
+        airGain.connect(ambientBus);
+
+        airSrc.connect(lowFilter);
+        lowFilter.connect(lowGain);
+        lowGain.connect(ambientBus);
+
+        lfo.connect(lfoFilterGain);
+        lfoFilterGain.connect(airFilter.frequency);
+
+        lfo.connect(lfoAmpGain);
+        lfoAmpGain.connect(airGain.gain);
+
+        ambNodes = {
+          airSrc,
+          airFilter,
+          airGain,
+          lowFilter,
+          lowGain,
+          lfo,
+          lfoFilterGain,
+          lfoAmpGain
+        };
+
+        updateRoomAmbience(false);
+
+        const now = ctx.currentTime;
+        airSrc.start(now);
+        lfo.start(now);
+
+        const roomKey = `${activeEra}:${activeRoom}`;
+        prefetchRoomAmbient(roomKey);
+        syncMilestoneLoop();
+        scheduleAmbientDetail(true, true);
+      }
+
       return {
         unlock() {
           const c = initGraph();
@@ -6311,17 +7558,36 @@
             c.resume().then(() => {
               updateBusGains(true);
               startScheduler();
+              startAmbience();
             }).catch(() => {});
           } else {
             updateBusGains(true);
             startScheduler();
+            startAmbience();
           }
         },
         setEra(era, room = 'courtyard', withWarpDip = false) {
+          const prevKey = `${activeEra}:${activeRoom}`;
           activeEra = era;
           activeRoom = room;
+          const nextKey = `${activeEra}:${activeRoom}`;
+          if (prevKey !== nextKey) {
+            ambLastAccentIdx = -1;
+            fadeOutActiveAccent();
+          }
+          clearAmbientDetailTimer();
+          prefetchRoomAmbient(nextKey);
           if (!ctx) return;
           updateBusGains(true);
+          if (ctx.state === 'running') {
+            if (!ambNodes) {
+              startAmbience();
+            } else {
+              updateRoomAmbience(true);
+              syncMilestoneLoop();
+              scheduleAmbientDetail(true, true);
+            }
+          }
           if (withWarpDip && warpFilter && !muted && musicEnabled) {
             const now = ctx.currentTime;
             const roomCutoff = getRoomCutoff();
@@ -6331,10 +7597,31 @@
             warpFilter.frequency.exponentialRampToValueAtTime(roomCutoff, now + 0.48);
           }
         },
+        setAmbientFlags(flags) {
+          const nextKey = getAmbientFlagsKey(flags);
+          if (nextKey === lastAmbientFlagsKey) return;
+          lastAmbientFlagsKey = nextKey;
+          ambientFlags = {
+            pumpFixed: Boolean(flags && flags.pumpFixed),
+            waterOn: Boolean(flags && flags.waterOn),
+            boilerLit: Boolean(flags && flags.boilerLit),
+            mirrorAligned: Boolean(flags && flags.mirrorAligned),
+            batteryInstalled: Boolean(flags && flags.batteryInstalled),
+            coilInstalled: Boolean(flags && flags.coilInstalled),
+            prismInstalled: Boolean(flags && flags.prismInstalled),
+            crystalInstalled: Boolean(flags && flags.crystalInstalled)
+          };
+          if (ctx && ctx.state === 'running') {
+            syncMilestoneLoop();
+          }
+        },
         toggleMusic() {
           musicEnabled = !musicEnabled;
           initGraph();
           updateBusGains(true);
+          if (ctx && ctx.state === 'running') {
+            startAmbience();
+          }
           return musicEnabled;
         },
         isMusicEnabled() {
@@ -6344,6 +7631,9 @@
           muted = !muted;
           initGraph();
           updateBusGains(true);
+          if (ctx && ctx.state === 'running') {
+            startAmbience();
+          }
           return muted;
         },
         isMuted() {
@@ -6355,7 +7645,11 @@
         getContext() {
           const c = initGraph();
           if (c && c.state === 'suspended') {
-            c.resume().catch(() => {});
+            c.resume().then(() => {
+              startAmbience();
+            }).catch(() => {});
+          } else if (c && c.state === 'running') {
+            startAmbience();
           }
           return c;
         },
@@ -6363,7 +7657,11 @@
           const c = initGraph();
           if (!c || !masterGain || muted || !audioBuffer) return null;
           if (c.state === 'suspended') {
-            c.resume().catch(() => {});
+            c.resume().then(() => {
+              startAmbience();
+            }).catch(() => {});
+          } else {
+            startAmbience();
           }
           const src = c.createBufferSource();
           src.buffer = audioBuffer;
@@ -6479,29 +7777,30 @@
           const now = ctx.currentTime;
           const isBarnaby = speaker === '1926';
           const isGranny = speaker === 'granny';
-          const dur = isBarnaby ? 0.072 : (isGranny ? 0.068 : 0.056);
-          const baseFreq = (isBarnaby ? 195 : (isGranny ? 305 : 355)) * jitter * inflect;
+          const isNarrator = speaker === 'narrator';
+          const dur = isNarrator ? 0.076 : (isBarnaby ? 0.072 : (isGranny ? 0.068 : 0.056));
+          const baseFreq = (isNarrator ? 132 : (isBarnaby ? 195 : (isGranny ? 305 : 355))) * jitter * inflect;
 
           const osc = ctx.createOscillator();
-          osc.type = isBarnaby ? 'sawtooth' : 'triangle';
+          osc.type = (isBarnaby || isNarrator) ? 'sawtooth' : 'triangle';
           osc.frequency.setValueAtTime(baseFreq, now);
           osc.frequency.exponentialRampToValueAtTime(
             Math.max(60, baseFreq * (isQuestion && progress > 0.78 ? 1.28 : 1.07)),
             now + dur
           );
 
-          if (isBarnaby || isGranny) {
+          if (isBarnaby || isGranny || isNarrator) {
             const lfo = ctx.createOscillator();
             const lfoGain = ctx.createGain();
-            lfo.frequency.setValueAtTime(isBarnaby ? 14 : 10, now);
-            lfoGain.gain.setValueAtTime(isBarnaby ? 11 : 8, now);
+            lfo.frequency.setValueAtTime(isNarrator ? 9 : (isBarnaby ? 14 : 10), now);
+            lfoGain.gain.setValueAtTime(isNarrator ? 6 : (isBarnaby ? 11 : 8), now);
             lfo.connect(lfoGain);
             lfoGain.connect(osc.frequency);
             lfo.start(now);
             lfo.stop(now + dur + 0.01);
           }
 
-          const formantScale = isBarnaby ? 0.92 : (isGranny ? 1.04 : 1.08);
+          const formantScale = isNarrator ? 0.84 : (isBarnaby ? 0.92 : (isGranny ? 1.04 : 1.08));
           const flt1 = ctx.createBiquadFilter();
           flt1.type = 'bandpass';
           flt1.frequency.setValueAtTime(f1 * formantScale, now);
@@ -6513,7 +7812,7 @@
           flt2.Q.setValueAtTime(5.0, now);
 
           const env = ctx.createGain();
-          const peak = isBarnaby ? 0.14 : (isGranny ? 0.16 : 0.18);
+          const peak = isNarrator ? 0.15 : (isBarnaby ? 0.14 : (isGranny ? 0.16 : 0.18));
           env.gain.setValueAtTime(0.0001, now);
           env.gain.linearRampToValueAtTime(peak, now + 0.01);
           env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
@@ -6975,6 +8274,11 @@
         eraSwitches: 0,
         roomVisits: 1,
         won: false,
+        hintsUsed: 0,
+        hintState: { key: null, tier: 0 },
+        crossEraPing: { '1926': false, '2026': false },
+        npcsTalked: { owl_1926: false, owl_2026: false, npc_granny: false, npc_solbot: false },
+        funFlags: { pickleScientist: false },
         inventories: {
           '1926': [],
           '2026': []
@@ -7063,12 +8367,15 @@
       btnEra2026: document.getElementById('btn-era-2026'),
       badge1926: document.getElementById('badge-1926'),
       badge2026: document.getElementById('badge-2026'),
+      ping1926: document.getElementById('ping-1926'),
+      ping2026: document.getElementById('ping-2026'),
       locationPill: document.getElementById('location-pill'),
       btnMode: document.getElementById('btn-mode'),
       modeIcon: document.getElementById('mode-icon'),
       modeLabel: document.getElementById('mode-label'),
       btnPeek: document.getElementById('btn-peek'),
       btnHint: document.getElementById('btn-hint'),
+      btnLog: document.getElementById('btn-log'),
       btnMusic: document.getElementById('btn-music'),
       btnMute: document.getElementById('btn-mute'),
       btnReset: document.getElementById('btn-reset'),
@@ -7097,7 +8404,12 @@
       statRooms: document.getElementById('stat-rooms'),
       btnPlayAgain: document.getElementById('btn-play-again'),
       btnReplayFinale: document.getElementById('btn-replay-finale'),
+      resetConfirmModal: document.getElementById('reset-confirm-modal'),
+      btnResetCancel: document.getElementById('btn-reset-cancel'),
+      btnResetConfirm: document.getElementById('btn-reset-confirm'),
       titleScreen: document.getElementById('title-screen'),
+      btnTitleContinue: document.getElementById('btn-title-continue'),
+      titleSaveMeta: document.getElementById('title-save-meta'),
       btnTitlePlay: document.getElementById('btn-title-play'),
       btnTitleSkip: document.getElementById('btn-title-skip'),
       introCutscene: document.getElementById('intro-cutscene'),
@@ -7179,6 +8491,16 @@
       dom.btnEra2026.classList.toggle('active', era === '2026');
       dom.badge1926.textContent = worldState.inventories['1926'].length;
       dom.badge2026.textContent = worldState.inventories['2026'].length;
+
+      if (worldState.crossEraPing) {
+        worldState.crossEraPing[era] = false;
+      }
+      if (dom.ping1926) {
+        dom.ping1926.classList.toggle('active', Boolean(worldState.crossEraPing?.['1926']));
+      }
+      if (dom.ping2026) {
+        dom.ping2026.classList.toggle('active', Boolean(worldState.crossEraPing?.['2026']));
+      }
 
       dom.btnMode.classList.toggle('look-mode', worldState.mode === 'look');
       dom.modeIcon.textContent = worldState.mode === 'look' ? '👀' : '🖐️';
@@ -7384,6 +8706,8 @@
       renderInventory();
       updateCameraLayout({ snap: false, followChar: false });
       if (worldState.peekOn) renderPeekTags();
+      if (typeof SoundFX !== 'undefined' && SoundFX.setAmbientFlags) SoundFX.setAmbientFlags(worldState.flags);
+      if (typeof scheduleSaveGame === 'function') scheduleSaveGame();
     }
 
     function renderInventory() {
@@ -7443,7 +8767,7 @@
     let speechTypeTimer = null;
     const VOICE_AUDIO_LOCAL_BASE = './audio/';
     const VOICE_AUDIO_GITHUB_BASE = 'https://raw.githubusercontent.com/LeoQuindos/chronochute/main/audio/';
-    const VOICE_MANIFEST = {"10047632":"say/say_1926_10047632.mp3","12578888":"say/say_1926_12578888.mp3","27174000":"say/say_1926_27174000.mp3","29218094":"say/say_2026_29218094.mp3","59364395":"say/say_2026_59364395.mp3","69013642":"say/say_2026_69013642.mp3","70488753":"say/say_1926_70488753.mp3","77026646":"say/say_1926_77026646.mp3","83394150":"say/say_2026_83394150.mp3","89607648":"say/say_1926_89607648.mp3","92571880":"say/say_1926_92571880.mp3","006bff71":"say/say_1926_006bff71.mp3","00a6c2a0":"say/say_2026_00a6c2a0.mp3","0221ac9c":"say/say_1926_0221ac9c.mp3","0258851b":"say/say_1926_0258851b.mp3","031da848":"say/say_1926_031da848.mp3","03951d8b":"say/say_1926_03951d8b.mp3","03c59fc3":"say/say_2026_03c59fc3.mp3","03d8b12d":"say/say_2026_03d8b12d.mp3","03e00abe":"say/say_1926_03e00abe.mp3","044d5302":"say/say_2026_044d5302.mp3","04b998dc":"say/say_2026_04b998dc.mp3","054dd78e":"say/say_1926_054dd78e.mp3","05a6a9f5":"say/say_2026_05a6a9f5.mp3","0681def1":"say/say_1926_0681def1.mp3","07ab907d":"npc/npc_owl1926_07ab907d.mp3","08658f3c":"say/say_1926_08658f3c.mp3","09e1294d":"say/say_1926_09e1294d.mp3","0a2676f2":"say/say_2026_0a2676f2.mp3","0a672f23":"say/say_2026_0a672f23.mp3","0ad738d4":"say/say_1926_0ad738d4.mp3","0b5edf03":"say/say_2026_0b5edf03.mp3","0b61c718":"say/say_2026_0b61c718.mp3","0b99b588":"say/say_2026_0b99b588.mp3","0c85e8f7":"say/say_1926_0c85e8f7.mp3","0ce7c823":"npc/npc_owl2026_0ce7c823.mp3","0cf53f58":"say/say_1926_0cf53f58.mp3","0d07297b":"say/say_2026_0d07297b.mp3","0d282236":"say/say_1926_0d282236.mp3","0d8d96e1":"say/say_1926_0d8d96e1.mp3","0d93161f":"say/say_1926_0d93161f.mp3","0db98d72":"npc/npc_owl2026_0db98d72.mp3","0dfb2444":"say/say_1926_0dfb2444.mp3","0e8c0a95":"say/say_1926_0e8c0a95.mp3","0ed3d802":"say/say_2026_0ed3d802.mp3","0eeaaba0":"say/say_1926_0eeaaba0.mp3","0f2b4ec8":"say/say_2026_0f2b4ec8.mp3","108ad55b":"say/say_1926_108ad55b.mp3","10c2cc42":"say/say_2026_10c2cc42.mp3","10c87142":"say/say_1926_10c87142.mp3","11215b05":"say/say_2026_11215b05.mp3","11d264b4":"say/say_2026_11d264b4.mp3","1265ca3b":"say/say_1926_1265ca3b.mp3","12a1f7dd":"say/say_1926_12a1f7dd.mp3","12edb66d":"say/say_2026_12edb66d.mp3","130af24e":"say/say_2026_130af24e.mp3","1373cf44":"say/say_1926_1373cf44.mp3","13b9b8ae":"say/say_1926_13b9b8ae.mp3","13da8689":"say/say_1926_13da8689.mp3","13faf260":"npc/npc_granny_13faf260.mp3","13ff1ea9":"say/say_2026_13ff1ea9.mp3","14abc2c4":"say/say_2026_14abc2c4.mp3","14f21ec4":"say/say_1926_14f21ec4.mp3","1552a020":"say/say_1926_1552a020.mp3","15b1b0a9":"say/say_1926_15b1b0a9.mp3","15d5fd29":"say/say_2026_15d5fd29.mp3","15e12ad0":"say/say_2026_15e12ad0.mp3","16a4ec2d":"say/say_2026_16a4ec2d.mp3","16ca81fb":"say/say_2026_16ca81fb.mp3","1755f7a2":"say/say_1926_1755f7a2.mp3","176c3684":"say/say_2026_176c3684.mp3","1773ccb5":"say/say_2026_1773ccb5.mp3","17a2642f":"say/say_2026_17a2642f.mp3","17a6d482":"say/say_1926_17a6d482.mp3","17b6ca75":"say/say_2026_17b6ca75.mp3","186546f4":"say/say_1926_186546f4.mp3","186dce43":"say/say_1926_186dce43.mp3","189be4c8":"npc/npc_solbot_189be4c8.mp3","18d89e48":"say/say_1926_18d89e48.mp3","18e3f85b":"say/say_2026_18e3f85b.mp3","18e6f9be":"say/say_1926_18e6f9be.mp3","1957823c":"say/say_1926_1957823c.mp3","19f57b42":"say/say_2026_19f57b42.mp3","1a3623fa":"say/say_1926_1a3623fa.mp3","1a74d210":"say/say_2026_1a74d210.mp3","1b049da3":"say/say_1926_1b049da3.mp3","1b0a24cb":"say/say_1926_1b0a24cb.mp3","1b3dfb6e":"say/say_2026_1b3dfb6e.mp3","1b4dafb1":"say/say_2026_1b4dafb1.mp3","1b7a6707":"say/say_1926_1b7a6707.mp3","1bf6b04d":"say/say_1926_1bf6b04d.mp3","1c15e981":"say/say_2026_1c15e981.mp3","1ce35126":"npc/npc_owl2026_1ce35126.mp3","1d75c4cb":"say/say_2026_1d75c4cb.mp3","1d95b0d9":"say/say_2026_1d95b0d9.mp3","1d9bec3c":"say/say_2026_1d9bec3c.mp3","1f625ed8":"say/say_1926_1f625ed8.mp3","1fdbd42e":"say/say_1926_1fdbd42e.mp3","1fdfc25b":"say/say_1926_1fdfc25b.mp3","1ff83062":"say/say_2026_1ff83062.mp3","215dbfb9":"say/say_2026_215dbfb9.mp3","22459be3":"say/say_1926_22459be3.mp3","2269c2b5":"say/say_1926_2269c2b5.mp3","227d6e35":"say/say_2026_227d6e35.mp3","22ac2d1d":"say/say_1926_22ac2d1d.mp3","22b29005":"say/say_2026_22b29005.mp3","2300d005":"say/say_2026_2300d005.mp3","230962b2":"npc/npc_owl2026_230962b2.mp3","2355d30d":"say/say_2026_2355d30d.mp3","237c5a73":"say/say_1926_237c5a73.mp3","23c7090c":"say/say_1926_23c7090c.mp3","25654eba":"say/say_2026_25654eba.mp3","258af436":"npc/npc_granny_258af436.mp3","2600bb8f":"npc/npc_owl1926_2600bb8f.mp3","2616bc90":"say/say_1926_2616bc90.mp3","262d3799":"say/say_1926_262d3799.mp3","264a9a68":"npc/npc_solbot_264a9a68.mp3","26bda472":"say/say_1926_26bda472.mp3","26ec6567":"say/say_1926_26ec6567.mp3","270e403b":"say/say_2026_270e403b.mp3","27a9fc45":"say/say_1926_27a9fc45.mp3","27b6e7ee":"say/say_2026_27b6e7ee.mp3","2868e46a":"say/say_1926_2868e46a.mp3","28a57813":"say/say_2026_28a57813.mp3","28afb9d7":"say/say_2026_28afb9d7.mp3","290d40ad":"say/say_1926_290d40ad.mp3","296915b8":"say/say_2026_296915b8.mp3","29d3dd5e":"say/say_2026_29d3dd5e.mp3","29f35ab8":"say/say_1926_29f35ab8.mp3","2a95cf18":"say/say_1926_2a95cf18.mp3","2b2e646e":"say/say_1926_2b2e646e.mp3","2c21081a":"say/say_1926_2c21081a.mp3","2c3b60b3":"say/say_1926_2c3b60b3.mp3","2d2fffe9":"say/say_1926_2d2fffe9.mp3","2d4f57a1":"say/say_2026_2d4f57a1.mp3","2daa0aa3":"say/say_2026_2daa0aa3.mp3","2dc49f72":"say/say_2026_2dc49f72.mp3","2e389f32":"say/say_1926_2e389f32.mp3","2e41c544":"say/say_1926_2e41c544.mp3","2efdfb86":"npc/npc_solbot_2efdfb86.mp3","2f4f3f17":"say/say_1926_2f4f3f17.mp3","30889f70":"say/say_1926_30889f70.mp3","3093c310":"say/say_2026_3093c310.mp3","30a9d2d9":"say/say_2026_30a9d2d9.mp3","312b7809":"say/say_2026_312b7809.mp3","313e5162":"say/say_1926_313e5162.mp3","3256ce2a":"say/say_2026_3256ce2a.mp3","336a5504":"say/say_2026_336a5504.mp3","33d06449":"say/say_2026_33d06449.mp3","3403aa19":"say/say_2026_3403aa19.mp3","3523c548":"npc/npc_owl2026_3523c548.mp3","355bac95":"say/say_2026_355bac95.mp3","363c87c2":"say/say_1926_363c87c2.mp3","364b1478":"say/say_2026_364b1478.mp3","3765b7ec":"say/say_1926_3765b7ec.mp3","378d0dde":"say/say_1926_378d0dde.mp3","37a32e1c":"say/say_2026_37a32e1c.mp3","3811aeb1":"say/say_2026_3811aeb1.mp3","382f252d":"say/say_1926_382f252d.mp3","38b50729":"say/say_2026_38b50729.mp3","393ef75b":"say/say_2026_393ef75b.mp3","395bca6f":"say/say_2026_395bca6f.mp3","398e41c9":"say/say_1926_398e41c9.mp3","399b9078":"say/say_1926_399b9078.mp3","39ede0e2":"say/say_2026_39ede0e2.mp3","3a29fb0e":"say/say_1926_3a29fb0e.mp3","3a6dbe56":"say/say_1926_3a6dbe56.mp3","3ab2e4f9":"say/say_2026_3ab2e4f9.mp3","3ae8169f":"say/say_2026_3ae8169f.mp3","3b605690":"say/say_2026_3b605690.mp3","3bd2fba1":"npc/npc_owl2026_3bd2fba1.mp3","3ca53d36":"say/say_2026_3ca53d36.mp3","3cf94bf8":"say/say_2026_3cf94bf8.mp3","3d3920eb":"say/say_1926_3d3920eb.mp3","3d3cf496":"say/say_1926_3d3cf496.mp3","3dd6a968":"say/say_1926_3dd6a968.mp3","3ddb404b":"say/say_1926_3ddb404b.mp3","3df852f0":"say/say_2026_3df852f0.mp3","3e2241b5":"say/say_2026_3e2241b5.mp3","3f691d83":"say/say_2026_3f691d83.mp3","3fb04f88":"say/say_2026_3fb04f88.mp3","41594d90":"npc/npc_granny_41594d90.mp3","41b9c9c0":"npc/npc_solbot_41b9c9c0.mp3","41ea9326":"npc/npc_solbot_41ea9326.mp3","42ab9d69":"say/say_2026_42ab9d69.mp3","42c62476":"say/say_2026_42c62476.mp3","43ebf641":"say/say_2026_43ebf641.mp3","447b515b":"say/say_1926_447b515b.mp3","44c518f8":"say/say_1926_44c518f8.mp3","451f1ab9":"say/say_2026_451f1ab9.mp3","45532c64":"say/say_2026_45532c64.mp3","4577d1f4":"say/say_2026_4577d1f4.mp3","459fe085":"say/say_2026_459fe085.mp3","45bb8338":"say/say_2026_45bb8338.mp3","45be2954":"say/say_1926_45be2954.mp3","4650872c":"say/say_2026_4650872c.mp3","4673305b":"say/say_2026_4673305b.mp3","46c37753":"say/say_1926_46c37753.mp3","477136db":"say/say_1926_477136db.mp3","47a0b696":"say/say_1926_47a0b696.mp3","47ac1a64":"say/say_1926_47ac1a64.mp3","47b7ed87":"say/say_2026_47b7ed87.mp3","47de4376":"say/say_2026_47de4376.mp3","480d0aed":"say/say_2026_480d0aed.mp3","48327d8b":"say/say_1926_48327d8b.mp3","4899ec79":"say/say_2026_4899ec79.mp3","49adc317":"npc/npc_owl1926_49adc317.mp3","49b725f5":"say/say_2026_49b725f5.mp3","4a28d484":"say/say_2026_4a28d484.mp3","4a485e1e":"npc/npc_solbot_4a485e1e.mp3","4b09110d":"say/say_2026_4b09110d.mp3","4b4d7aac":"say/say_2026_4b4d7aac.mp3","4b8eaec1":"say/say_2026_4b8eaec1.mp3","4b962fc5":"say/say_1926_4b962fc5.mp3","4c098dfb":"say/say_2026_4c098dfb.mp3","4c29146a":"npc/npc_owl2026_4c29146a.mp3","4c4605ec":"say/say_1926_4c4605ec.mp3","4d0e0969":"say/say_1926_4d0e0969.mp3","4d40b4be":"say/say_1926_4d40b4be.mp3","4d60823b":"say/say_2026_4d60823b.mp3","4e6819e0":"say/say_1926_4e6819e0.mp3","4e896b01":"say/say_2026_4e896b01.mp3","4ec8489b":"say/say_1926_4ec8489b.mp3","4f023d9f":"say/say_1926_4f023d9f.mp3","4f080ae3":"npc/npc_owl2026_4f080ae3.mp3","4f56dbba":"say/say_2026_4f56dbba.mp3","50bb3bc2":"npc/npc_solbot_50bb3bc2.mp3","50fa6eed":"say/say_1926_50fa6eed.mp3","511210f7":"say/say_1926_511210f7.mp3","5140d3ef":"say/say_1926_5140d3ef.mp3","516a3349":"say/say_1926_516a3349.mp3","51da5937":"say/say_1926_51da5937.mp3","5235feda":"say/say_1926_5235feda.mp3","5267a3d2":"say/say_2026_5267a3d2.mp3","52bbd9f6":"say/say_1926_52bbd9f6.mp3","53172faf":"say/say_2026_53172faf.mp3","536e5ab9":"say/say_1926_536e5ab9.mp3","53bf1e60":"say/say_2026_53bf1e60.mp3","53c2691f":"npc/npc_owl2026_53c2691f.mp3","53e2aa7e":"say/say_2026_53e2aa7e.mp3","5446a4db":"say/say_2026_5446a4db.mp3","545ed66d":"say/say_2026_545ed66d.mp3","547476ea":"say/say_1926_547476ea.mp3","5496cf3d":"say/say_1926_5496cf3d.mp3","5571eed0":"say/say_2026_5571eed0.mp3","55df818f":"say/say_1926_55df818f.mp3","55f3454c":"npc/npc_owl2026_55f3454c.mp3","564390a6":"say/say_1926_564390a6.mp3","56bbe451":"say/say_1926_56bbe451.mp3","5748c20b":"npc/npc_owl2026_5748c20b.mp3","57605e8c":"say/say_2026_57605e8c.mp3","582d437d":"say/say_2026_582d437d.mp3","584ac55e":"say/say_1926_584ac55e.mp3","58d2b93c":"say/say_1926_58d2b93c.mp3","58e75c44":"say/say_1926_58e75c44.mp3","5955398c":"say/say_1926_5955398c.mp3","596b08e0":"say/say_1926_596b08e0.mp3","5999b348":"say/say_2026_5999b348.mp3","59c683d7":"say/say_2026_59c683d7.mp3","5a25b828":"npc/npc_solbot_5a25b828.mp3","5a26ee7f":"say/say_1926_5a26ee7f.mp3","5a5ea727":"say/say_1926_5a5ea727.mp3","5a7d5111":"npc/npc_owl1926_5a7d5111.mp3","5b0163ed":"say/say_1926_5b0163ed.mp3","5b719712":"npc/npc_granny_5b719712.mp3","5b9bb11b":"say/say_2026_5b9bb11b.mp3","5c5cfa9b":"say/say_2026_5c5cfa9b.mp3","5c9d0e52":"say/say_2026_5c9d0e52.mp3","5cb617ff":"say/say_2026_5cb617ff.mp3","5d30549c":"say/say_2026_5d30549c.mp3","5d34e2a1":"say/say_1926_5d34e2a1.mp3","5d7dccb8":"say/say_1926_5d7dccb8.mp3","5de43375":"say/say_2026_5de43375.mp3","5e5163a3":"say/say_2026_5e5163a3.mp3","5e9fc9b6":"say/say_1926_5e9fc9b6.mp3","5ef595bf":"say/say_2026_5ef595bf.mp3","5ef9606c":"say/say_2026_5ef9606c.mp3","5f90595e":"say/say_2026_5f90595e.mp3","5fa4ed34":"say/say_1926_5fa4ed34.mp3","601941c4":"say/say_2026_601941c4.mp3","60498d92":"say/say_1926_60498d92.mp3","6062ee74":"say/say_1926_6062ee74.mp3","6076b263":"say/say_1926_6076b263.mp3","609b1b75":"say/say_2026_609b1b75.mp3","61b39e8b":"say/say_1926_61b39e8b.mp3","61c3c278":"say/say_1926_61c3c278.mp3","623265f9":"say/say_1926_623265f9.mp3","62b9a6f9":"say/say_2026_62b9a6f9.mp3","6310dc69":"say/say_2026_6310dc69.mp3","63112d26":"say/say_1926_63112d26.mp3","634a6850":"say/say_2026_634a6850.mp3","63e00fbc":"say/say_2026_63e00fbc.mp3","6480d5bd":"say/say_1926_6480d5bd.mp3","65c5997f":"say/say_1926_65c5997f.mp3","65ccff1c":"say/say_1926_65ccff1c.mp3","6659cc5c":"say/say_2026_6659cc5c.mp3","6683f260":"say/say_2026_6683f260.mp3","66c6355e":"npc/npc_granny_66c6355e.mp3","66c8580b":"npc/npc_owl1926_66c8580b.mp3","66f3a8d9":"say/say_1926_66f3a8d9.mp3","66ff48c9":"say/say_2026_66ff48c9.mp3","6776fe6a":"say/say_2026_6776fe6a.mp3","67f2a60a":"say/say_1926_67f2a60a.mp3","6816fc40":"say/say_2026_6816fc40.mp3","6926a819":"say/say_2026_6926a819.mp3","692d3b06":"say/say_2026_692d3b06.mp3","6a0ccabe":"say/say_1926_6a0ccabe.mp3","6a25d37d":"say/say_1926_6a25d37d.mp3","6a264ac0":"say/say_1926_6a264ac0.mp3","6b2d8af2":"say/say_2026_6b2d8af2.mp3","6bb382ae":"npc/npc_owl2026_6bb382ae.mp3","6c0b95a7":"npc/npc_owl2026_6c0b95a7.mp3","6cd2c88b":"say/say_1926_6cd2c88b.mp3","6d158a53":"npc/npc_owl2026_6d158a53.mp3","6e0f3b1d":"say/say_1926_6e0f3b1d.mp3","6e80e1e7":"say/say_2026_6e80e1e7.mp3","6eac5419":"npc/npc_owl1926_6eac5419.mp3","6f3d4a68":"npc/npc_solbot_6f3d4a68.mp3","6fb33cca":"say/say_1926_6fb33cca.mp3","6fe6afcc":"say/say_1926_6fe6afcc.mp3","6ffb5d12":"say/say_2026_6ffb5d12.mp3","709613bc":"say/say_2026_709613bc.mp3","71925dcb":"say/say_2026_71925dcb.mp3","72a28051":"say/say_2026_72a28051.mp3","72cfe82a":"say/say_2026_72cfe82a.mp3","733c12f7":"say/say_1926_733c12f7.mp3","73a4fa75":"say/say_1926_73a4fa75.mp3","73af0066":"say/say_2026_73af0066.mp3","740bf37c":"say/say_2026_740bf37c.mp3","747f9076":"say/say_2026_747f9076.mp3","74e64bfd":"say/say_1926_74e64bfd.mp3","754843d2":"say/say_2026_754843d2.mp3","7557ccda":"say/say_1926_7557ccda.mp3","7650ea1d":"say/say_2026_7650ea1d.mp3","77a90994":"say/say_1926_77a90994.mp3","77ba50a0":"npc/npc_owl1926_77ba50a0.mp3","78a1fda9":"say/say_1926_78a1fda9.mp3","78f611c4":"say/say_1926_78f611c4.mp3","79252dfd":"say/say_2026_79252dfd.mp3","7a8ecd8e":"say/say_2026_7a8ecd8e.mp3","7aa7b4b9":"say/say_1926_7aa7b4b9.mp3","7ab9ac12":"say/say_2026_7ab9ac12.mp3","7ae8d390":"say/say_1926_7ae8d390.mp3","7b800dc2":"say/say_2026_7b800dc2.mp3","7bc84367":"say/say_1926_7bc84367.mp3","7bc922bd":"say/say_2026_7bc922bd.mp3","7c89ff66":"say/say_2026_7c89ff66.mp3","7c96afb6":"say/say_1926_7c96afb6.mp3","7cc25519":"say/say_1926_7cc25519.mp3","7cc42add":"say/say_2026_7cc42add.mp3","7d007196":"say/say_1926_7d007196.mp3","7dc977d9":"say/say_1926_7dc977d9.mp3","7ea9522e":"say/say_2026_7ea9522e.mp3","7f29dc8a":"say/say_2026_7f29dc8a.mp3","7f91f4b6":"npc/npc_owl1926_7f91f4b6.mp3","7f971bef":"say/say_1926_7f971bef.mp3","7fdd279b":"say/say_2026_7fdd279b.mp3","7ff229f8":"say/say_1926_7ff229f8.mp3","801e5131":"say/say_1926_801e5131.mp3","80dc0f71":"say/say_2026_80dc0f71.mp3","80e40553":"npc/npc_owl2026_80e40553.mp3","81bd39a2":"say/say_1926_81bd39a2.mp3","82038bd7":"npc/npc_solbot_82038bd7.mp3","8216f2df":"say/say_2026_8216f2df.mp3","821c219c":"say/say_1926_821c219c.mp3","82699e4b":"say/say_2026_82699e4b.mp3","8274ce18":"say/say_1926_8274ce18.mp3","8301144f":"say/say_2026_8301144f.mp3","8336d167":"say/say_1926_8336d167.mp3","83a606e1":"say/say_1926_83a606e1.mp3","8450ea1e":"say/say_1926_8450ea1e.mp3","84811e31":"say/say_1926_84811e31.mp3","848142bf":"say/say_1926_848142bf.mp3","84bdc504":"say/say_2026_84bdc504.mp3","84fc1767":"say/say_2026_84fc1767.mp3","85be5eeb":"say/say_2026_85be5eeb.mp3","86387f58":"say/say_2026_86387f58.mp3","867e694e":"say/say_2026_867e694e.mp3","869f9792":"say/say_1926_869f9792.mp3","86f4a3a9":"say/say_1926_86f4a3a9.mp3","86ffbe0b":"say/say_2026_86ffbe0b.mp3","8755291b":"say/say_2026_8755291b.mp3","88526df3":"say/say_2026_88526df3.mp3","8868b3f5":"say/say_1926_8868b3f5.mp3","8868c61d":"say/say_1926_8868c61d.mp3","88a2924d":"say/say_2026_88a2924d.mp3","88a7767d":"say/say_1926_88a7767d.mp3","88e78973":"say/say_2026_88e78973.mp3","892e646d":"say/say_2026_892e646d.mp3","899b8acc":"say/say_1926_899b8acc.mp3","89bcb8b6":"say/say_2026_89bcb8b6.mp3","89c53552":"say/say_1926_89c53552.mp3","89cb9e47":"say/say_1926_89cb9e47.mp3","8a1900bd":"say/say_1926_8a1900bd.mp3","8a51617e":"say/say_1926_8a51617e.mp3","8b7325b8":"say/say_2026_8b7325b8.mp3","8ba53aa3":"say/say_2026_8ba53aa3.mp3","8c0b52a9":"npc/npc_solbot_8c0b52a9.mp3","8c56357c":"say/say_1926_8c56357c.mp3","8d55cc66":"npc/npc_owl2026_8d55cc66.mp3","8d77347d":"say/say_2026_8d77347d.mp3","8db84dba":"say/say_2026_8db84dba.mp3","8e7add69":"say/say_1926_8e7add69.mp3","8f84524c":"npc/npc_owl2026_8f84524c.mp3","9034f0f3":"say/say_2026_9034f0f3.mp3","9058b5dc":"say/say_2026_9058b5dc.mp3","90efcca2":"say/say_1926_90efcca2.mp3","9101df50":"say/say_2026_9101df50.mp3","910b6428":"say/say_2026_910b6428.mp3","91457f6e":"say/say_1926_91457f6e.mp3","9164f6fd":"npc/npc_owl1926_9164f6fd.mp3","918d6935":"say/say_1926_918d6935.mp3","9215eeb4":"say/say_1926_9215eeb4.mp3","9262d925":"say/say_1926_9262d925.mp3","92ec3b9b":"say/say_2026_92ec3b9b.mp3","931ac744":"say/say_2026_931ac744.mp3","93727e5f":"say/say_1926_93727e5f.mp3","93aa5427":"say/say_2026_93aa5427.mp3","93e7ba51":"npc/npc_owl2026_93e7ba51.mp3","94430e9a":"npc/npc_owl2026_94430e9a.mp3","957b7f1c":"say/say_1926_957b7f1c.mp3","95b6d598":"say/say_2026_95b6d598.mp3","95d89e51":"npc/npc_owl2026_95d89e51.mp3","965ac1f0":"say/say_1926_965ac1f0.mp3","975c846a":"say/say_2026_975c846a.mp3","978c610b":"say/say_2026_978c610b.mp3","97b141fb":"npc/npc_owl1926_97b141fb.mp3","97b8e0e2":"npc/npc_granny_97b8e0e2.mp3","981e138e":"say/say_1926_981e138e.mp3","99a0e7a2":"say/say_1926_99a0e7a2.mp3","9a2276ce":"say/say_1926_9a2276ce.mp3","9a9f8414":"say/say_2026_9a9f8414.mp3","9b8f62bf":"say/say_2026_9b8f62bf.mp3","9c154f40":"say/say_1926_9c154f40.mp3","9d0e8772":"say/say_2026_9d0e8772.mp3","9d1d8144":"say/say_1926_9d1d8144.mp3","9d598401":"say/say_2026_9d598401.mp3","9dd3a0e4":"say/say_1926_9dd3a0e4.mp3","9e61f27f":"say/say_1926_9e61f27f.mp3","9e793a68":"say/say_1926_9e793a68.mp3","9e7f69b4":"say/say_1926_9e7f69b4.mp3","9f4a6eee":"say/say_1926_9f4a6eee.mp3","9f5b7cec":"say/say_2026_9f5b7cec.mp3","a0ef15d5":"npc/npc_granny_a0ef15d5.mp3","a1303617":"say/say_1926_a1303617.mp3","a1873b13":"say/say_2026_a1873b13.mp3","a225e3aa":"say/say_1926_a225e3aa.mp3","a35d81a6":"say/say_2026_a35d81a6.mp3","a3a639a3":"say/say_2026_a3a639a3.mp3","a3d9b434":"say/say_1926_a3d9b434.mp3","a40c9c46":"npc/npc_owl2026_a40c9c46.mp3","a44bd3c8":"say/say_1926_a44bd3c8.mp3","a5087e04":"say/say_2026_a5087e04.mp3","a54518c4":"say/say_1926_a54518c4.mp3","a54fb583":"say/say_2026_a54fb583.mp3","a552c860":"say/say_2026_a552c860.mp3","a671bd84":"say/say_2026_a671bd84.mp3","a7491df9":"say/say_2026_a7491df9.mp3","a7b3e421":"say/say_2026_a7b3e421.mp3","a7ba14b2":"say/say_2026_a7ba14b2.mp3","a7d1b572":"say/say_2026_a7d1b572.mp3","a7d2efbb":"say/say_1926_a7d2efbb.mp3","a7d613bb":"say/say_1926_a7d613bb.mp3","a8340055":"say/say_1926_a8340055.mp3","a866fd62":"say/say_2026_a866fd62.mp3","a8a3d49f":"say/say_1926_a8a3d49f.mp3","a90ba99f":"say/say_2026_a90ba99f.mp3","a9c0a0e1":"say/say_2026_a9c0a0e1.mp3","a9f57061":"say/say_2026_a9f57061.mp3","aa45bf17":"say/say_2026_aa45bf17.mp3","aa57e57b":"npc/npc_owl1926_aa57e57b.mp3","aa5f18e5":"npc/npc_solbot_aa5f18e5.mp3","aaa1e88e":"say/say_1926_aaa1e88e.mp3","aaeca64e":"say/say_2026_aaeca64e.mp3","ab20250a":"say/say_1926_ab20250a.mp3","acfce5bb":"say/say_1926_acfce5bb.mp3","ad4456d0":"say/say_1926_ad4456d0.mp3","adc16b02":"say/say_1926_adc16b02.mp3","add3e05f":"say/say_1926_add3e05f.mp3","adfe24e1":"say/say_1926_adfe24e1.mp3","ae497ade":"say/say_1926_ae497ade.mp3","ae548fb9":"say/say_1926_ae548fb9.mp3","ae82672d":"say/say_1926_ae82672d.mp3","ae895b4f":"say/say_2026_ae895b4f.mp3","aed2fe1e":"say/say_2026_aed2fe1e.mp3","afa9bd94":"say/say_1926_afa9bd94.mp3","b01e7b0f":"say/say_1926_b01e7b0f.mp3","b02e7d1a":"say/say_2026_b02e7d1a.mp3","b0c4d0d4":"say/say_1926_b0c4d0d4.mp3","b0ee46da":"say/say_1926_b0ee46da.mp3","b179aaa9":"say/say_2026_b179aaa9.mp3","b17dc7da":"say/say_1926_b17dc7da.mp3","b251e7de":"say/say_1926_b251e7de.mp3","b290fe79":"say/say_1926_b290fe79.mp3","b2c18e18":"say/say_2026_b2c18e18.mp3","b3757635":"say/say_1926_b3757635.mp3","b3910d04":"say/say_2026_b3910d04.mp3","b3db8a10":"say/say_1926_b3db8a10.mp3","b3e9962f":"say/say_2026_b3e9962f.mp3","b4005179":"npc/npc_owl2026_b4005179.mp3","b48f6d6e":"say/say_2026_b48f6d6e.mp3","b4ab45e4":"say/say_1926_b4ab45e4.mp3","b58d5f6b":"say/say_1926_b58d5f6b.mp3","b65d0855":"say/say_2026_b65d0855.mp3","b71ae533":"say/say_1926_b71ae533.mp3","b725b898":"say/say_1926_b725b898.mp3","b7a6ed3a":"npc/npc_solbot_b7a6ed3a.mp3","b7e3c151":"say/say_2026_b7e3c151.mp3","b813129f":"say/say_2026_b813129f.mp3","b89e6af6":"say/say_2026_b89e6af6.mp3","b8ba59c1":"say/say_1926_b8ba59c1.mp3","b959f469":"npc/npc_owl2026_b959f469.mp3","b996d3b8":"say/say_2026_b996d3b8.mp3","ba9b234f":"say/say_2026_ba9b234f.mp3","bbd95524":"say/say_2026_bbd95524.mp3","bc7d9c4c":"say/say_2026_bc7d9c4c.mp3","bc9ea796":"say/say_2026_bc9ea796.mp3","bce837f1":"say/say_2026_bce837f1.mp3","bceac761":"say/say_1926_bceac761.mp3","bd84e9c6":"say/say_2026_bd84e9c6.mp3","be0afd37":"say/say_2026_be0afd37.mp3","bf96b82a":"say/say_1926_bf96b82a.mp3","bf9984de":"say/say_1926_bf9984de.mp3","bf9a1f97":"say/say_2026_bf9a1f97.mp3","bfdc5c00":"say/say_1926_bfdc5c00.mp3","c10b83c2":"say/say_1926_c10b83c2.mp3","c150a02b":"say/say_2026_c150a02b.mp3","c2a042ac":"say/say_1926_c2a042ac.mp3","c36a3a45":"say/say_1926_c36a3a45.mp3","c3798a5a":"say/say_2026_c3798a5a.mp3","c42afbfb":"say/say_1926_c42afbfb.mp3","c44d7ee0":"say/say_1926_c44d7ee0.mp3","c50eed96":"say/say_2026_c50eed96.mp3","c540490b":"say/say_2026_c540490b.mp3","c5511a60":"say/say_2026_c5511a60.mp3","c593f20f":"say/say_2026_c593f20f.mp3","c5a9368f":"say/say_2026_c5a9368f.mp3","c5c8ac08":"say/say_2026_c5c8ac08.mp3","c625b002":"say/say_1926_c625b002.mp3","c633ff8f":"npc/npc_owl2026_c633ff8f.mp3","c6727c42":"say/say_1926_c6727c42.mp3","c6c4d44f":"say/say_2026_c6c4d44f.mp3","c6e75c4b":"say/say_1926_c6e75c4b.mp3","c7160c7c":"say/say_2026_c7160c7c.mp3","c743ba4b":"say/say_2026_c743ba4b.mp3","c767cf60":"say/say_2026_c767cf60.mp3","c81003d8":"say/say_1926_c81003d8.mp3","c8417084":"say/say_1926_c8417084.mp3","c94082b5":"say/say_1926_c94082b5.mp3","c9d8f5b6":"npc/npc_granny_c9d8f5b6.mp3","ca116baf":"say/say_1926_ca116baf.mp3","ca3455f0":"say/say_1926_ca3455f0.mp3","cb082dfe":"say/say_2026_cb082dfe.mp3","cb6743f5":"say/say_2026_cb6743f5.mp3","cb9324a2":"say/say_1926_cb9324a2.mp3","cbdc5a8c":"npc/npc_owl1926_cbdc5a8c.mp3","cbdf72f4":"say/say_1926_cbdf72f4.mp3","cc42ebbb":"say/say_1926_cc42ebbb.mp3","cca4a054":"say/say_2026_cca4a054.mp3","cce15cf4":"say/say_1926_cce15cf4.mp3","ce760ec5":"say/say_1926_ce760ec5.mp3","cf5d167e":"say/say_2026_cf5d167e.mp3","cfb95ccc":"say/say_1926_cfb95ccc.mp3","cfdd15d7":"say/say_2026_cfdd15d7.mp3","cff4374c":"say/say_2026_cff4374c.mp3","d0df8023":"say/say_2026_d0df8023.mp3","d12e2e79":"say/say_1926_d12e2e79.mp3","d13ca869":"say/say_2026_d13ca869.mp3","d196abb4":"npc/npc_owl1926_d196abb4.mp3","d1a439e6":"say/say_2026_d1a439e6.mp3","d31d3a2d":"say/say_1926_d31d3a2d.mp3","d33c0301":"say/say_1926_d33c0301.mp3","d358749b":"say/say_1926_d358749b.mp3","d35a39db":"say/say_2026_d35a39db.mp3","d38ed8a7":"npc/npc_owl2026_d38ed8a7.mp3","d3975d3b":"say/say_2026_d3975d3b.mp3","d4328837":"say/say_2026_d4328837.mp3","d557cfbb":"say/say_2026_d557cfbb.mp3","d57abcdf":"say/say_1926_d57abcdf.mp3","d5bf4c7b":"say/say_2026_d5bf4c7b.mp3","d5faabfc":"npc/npc_owl2026_d5faabfc.mp3","d699c448":"say/say_1926_d699c448.mp3","d6dcafb4":"say/say_1926_d6dcafb4.mp3","d6f9cdb6":"npc/npc_owl1926_d6f9cdb6.mp3","d707c7ae":"say/say_1926_d707c7ae.mp3","d7ce65d7":"say/say_1926_d7ce65d7.mp3","d99f5131":"say/say_1926_d99f5131.mp3","d9a23de7":"say/say_1926_d9a23de7.mp3","d9d097e7":"npc/npc_owl1926_d9d097e7.mp3","da084b5b":"say/say_1926_da084b5b.mp3","da8914c1":"say/say_1926_da8914c1.mp3","daa49ee3":"say/say_1926_daa49ee3.mp3","dc0a11e8":"say/say_2026_dc0a11e8.mp3","dc1cd656":"say/say_1926_dc1cd656.mp3","dc231537":"npc/npc_owl2026_dc231537.mp3","dc323e67":"say/say_2026_dc323e67.mp3","dce7dbee":"say/say_2026_dce7dbee.mp3","dd41472c":"say/say_1926_dd41472c.mp3","dd52504e":"say/say_1926_dd52504e.mp3","dd848402":"say/say_2026_dd848402.mp3","dd9b5d57":"npc/npc_owl1926_dd9b5d57.mp3","ddff28c1":"say/say_2026_ddff28c1.mp3","de72aa28":"say/say_2026_de72aa28.mp3","de76ddcd":"say/say_1926_de76ddcd.mp3","df44bad0":"say/say_1926_df44bad0.mp3","df6949d0":"say/say_1926_df6949d0.mp3","dfaa8bac":"say/say_1926_dfaa8bac.mp3","dfdc1cb7":"npc/npc_owl2026_dfdc1cb7.mp3","dff76e24":"say/say_2026_dff76e24.mp3","e03e0a06":"npc/npc_owl2026_e03e0a06.mp3","e07feb39":"say/say_2026_e07feb39.mp3","e0bd320a":"say/say_2026_e0bd320a.mp3","e0cfb0e6":"say/say_1926_e0cfb0e6.mp3","e1185b36":"npc/npc_granny_e1185b36.mp3","e19f45ad":"say/say_2026_e19f45ad.mp3","e1a23beb":"npc/npc_owl2026_e1a23beb.mp3","e1a5ab4a":"say/say_2026_e1a5ab4a.mp3","e29df0d4":"say/say_2026_e29df0d4.mp3","e2c9f26c":"say/say_2026_e2c9f26c.mp3","e3153588":"say/say_2026_e3153588.mp3","e3a70045":"npc/npc_owl2026_e3a70045.mp3","e3ad7ba7":"say/say_1926_e3ad7ba7.mp3","e498d768":"say/say_1926_e498d768.mp3","e4fb61b0":"say/say_2026_e4fb61b0.mp3","e581f74a":"say/say_2026_e581f74a.mp3","e5c977d9":"say/say_2026_e5c977d9.mp3","e5cd9894":"say/say_2026_e5cd9894.mp3","e6044f09":"say/say_2026_e6044f09.mp3","e655e9e3":"say/say_1926_e655e9e3.mp3","e702339e":"say/say_2026_e702339e.mp3","e7137f49":"say/say_1926_e7137f49.mp3","e721998f":"say/say_1926_e721998f.mp3","e7493f6b":"say/say_1926_e7493f6b.mp3","e750c25c":"say/say_2026_e750c25c.mp3","e850d28b":"say/say_1926_e850d28b.mp3","e8642efc":"say/say_2026_e8642efc.mp3","e8d1ea1d":"say/say_2026_e8d1ea1d.mp3","e8d701c3":"npc/npc_owl1926_e8d701c3.mp3","e8fdf924":"say/say_2026_e8fdf924.mp3","e92cb264":"say/say_2026_e92cb264.mp3","e97d98d0":"say/say_1926_e97d98d0.mp3","e9d862b5":"say/say_2026_e9d862b5.mp3","ea450bf9":"npc/npc_owl2026_ea450bf9.mp3","ea7d7426":"say/say_1926_ea7d7426.mp3","eb08d956":"say/say_1926_eb08d956.mp3","eba00771":"say/say_2026_eba00771.mp3","ec499c62":"say/say_2026_ec499c62.mp3","ecb6b881":"say/say_1926_ecb6b881.mp3","ecd9cdac":"npc/npc_granny_ecd9cdac.mp3","ecf2d841":"say/say_2026_ecf2d841.mp3","ed6aa81e":"say/say_2026_ed6aa81e.mp3","edb2aca6":"say/say_2026_edb2aca6.mp3","edb89433":"say/say_1926_edb89433.mp3","ee035f7a":"say/say_1926_ee035f7a.mp3","ee0ea7ae":"say/say_1926_ee0ea7ae.mp3","ee1383fb":"say/say_2026_ee1383fb.mp3","ee48fc01":"say/say_2026_ee48fc01.mp3","eea70237":"say/say_1926_eea70237.mp3","ef12bba0":"say/say_1926_ef12bba0.mp3","ef461b7b":"say/say_1926_ef461b7b.mp3","efadf348":"say/say_1926_efadf348.mp3","f0916431":"say/say_2026_f0916431.mp3","f0b4be71":"say/say_2026_f0b4be71.mp3","f11665ae":"say/say_1926_f11665ae.mp3","f14c4bb3":"npc/npc_owl2026_f14c4bb3.mp3","f189d2a7":"say/say_2026_f189d2a7.mp3","f20547c8":"say/say_1926_f20547c8.mp3","f23cd1b7":"say/say_2026_f23cd1b7.mp3","f25ec751":"say/say_2026_f25ec751.mp3","f2e7da24":"say/say_1926_f2e7da24.mp3","f3cf1218":"say/say_1926_f3cf1218.mp3","f3e0fddc":"say/say_2026_f3e0fddc.mp3","f4186123":"say/say_1926_f4186123.mp3","f528adf7":"say/say_1926_f528adf7.mp3","f622573f":"say/say_2026_f622573f.mp3","f642c766":"say/say_1926_f642c766.mp3","f667845b":"say/say_1926_f667845b.mp3","f6f9da9e":"say/say_1926_f6f9da9e.mp3","f71a7063":"say/say_1926_f71a7063.mp3","f724b9e2":"say/say_2026_f724b9e2.mp3","f776de3d":"say/say_1926_f776de3d.mp3","f7921eea":"say/say_1926_f7921eea.mp3","f7c16bdf":"say/say_1926_f7c16bdf.mp3","f82725ee":"say/say_1926_f82725ee.mp3","f8348f5b":"say/say_2026_f8348f5b.mp3","f876185d":"say/say_1926_f876185d.mp3","fa1b37ea":"npc/npc_owl1926_fa1b37ea.mp3","fadef662":"say/say_2026_fadef662.mp3","fb23fc34":"say/say_2026_fb23fc34.mp3","fc6fbdb3":"say/say_1926_fc6fbdb3.mp3","fc701349":"say/say_2026_fc701349.mp3","fca4021e":"say/say_2026_fca4021e.mp3","fd36f9c0":"say/say_2026_fd36f9c0.mp3","fd4baa9d":"say/say_2026_fd4baa9d.mp3","fdb8b63f":"say/say_1926_fdb8b63f.mp3","fe054511":"say/say_2026_fe054511.mp3","fe2922ba":"say/say_1926_fe2922ba.mp3","fea6dce3":"say/say_2026_fea6dce3.mp3","ff531c52":"say/say_1926_ff531c52.mp3","ff695495":"say/say_1926_ff695495.mp3","ffc71a89":"say/say_1926_ffc71a89.mp3"};
+    const VOICE_MANIFEST = {"10047632":"say/say_1926_10047632.mp3","12578888":"say/say_1926_12578888.mp3","27174000":"say/say_1926_27174000.mp3","29218094":"say/say_2026_29218094.mp3","59364395":"say/say_2026_59364395.mp3","63475689":"narrator/narrator_63475689.mp3","69013642":"say/say_2026_69013642.mp3","70488753":"say/say_1926_70488753.mp3","77026646":"say/say_1926_77026646.mp3","83394150":"say/say_2026_83394150.mp3","89607648":"say/say_1926_89607648.mp3","92571880":"say/say_1926_92571880.mp3","006bff71":"say/say_1926_006bff71.mp3","00a6c2a0":"say/say_2026_00a6c2a0.mp3","0216da62":"narrator/narrator_0216da62.mp3","0221ac9c":"say/say_1926_0221ac9c.mp3","023bc21d":"narrator/narrator_023bc21d.mp3","0258851b":"say/say_1926_0258851b.mp3","030eaa88":"narrator/narrator_030eaa88.mp3","031da848":"say/say_1926_031da848.mp3","03951d8b":"say/say_1926_03951d8b.mp3","03c59fc3":"say/say_2026_03c59fc3.mp3","03d8b12d":"say/say_2026_03d8b12d.mp3","03e00abe":"say/say_1926_03e00abe.mp3","03ebaae7":"narrator/narrator_03ebaae7.mp3","044d5302":"say/say_2026_044d5302.mp3","04b998dc":"say/say_2026_04b998dc.mp3","054dd78e":"say/say_1926_054dd78e.mp3","05a6a9f5":"say/say_2026_05a6a9f5.mp3","0681def1":"say/say_1926_0681def1.mp3","0747e04d":"narrator/narrator_0747e04d.mp3","07ab907d":"npc/npc_owl1926_07ab907d.mp3","08658f3c":"say/say_1926_08658f3c.mp3","09e1294d":"say/say_1926_09e1294d.mp3","09f1bd60":"narrator/narrator_09f1bd60.mp3","0a2676f2":"say/say_2026_0a2676f2.mp3","0a672f23":"say/say_2026_0a672f23.mp3","0ad738d4":"say/say_1926_0ad738d4.mp3","0b5edf03":"say/say_2026_0b5edf03.mp3","0b61c718":"say/say_2026_0b61c718.mp3","0b99b588":"say/say_2026_0b99b588.mp3","0c795e3d":"narrator/narrator_0c795e3d.mp3","0c85e8f7":"say/say_1926_0c85e8f7.mp3","0ce7c823":"npc/npc_owl2026_0ce7c823.mp3","0cf53f58":"say/say_1926_0cf53f58.mp3","0d07297b":"say/say_2026_0d07297b.mp3","0d282236":"say/say_1926_0d282236.mp3","0d8d96e1":"say/say_1926_0d8d96e1.mp3","0d93161f":"say/say_1926_0d93161f.mp3","0db98d72":"npc/npc_owl2026_0db98d72.mp3","0dfb2444":"say/say_1926_0dfb2444.mp3","0e8c0a95":"say/say_1926_0e8c0a95.mp3","0ed3d802":"say/say_2026_0ed3d802.mp3","0eeaaba0":"say/say_1926_0eeaaba0.mp3","0f2b4ec8":"say/say_2026_0f2b4ec8.mp3","0fbe0e5c":"narrator/narrator_0fbe0e5c.mp3","108ad55b":"say/say_1926_108ad55b.mp3","10c2cc42":"say/say_2026_10c2cc42.mp3","10c87142":"say/say_1926_10c87142.mp3","11215b05":"say/say_2026_11215b05.mp3","11d264b4":"say/say_2026_11d264b4.mp3","1265ca3b":"say/say_1926_1265ca3b.mp3","12a1f7dd":"say/say_1926_12a1f7dd.mp3","12edb66d":"say/say_2026_12edb66d.mp3","130af24e":"say/say_2026_130af24e.mp3","1373cf44":"say/say_1926_1373cf44.mp3","13b9b8ae":"say/say_1926_13b9b8ae.mp3","13da8689":"say/say_1926_13da8689.mp3","13faf260":"npc/npc_granny_13faf260.mp3","13ff1ea9":"say/say_2026_13ff1ea9.mp3","14abc2c4":"say/say_2026_14abc2c4.mp3","14f21ec4":"say/say_1926_14f21ec4.mp3","1552a020":"say/say_1926_1552a020.mp3","15b1b0a9":"say/say_1926_15b1b0a9.mp3","15d5fd29":"say/say_2026_15d5fd29.mp3","15e12ad0":"say/say_2026_15e12ad0.mp3","16a4ec2d":"say/say_2026_16a4ec2d.mp3","16ca81fb":"say/say_2026_16ca81fb.mp3","1755f7a2":"say/say_1926_1755f7a2.mp3","176c3684":"say/say_2026_176c3684.mp3","1773ccb5":"say/say_2026_1773ccb5.mp3","17a2642f":"say/say_2026_17a2642f.mp3","17a6d482":"say/say_1926_17a6d482.mp3","17b6ca75":"say/say_2026_17b6ca75.mp3","186546f4":"say/say_1926_186546f4.mp3","186dce43":"say/say_1926_186dce43.mp3","189be4c8":"npc/npc_solbot_189be4c8.mp3","18d89e48":"say/say_1926_18d89e48.mp3","18dd2779":"narrator/narrator_18dd2779.mp3","18e3f85b":"say/say_2026_18e3f85b.mp3","18e6f9be":"say/say_1926_18e6f9be.mp3","1940d7a8":"narrator/narrator_1940d7a8.mp3","1957823c":"say/say_1926_1957823c.mp3","19f57b42":"say/say_2026_19f57b42.mp3","1a3623fa":"say/say_1926_1a3623fa.mp3","1a74d210":"say/say_2026_1a74d210.mp3","1b049da3":"say/say_1926_1b049da3.mp3","1b0a24cb":"say/say_1926_1b0a24cb.mp3","1b371333":"narrator/narrator_1b371333.mp3","1b3dfb6e":"say/say_2026_1b3dfb6e.mp3","1b4dafb1":"say/say_2026_1b4dafb1.mp3","1b7a6707":"say/say_1926_1b7a6707.mp3","1bf6b04d":"say/say_1926_1bf6b04d.mp3","1c15e981":"say/say_2026_1c15e981.mp3","1c17fd94":"narrator/narrator_1c17fd94.mp3","1ce35126":"npc/npc_owl2026_1ce35126.mp3","1d75c4cb":"say/say_2026_1d75c4cb.mp3","1d95b0d9":"say/say_2026_1d95b0d9.mp3","1d9bec3c":"say/say_2026_1d9bec3c.mp3","1f625ed8":"say/say_1926_1f625ed8.mp3","1f973585":"narrator/narrator_1f973585.mp3","1f99b9c0":"narrator/narrator_1f99b9c0.mp3","1fa8f662":"narrator/narrator_1fa8f662.mp3","1fdbd42e":"say/say_1926_1fdbd42e.mp3","1fdfc25b":"say/say_1926_1fdfc25b.mp3","1ff83062":"say/say_2026_1ff83062.mp3","215dbfb9":"say/say_2026_215dbfb9.mp3","22459be3":"say/say_1926_22459be3.mp3","2269c2b5":"say/say_1926_2269c2b5.mp3","227d6e35":"say/say_2026_227d6e35.mp3","22ac2d1d":"say/say_1926_22ac2d1d.mp3","22b29005":"say/say_2026_22b29005.mp3","2300d005":"say/say_2026_2300d005.mp3","230962b2":"npc/npc_owl2026_230962b2.mp3","2355d30d":"say/say_2026_2355d30d.mp3","237c5a73":"say/say_1926_237c5a73.mp3","23c7090c":"say/say_1926_23c7090c.mp3","24269b93":"narrator/narrator_24269b93.mp3","253faa76":"narrator/narrator_253faa76.mp3","25654eba":"say/say_2026_25654eba.mp3","258af436":"npc/npc_granny_258af436.mp3","2600bb8f":"npc/npc_owl1926_2600bb8f.mp3","2616bc90":"say/say_1926_2616bc90.mp3","262d3799":"say/say_1926_262d3799.mp3","264a9a68":"npc/npc_solbot_264a9a68.mp3","2656cf01":"narrator/narrator_2656cf01.mp3","265ab2d5":"narrator/narrator_265ab2d5.mp3","26bda472":"say/say_1926_26bda472.mp3","26ec6567":"say/say_1926_26ec6567.mp3","270e403b":"say/say_2026_270e403b.mp3","279515e7":"narrator/narrator_279515e7.mp3","27a9fc45":"say/say_1926_27a9fc45.mp3","27b6e7ee":"say/say_2026_27b6e7ee.mp3","2868e46a":"say/say_1926_2868e46a.mp3","28a57813":"say/say_2026_28a57813.mp3","28afb9d7":"say/say_2026_28afb9d7.mp3","290d40ad":"say/say_1926_290d40ad.mp3","296915b8":"say/say_2026_296915b8.mp3","29d3dd5e":"say/say_2026_29d3dd5e.mp3","29f26704":"narrator/narrator_29f26704.mp3","29f35ab8":"say/say_1926_29f35ab8.mp3","2a95cf18":"say/say_1926_2a95cf18.mp3","2b2e646e":"say/say_1926_2b2e646e.mp3","2c21081a":"say/say_1926_2c21081a.mp3","2c3b60b3":"say/say_1926_2c3b60b3.mp3","2cd31932":"narrator/narrator_2cd31932.mp3","2d2fffe9":"say/say_1926_2d2fffe9.mp3","2d4f57a1":"say/say_2026_2d4f57a1.mp3","2daa0aa3":"say/say_2026_2daa0aa3.mp3","2dc49f72":"say/say_2026_2dc49f72.mp3","2e389f32":"say/say_1926_2e389f32.mp3","2e41c544":"say/say_1926_2e41c544.mp3","2efdfb86":"npc/npc_solbot_2efdfb86.mp3","2f4f3f17":"say/say_1926_2f4f3f17.mp3","30889f70":"say/say_1926_30889f70.mp3","3093c310":"say/say_2026_3093c310.mp3","30a9d2d9":"say/say_2026_30a9d2d9.mp3","312b7809":"say/say_2026_312b7809.mp3","313e5162":"say/say_1926_313e5162.mp3","323e33b4":"narrator/narrator_323e33b4.mp3","3256ce2a":"say/say_2026_3256ce2a.mp3","333f10cb":"narrator/narrator_333f10cb.mp3","336a5504":"say/say_2026_336a5504.mp3","33d06449":"say/say_2026_33d06449.mp3","3403aa19":"say/say_2026_3403aa19.mp3","349a15a3":"narrator/narrator_349a15a3.mp3","3523c548":"npc/npc_owl2026_3523c548.mp3","355bac95":"say/say_2026_355bac95.mp3","363c87c2":"say/say_1926_363c87c2.mp3","364b1478":"say/say_2026_364b1478.mp3","3765b7ec":"say/say_1926_3765b7ec.mp3","378d0dde":"say/say_1926_378d0dde.mp3","37a32e1c":"say/say_2026_37a32e1c.mp3","3811aeb1":"say/say_2026_3811aeb1.mp3","382f252d":"say/say_1926_382f252d.mp3","38b50729":"say/say_2026_38b50729.mp3","38de6335":"narrator/narrator_38de6335.mp3","393ef75b":"say/say_2026_393ef75b.mp3","395bca6f":"say/say_2026_395bca6f.mp3","398e41c9":"say/say_1926_398e41c9.mp3","399b9078":"say/say_1926_399b9078.mp3","39ede0e2":"say/say_2026_39ede0e2.mp3","3a29fb0e":"say/say_1926_3a29fb0e.mp3","3a6dbe56":"say/say_1926_3a6dbe56.mp3","3ab2e4f9":"say/say_2026_3ab2e4f9.mp3","3ae8169f":"say/say_2026_3ae8169f.mp3","3b605690":"say/say_2026_3b605690.mp3","3bd2fba1":"npc/npc_owl2026_3bd2fba1.mp3","3ca53d36":"say/say_2026_3ca53d36.mp3","3cf94bf8":"say/say_2026_3cf94bf8.mp3","3d3920eb":"say/say_1926_3d3920eb.mp3","3d3cf496":"say/say_1926_3d3cf496.mp3","3dd6a968":"say/say_1926_3dd6a968.mp3","3ddb404b":"say/say_1926_3ddb404b.mp3","3df852f0":"say/say_2026_3df852f0.mp3","3e2241b5":"say/say_2026_3e2241b5.mp3","3e3081ea":"narrator/narrator_3e3081ea.mp3","3f691d83":"say/say_2026_3f691d83.mp3","3fb04f88":"say/say_2026_3fb04f88.mp3","41594d90":"npc/npc_granny_41594d90.mp3","41b9c9c0":"npc/npc_solbot_41b9c9c0.mp3","41c2eddd":"narrator/narrator_41c2eddd.mp3","41ea9326":"npc/npc_solbot_41ea9326.mp3","428255f5":"narrator/narrator_428255f5.mp3","42ab9d69":"say/say_2026_42ab9d69.mp3","42c62476":"say/say_2026_42c62476.mp3","43ebf641":"say/say_2026_43ebf641.mp3","447b515b":"say/say_1926_447b515b.mp3","44c518f8":"say/say_1926_44c518f8.mp3","451f1ab9":"say/say_2026_451f1ab9.mp3","45532c64":"say/say_2026_45532c64.mp3","4577d1f4":"say/say_2026_4577d1f4.mp3","459fe085":"say/say_2026_459fe085.mp3","45bb8338":"say/say_2026_45bb8338.mp3","45be2954":"say/say_1926_45be2954.mp3","4650872c":"say/say_2026_4650872c.mp3","4673305b":"say/say_2026_4673305b.mp3","46c37753":"say/say_1926_46c37753.mp3","477136db":"say/say_1926_477136db.mp3","47a0b696":"say/say_1926_47a0b696.mp3","47ac1a64":"say/say_1926_47ac1a64.mp3","47b7ed87":"say/say_2026_47b7ed87.mp3","47de4376":"say/say_2026_47de4376.mp3","480d0aed":"say/say_2026_480d0aed.mp3","48327d8b":"say/say_1926_48327d8b.mp3","4899ec79":"say/say_2026_4899ec79.mp3","49adc317":"npc/npc_owl1926_49adc317.mp3","49b725f5":"say/say_2026_49b725f5.mp3","4a28d484":"say/say_2026_4a28d484.mp3","4a485e1e":"npc/npc_solbot_4a485e1e.mp3","4a616c01":"narrator/narrator_4a616c01.mp3","4b09110d":"say/say_2026_4b09110d.mp3","4b4d7aac":"say/say_2026_4b4d7aac.mp3","4b8eaec1":"say/say_2026_4b8eaec1.mp3","4b962fc5":"say/say_1926_4b962fc5.mp3","4bc99dea":"narrator/narrator_4bc99dea.mp3","4c098dfb":"say/say_2026_4c098dfb.mp3","4c29146a":"npc/npc_owl2026_4c29146a.mp3","4c4605ec":"say/say_1926_4c4605ec.mp3","4c5ed385":"narrator/narrator_4c5ed385.mp3","4d0e0969":"say/say_1926_4d0e0969.mp3","4d1c5c79":"narrator/narrator_4d1c5c79.mp3","4d40b4be":"say/say_1926_4d40b4be.mp3","4d60823b":"say/say_2026_4d60823b.mp3","4e6819e0":"say/say_1926_4e6819e0.mp3","4e896b01":"say/say_2026_4e896b01.mp3","4e90d8fe":"narrator/narrator_4e90d8fe.mp3","4ec8489b":"say/say_1926_4ec8489b.mp3","4f023d9f":"say/say_1926_4f023d9f.mp3","4f080ae3":"npc/npc_owl2026_4f080ae3.mp3","4f56dbba":"say/say_2026_4f56dbba.mp3","503176a8":"narrator/narrator_503176a8.mp3","50bb3bc2":"npc/npc_solbot_50bb3bc2.mp3","50fa6eed":"say/say_1926_50fa6eed.mp3","511210f7":"say/say_1926_511210f7.mp3","5140d3ef":"say/say_1926_5140d3ef.mp3","516a3349":"say/say_1926_516a3349.mp3","51da5937":"say/say_1926_51da5937.mp3","5235feda":"say/say_1926_5235feda.mp3","5267a3d2":"say/say_2026_5267a3d2.mp3","52bbd9f6":"say/say_1926_52bbd9f6.mp3","53172faf":"say/say_2026_53172faf.mp3","536e5ab9":"say/say_1926_536e5ab9.mp3","53bf1e60":"say/say_2026_53bf1e60.mp3","53c2691f":"npc/npc_owl2026_53c2691f.mp3","53e2aa7e":"say/say_2026_53e2aa7e.mp3","5446a4db":"say/say_2026_5446a4db.mp3","545ed66d":"say/say_2026_545ed66d.mp3","5467bfdb":"narrator/narrator_5467bfdb.mp3","547476ea":"say/say_1926_547476ea.mp3","5496cf3d":"say/say_1926_5496cf3d.mp3","5571eed0":"say/say_2026_5571eed0.mp3","55df818f":"say/say_1926_55df818f.mp3","55f3454c":"npc/npc_owl2026_55f3454c.mp3","564390a6":"say/say_1926_564390a6.mp3","56bbe451":"say/say_1926_56bbe451.mp3","5748c20b":"npc/npc_owl2026_5748c20b.mp3","57605e8c":"say/say_2026_57605e8c.mp3","582d437d":"say/say_2026_582d437d.mp3","584ac55e":"say/say_1926_584ac55e.mp3","58d2b93c":"say/say_1926_58d2b93c.mp3","58e75c44":"say/say_1926_58e75c44.mp3","5955398c":"say/say_1926_5955398c.mp3","596b08e0":"say/say_1926_596b08e0.mp3","5999b348":"say/say_2026_5999b348.mp3","59c683d7":"say/say_2026_59c683d7.mp3","5a25b828":"npc/npc_solbot_5a25b828.mp3","5a26ee7f":"say/say_1926_5a26ee7f.mp3","5a5ea727":"say/say_1926_5a5ea727.mp3","5a7d5111":"npc/npc_owl1926_5a7d5111.mp3","5b0163ed":"say/say_1926_5b0163ed.mp3","5b719712":"npc/npc_granny_5b719712.mp3","5b9bb11b":"say/say_2026_5b9bb11b.mp3","5c5cfa9b":"say/say_2026_5c5cfa9b.mp3","5c9d0e52":"say/say_2026_5c9d0e52.mp3","5cb617ff":"say/say_2026_5cb617ff.mp3","5d30549c":"say/say_2026_5d30549c.mp3","5d34e2a1":"say/say_1926_5d34e2a1.mp3","5d7dccb8":"say/say_1926_5d7dccb8.mp3","5de43375":"say/say_2026_5de43375.mp3","5e5163a3":"say/say_2026_5e5163a3.mp3","5e9fc9b6":"say/say_1926_5e9fc9b6.mp3","5ef595bf":"say/say_2026_5ef595bf.mp3","5ef9606c":"say/say_2026_5ef9606c.mp3","5f90595e":"say/say_2026_5f90595e.mp3","5fa4ed34":"say/say_1926_5fa4ed34.mp3","601941c4":"say/say_2026_601941c4.mp3","60498d92":"say/say_1926_60498d92.mp3","6062ee74":"say/say_1926_6062ee74.mp3","6076b263":"say/say_1926_6076b263.mp3","609b1b75":"say/say_2026_609b1b75.mp3","6125ed2f":"narrator/narrator_6125ed2f.mp3","61b39e8b":"say/say_1926_61b39e8b.mp3","61c3c278":"say/say_1926_61c3c278.mp3","623265f9":"say/say_1926_623265f9.mp3","62b9a6f9":"say/say_2026_62b9a6f9.mp3","6310dc69":"say/say_2026_6310dc69.mp3","63112d26":"say/say_1926_63112d26.mp3","634a6850":"say/say_2026_634a6850.mp3","63e00fbc":"say/say_2026_63e00fbc.mp3","63f4dc82":"narrator/narrator_63f4dc82.mp3","6480d5bd":"say/say_1926_6480d5bd.mp3","657f26fb":"narrator/narrator_657f26fb.mp3","65c5997f":"say/say_1926_65c5997f.mp3","65ccff1c":"say/say_1926_65ccff1c.mp3","6659cc5c":"say/say_2026_6659cc5c.mp3","6683f260":"say/say_2026_6683f260.mp3","66c6355e":"npc/npc_granny_66c6355e.mp3","66c8580b":"npc/npc_owl1926_66c8580b.mp3","66f3a8d9":"say/say_1926_66f3a8d9.mp3","66ff48c9":"say/say_2026_66ff48c9.mp3","6776fe6a":"say/say_2026_6776fe6a.mp3","67f2a60a":"say/say_1926_67f2a60a.mp3","67fd6a11":"narrator/narrator_67fd6a11.mp3","6816fc40":"say/say_2026_6816fc40.mp3","688e287f":"narrator/narrator_688e287f.mp3","6926a819":"say/say_2026_6926a819.mp3","692d3b06":"say/say_2026_692d3b06.mp3","6a0ccabe":"say/say_1926_6a0ccabe.mp3","6a25d37d":"say/say_1926_6a25d37d.mp3","6a264ac0":"say/say_1926_6a264ac0.mp3","6b2d8af2":"say/say_2026_6b2d8af2.mp3","6bb382ae":"npc/npc_owl2026_6bb382ae.mp3","6c0b95a7":"npc/npc_owl2026_6c0b95a7.mp3","6c722e83":"narrator/narrator_6c722e83.mp3","6cd2c88b":"say/say_1926_6cd2c88b.mp3","6d14bd87":"narrator/narrator_6d14bd87.mp3","6d158a53":"npc/npc_owl2026_6d158a53.mp3","6e0f3b1d":"say/say_1926_6e0f3b1d.mp3","6e613761":"narrator/narrator_6e613761.mp3","6e80e1e7":"say/say_2026_6e80e1e7.mp3","6eac5419":"npc/npc_owl1926_6eac5419.mp3","6f3d4a68":"npc/npc_solbot_6f3d4a68.mp3","6f3fdba1":"narrator/narrator_6f3fdba1.mp3","6fb33cca":"say/say_1926_6fb33cca.mp3","6fe511f2":"narrator/narrator_6fe511f2.mp3","6fe6afcc":"say/say_1926_6fe6afcc.mp3","6ffb5d12":"say/say_2026_6ffb5d12.mp3","709613bc":"say/say_2026_709613bc.mp3","71925dcb":"say/say_2026_71925dcb.mp3","72a28051":"say/say_2026_72a28051.mp3","72cfe82a":"say/say_2026_72cfe82a.mp3","733c12f7":"say/say_1926_733c12f7.mp3","73a4fa75":"say/say_1926_73a4fa75.mp3","73af0066":"say/say_2026_73af0066.mp3","740bf37c":"say/say_2026_740bf37c.mp3","747f9076":"say/say_2026_747f9076.mp3","74e64bfd":"say/say_1926_74e64bfd.mp3","754843d2":"say/say_2026_754843d2.mp3","7557ccda":"say/say_1926_7557ccda.mp3","75f8a9cb":"narrator/narrator_75f8a9cb.mp3","7650ea1d":"say/say_2026_7650ea1d.mp3","775abafe":"narrator/narrator_775abafe.mp3","77a90994":"say/say_1926_77a90994.mp3","77ba50a0":"npc/npc_owl1926_77ba50a0.mp3","78a1fda9":"say/say_1926_78a1fda9.mp3","78aa74af":"narrator/narrator_78aa74af.mp3","78aefc13":"narrator/narrator_78aefc13.mp3","78ee993c":"narrator/narrator_78ee993c.mp3","78f611c4":"say/say_1926_78f611c4.mp3","79252dfd":"say/say_2026_79252dfd.mp3","79f10ef6":"narrator/narrator_79f10ef6.mp3","7a8ecd8e":"say/say_2026_7a8ecd8e.mp3","7aa7b4b9":"say/say_1926_7aa7b4b9.mp3","7ab9ac12":"say/say_2026_7ab9ac12.mp3","7ae8d390":"say/say_1926_7ae8d390.mp3","7b800dc2":"say/say_2026_7b800dc2.mp3","7bc84367":"say/say_1926_7bc84367.mp3","7bc922bd":"say/say_2026_7bc922bd.mp3","7c89ff66":"say/say_2026_7c89ff66.mp3","7c96afb6":"say/say_1926_7c96afb6.mp3","7cc25519":"say/say_1926_7cc25519.mp3","7cc42add":"say/say_2026_7cc42add.mp3","7d007196":"say/say_1926_7d007196.mp3","7dc977d9":"say/say_1926_7dc977d9.mp3","7ea9522e":"say/say_2026_7ea9522e.mp3","7f29dc8a":"say/say_2026_7f29dc8a.mp3","7f91f4b6":"npc/npc_owl1926_7f91f4b6.mp3","7f971bef":"say/say_1926_7f971bef.mp3","7fdd279b":"say/say_2026_7fdd279b.mp3","7ff229f8":"say/say_1926_7ff229f8.mp3","80083dcf":"narrator/narrator_80083dcf.mp3","801e5131":"say/say_1926_801e5131.mp3","80af5634":"narrator/narrator_80af5634.mp3","80dc0f71":"say/say_2026_80dc0f71.mp3","80e40553":"npc/npc_owl2026_80e40553.mp3","81bd39a2":"say/say_1926_81bd39a2.mp3","82038bd7":"npc/npc_solbot_82038bd7.mp3","8216f2df":"say/say_2026_8216f2df.mp3","821c219c":"say/say_1926_821c219c.mp3","82699e4b":"say/say_2026_82699e4b.mp3","8274ce18":"say/say_1926_8274ce18.mp3","8301144f":"say/say_2026_8301144f.mp3","8336d167":"say/say_1926_8336d167.mp3","83a606e1":"say/say_1926_83a606e1.mp3","8450ea1e":"say/say_1926_8450ea1e.mp3","84811e31":"say/say_1926_84811e31.mp3","848142bf":"say/say_1926_848142bf.mp3","84bdc504":"say/say_2026_84bdc504.mp3","84fc1767":"say/say_2026_84fc1767.mp3","85be5eeb":"say/say_2026_85be5eeb.mp3","86387f58":"say/say_2026_86387f58.mp3","867e694e":"say/say_2026_867e694e.mp3","869f9792":"say/say_1926_869f9792.mp3","86c46e35":"narrator/narrator_86c46e35.mp3","86f4a3a9":"say/say_1926_86f4a3a9.mp3","86ffbe0b":"say/say_2026_86ffbe0b.mp3","8755291b":"say/say_2026_8755291b.mp3","88526df3":"say/say_2026_88526df3.mp3","8868b3f5":"say/say_1926_8868b3f5.mp3","8868c61d":"say/say_1926_8868c61d.mp3","888165d8":"narrator/narrator_888165d8.mp3","88a2924d":"say/say_2026_88a2924d.mp3","88a7767d":"say/say_1926_88a7767d.mp3","88e78973":"say/say_2026_88e78973.mp3","892e646d":"say/say_2026_892e646d.mp3","899b8acc":"say/say_1926_899b8acc.mp3","89bcb8b6":"say/say_2026_89bcb8b6.mp3","89c53552":"say/say_1926_89c53552.mp3","89cb9e47":"say/say_1926_89cb9e47.mp3","89d3fefe":"narrator/narrator_89d3fefe.mp3","8a1900bd":"say/say_1926_8a1900bd.mp3","8a51617e":"say/say_1926_8a51617e.mp3","8b7325b8":"say/say_2026_8b7325b8.mp3","8ba53aa3":"say/say_2026_8ba53aa3.mp3","8c0b52a9":"npc/npc_solbot_8c0b52a9.mp3","8c49342a":"narrator/narrator_8c49342a.mp3","8c56357c":"say/say_1926_8c56357c.mp3","8d55cc66":"npc/npc_owl2026_8d55cc66.mp3","8d77347d":"say/say_2026_8d77347d.mp3","8d87ac2a":"narrator/narrator_8d87ac2a.mp3","8db84dba":"say/say_2026_8db84dba.mp3","8dd80de2":"narrator/narrator_8dd80de2.mp3","8e7add69":"say/say_1926_8e7add69.mp3","8f84524c":"npc/npc_owl2026_8f84524c.mp3","9034f0f3":"say/say_2026_9034f0f3.mp3","9058b5dc":"say/say_2026_9058b5dc.mp3","90efcca2":"say/say_1926_90efcca2.mp3","9101df50":"say/say_2026_9101df50.mp3","910b6428":"say/say_2026_910b6428.mp3","91378bc1":"narrator/narrator_91378bc1.mp3","91457f6e":"say/say_1926_91457f6e.mp3","9164f6fd":"npc/npc_owl1926_9164f6fd.mp3","918d6935":"say/say_1926_918d6935.mp3","9215eeb4":"say/say_1926_9215eeb4.mp3","9262d925":"say/say_1926_9262d925.mp3","92ec3b9b":"say/say_2026_92ec3b9b.mp3","931ac744":"say/say_2026_931ac744.mp3","93727e5f":"say/say_1926_93727e5f.mp3","93aa5427":"say/say_2026_93aa5427.mp3","93d65530":"narrator/narrator_93d65530.mp3","93e7ba51":"npc/npc_owl2026_93e7ba51.mp3","941cca22":"narrator/narrator_941cca22.mp3","94430e9a":"npc/npc_owl2026_94430e9a.mp3","94cb637d":"narrator/narrator_94cb637d.mp3","956c07c2":"narrator/narrator_956c07c2.mp3","957b7f1c":"say/say_1926_957b7f1c.mp3","95b6d598":"say/say_2026_95b6d598.mp3","95d89e51":"npc/npc_owl2026_95d89e51.mp3","965ac1f0":"say/say_1926_965ac1f0.mp3","975c846a":"say/say_2026_975c846a.mp3","978c610b":"say/say_2026_978c610b.mp3","97b141fb":"npc/npc_owl1926_97b141fb.mp3","97b8e0e2":"npc/npc_granny_97b8e0e2.mp3","97c875f2":"narrator/narrator_97c875f2.mp3","97db8e64":"narrator/narrator_97db8e64.mp3","981e138e":"say/say_1926_981e138e.mp3","99a0e7a2":"say/say_1926_99a0e7a2.mp3","9a2276ce":"say/say_1926_9a2276ce.mp3","9a9f8414":"say/say_2026_9a9f8414.mp3","9b8f62bf":"say/say_2026_9b8f62bf.mp3","9c154f40":"say/say_1926_9c154f40.mp3","9d0e8772":"say/say_2026_9d0e8772.mp3","9d1d8144":"say/say_1926_9d1d8144.mp3","9d598401":"say/say_2026_9d598401.mp3","9dd3a0e4":"say/say_1926_9dd3a0e4.mp3","9e1d6c7c":"narrator/narrator_9e1d6c7c.mp3","9e61f27f":"say/say_1926_9e61f27f.mp3","9e793a68":"say/say_1926_9e793a68.mp3","9e7f69b4":"say/say_1926_9e7f69b4.mp3","9ee3c554":"narrator/narrator_9ee3c554.mp3","9f4a6eee":"say/say_1926_9f4a6eee.mp3","9f557ea2":"narrator/narrator_9f557ea2.mp3","9f570838":"narrator/narrator_9f570838.mp3","9f5b7cec":"say/say_2026_9f5b7cec.mp3","9fee5f27":"narrator/narrator_9fee5f27.mp3","a0ef15d5":"npc/npc_granny_a0ef15d5.mp3","a1303617":"say/say_1926_a1303617.mp3","a1873b13":"say/say_2026_a1873b13.mp3","a225e3aa":"say/say_1926_a225e3aa.mp3","a2f18dfa":"narrator/narrator_a2f18dfa.mp3","a35d81a6":"say/say_2026_a35d81a6.mp3","a3a639a3":"say/say_2026_a3a639a3.mp3","a3d9b434":"say/say_1926_a3d9b434.mp3","a40c9c46":"npc/npc_owl2026_a40c9c46.mp3","a44bd3c8":"say/say_1926_a44bd3c8.mp3","a46914e9":"narrator/narrator_a46914e9.mp3","a5087e04":"say/say_2026_a5087e04.mp3","a54518c4":"say/say_1926_a54518c4.mp3","a54fb583":"say/say_2026_a54fb583.mp3","a552c860":"say/say_2026_a552c860.mp3","a671bd84":"say/say_2026_a671bd84.mp3","a6b30927":"narrator/narrator_a6b30927.mp3","a6d4a843":"narrator/narrator_a6d4a843.mp3","a7491df9":"say/say_2026_a7491df9.mp3","a7b3e421":"say/say_2026_a7b3e421.mp3","a7ba14b2":"say/say_2026_a7ba14b2.mp3","a7d1b572":"say/say_2026_a7d1b572.mp3","a7d2efbb":"say/say_1926_a7d2efbb.mp3","a7d613bb":"say/say_1926_a7d613bb.mp3","a8340055":"say/say_1926_a8340055.mp3","a864cdb4":"narrator/narrator_a864cdb4.mp3","a866fd62":"say/say_2026_a866fd62.mp3","a8a3d49f":"say/say_1926_a8a3d49f.mp3","a90ba99f":"say/say_2026_a90ba99f.mp3","a9c0a0e1":"say/say_2026_a9c0a0e1.mp3","a9f57061":"say/say_2026_a9f57061.mp3","aa45bf17":"say/say_2026_aa45bf17.mp3","aa57e57b":"npc/npc_owl1926_aa57e57b.mp3","aa5f18e5":"npc/npc_solbot_aa5f18e5.mp3","aaa1e88e":"say/say_1926_aaa1e88e.mp3","aaeca64e":"say/say_2026_aaeca64e.mp3","ab20250a":"say/say_1926_ab20250a.mp3","acecbcb8":"narrator/narrator_acecbcb8.mp3","acfce5bb":"say/say_1926_acfce5bb.mp3","ad4456d0":"say/say_1926_ad4456d0.mp3","adc16b02":"say/say_1926_adc16b02.mp3","add3e05f":"say/say_1926_add3e05f.mp3","adfe24e1":"say/say_1926_adfe24e1.mp3","ae1a4895":"narrator/narrator_ae1a4895.mp3","ae497ade":"say/say_1926_ae497ade.mp3","ae548fb9":"say/say_1926_ae548fb9.mp3","ae82672d":"say/say_1926_ae82672d.mp3","ae895b4f":"say/say_2026_ae895b4f.mp3","aed2fe1e":"say/say_2026_aed2fe1e.mp3","af000219":"narrator/narrator_af000219.mp3","afa9bd94":"say/say_1926_afa9bd94.mp3","b01e7b0f":"say/say_1926_b01e7b0f.mp3","b02e7d1a":"say/say_2026_b02e7d1a.mp3","b0c4d0d4":"say/say_1926_b0c4d0d4.mp3","b0ee46da":"say/say_1926_b0ee46da.mp3","b179aaa9":"say/say_2026_b179aaa9.mp3","b17dc7da":"say/say_1926_b17dc7da.mp3","b1aea43c":"narrator/narrator_b1aea43c.mp3","b251e7de":"say/say_1926_b251e7de.mp3","b290fe79":"say/say_1926_b290fe79.mp3","b2c18e18":"say/say_2026_b2c18e18.mp3","b308db0d":"narrator/narrator_b308db0d.mp3","b36c7b91":"narrator/narrator_b36c7b91.mp3","b3757635":"say/say_1926_b3757635.mp3","b3910d04":"say/say_2026_b3910d04.mp3","b3db8a10":"say/say_1926_b3db8a10.mp3","b3e9962f":"say/say_2026_b3e9962f.mp3","b4005179":"npc/npc_owl2026_b4005179.mp3","b48f6d6e":"say/say_2026_b48f6d6e.mp3","b4ab45e4":"say/say_1926_b4ab45e4.mp3","b58d5f6b":"say/say_1926_b58d5f6b.mp3","b636f92f":"narrator/narrator_b636f92f.mp3","b65d0855":"say/say_2026_b65d0855.mp3","b71ae533":"say/say_1926_b71ae533.mp3","b725b898":"say/say_1926_b725b898.mp3","b7a6ed3a":"npc/npc_solbot_b7a6ed3a.mp3","b7e3c151":"say/say_2026_b7e3c151.mp3","b813129f":"say/say_2026_b813129f.mp3","b89e6af6":"say/say_2026_b89e6af6.mp3","b8ba59c1":"say/say_1926_b8ba59c1.mp3","b959f469":"npc/npc_owl2026_b959f469.mp3","b996d3b8":"say/say_2026_b996d3b8.mp3","ba9b234f":"say/say_2026_ba9b234f.mp3","bb941b56":"narrator/narrator_bb941b56.mp3","bbd95524":"say/say_2026_bbd95524.mp3","bc2dace8":"narrator/narrator_bc2dace8.mp3","bc7d9c4c":"say/say_2026_bc7d9c4c.mp3","bc9ea796":"say/say_2026_bc9ea796.mp3","bce837f1":"say/say_2026_bce837f1.mp3","bceac761":"say/say_1926_bceac761.mp3","bd84e9c6":"say/say_2026_bd84e9c6.mp3","be0afd37":"say/say_2026_be0afd37.mp3","bf96b82a":"say/say_1926_bf96b82a.mp3","bf9984de":"say/say_1926_bf9984de.mp3","bf9a1f97":"say/say_2026_bf9a1f97.mp3","bfdc5c00":"say/say_1926_bfdc5c00.mp3","c021f6f4":"narrator/narrator_c021f6f4.mp3","c082e0fc":"narrator/narrator_c082e0fc.mp3","c10b83c2":"say/say_1926_c10b83c2.mp3","c150a02b":"say/say_2026_c150a02b.mp3","c187e88d":"narrator/narrator_c187e88d.mp3","c1c97206":"narrator/narrator_c1c97206.mp3","c2a042ac":"say/say_1926_c2a042ac.mp3","c31de038":"narrator/narrator_c31de038.mp3","c362dcea":"narrator/narrator_c362dcea.mp3","c36a3a45":"say/say_1926_c36a3a45.mp3","c3798a5a":"say/say_2026_c3798a5a.mp3","c42afbfb":"say/say_1926_c42afbfb.mp3","c44d7ee0":"say/say_1926_c44d7ee0.mp3","c50eed96":"say/say_2026_c50eed96.mp3","c540490b":"say/say_2026_c540490b.mp3","c5511a60":"say/say_2026_c5511a60.mp3","c593f20f":"say/say_2026_c593f20f.mp3","c5a9368f":"say/say_2026_c5a9368f.mp3","c5c8ac08":"say/say_2026_c5c8ac08.mp3","c625b002":"say/say_1926_c625b002.mp3","c633ff8f":"npc/npc_owl2026_c633ff8f.mp3","c6727c42":"say/say_1926_c6727c42.mp3","c6c4d44f":"say/say_2026_c6c4d44f.mp3","c6e75c4b":"say/say_1926_c6e75c4b.mp3","c7160c7c":"say/say_2026_c7160c7c.mp3","c743ba4b":"say/say_2026_c743ba4b.mp3","c767cf60":"say/say_2026_c767cf60.mp3","c81003d8":"say/say_1926_c81003d8.mp3","c8417084":"say/say_1926_c8417084.mp3","c94082b5":"say/say_1926_c94082b5.mp3","c9d8f5b6":"npc/npc_granny_c9d8f5b6.mp3","ca116baf":"say/say_1926_ca116baf.mp3","ca3455f0":"say/say_1926_ca3455f0.mp3","ca3825f6":"narrator/narrator_ca3825f6.mp3","cb082dfe":"say/say_2026_cb082dfe.mp3","cb6743f5":"say/say_2026_cb6743f5.mp3","cb9324a2":"say/say_1926_cb9324a2.mp3","cbdc5a8c":"npc/npc_owl1926_cbdc5a8c.mp3","cbdf72f4":"say/say_1926_cbdf72f4.mp3","cc42ebbb":"say/say_1926_cc42ebbb.mp3","cca4a054":"say/say_2026_cca4a054.mp3","cce15cf4":"say/say_1926_cce15cf4.mp3","ce760ec5":"say/say_1926_ce760ec5.mp3","cf5d167e":"say/say_2026_cf5d167e.mp3","cfb95ccc":"say/say_1926_cfb95ccc.mp3","cfdd15d7":"say/say_2026_cfdd15d7.mp3","cff4374c":"say/say_2026_cff4374c.mp3","d0df8023":"say/say_2026_d0df8023.mp3","d12e2e79":"say/say_1926_d12e2e79.mp3","d13ca869":"say/say_2026_d13ca869.mp3","d196abb4":"npc/npc_owl1926_d196abb4.mp3","d1a439e6":"say/say_2026_d1a439e6.mp3","d31d3a2d":"say/say_1926_d31d3a2d.mp3","d33c0301":"say/say_1926_d33c0301.mp3","d358749b":"say/say_1926_d358749b.mp3","d35a39db":"say/say_2026_d35a39db.mp3","d38ed8a7":"npc/npc_owl2026_d38ed8a7.mp3","d3975d3b":"say/say_2026_d3975d3b.mp3","d4328837":"say/say_2026_d4328837.mp3","d537bc3a":"narrator/narrator_d537bc3a.mp3","d557cfbb":"say/say_2026_d557cfbb.mp3","d56aa479":"narrator/narrator_d56aa479.mp3","d57abcdf":"say/say_1926_d57abcdf.mp3","d5bf4c7b":"say/say_2026_d5bf4c7b.mp3","d5faabfc":"npc/npc_owl2026_d5faabfc.mp3","d6260ab8":"narrator/narrator_d6260ab8.mp3","d699c448":"say/say_1926_d699c448.mp3","d6b11ab4":"narrator/narrator_d6b11ab4.mp3","d6dcafb4":"say/say_1926_d6dcafb4.mp3","d6e4441e":"narrator/narrator_d6e4441e.mp3","d6f9cdb6":"npc/npc_owl1926_d6f9cdb6.mp3","d707c7ae":"say/say_1926_d707c7ae.mp3","d7484ab7":"narrator/narrator_d7484ab7.mp3","d7ce65d7":"say/say_1926_d7ce65d7.mp3","d886e379":"narrator/narrator_d886e379.mp3","d954723d":"narrator/narrator_d954723d.mp3","d99f5131":"say/say_1926_d99f5131.mp3","d9a23de7":"say/say_1926_d9a23de7.mp3","d9d097e7":"npc/npc_owl1926_d9d097e7.mp3","da084b5b":"say/say_1926_da084b5b.mp3","da8914c1":"say/say_1926_da8914c1.mp3","daa49ee3":"say/say_1926_daa49ee3.mp3","daa4f3ba":"narrator/narrator_daa4f3ba.mp3","db2ed39e":"narrator/narrator_db2ed39e.mp3","dc0a11e8":"say/say_2026_dc0a11e8.mp3","dc1cd656":"say/say_1926_dc1cd656.mp3","dc231537":"npc/npc_owl2026_dc231537.mp3","dc323e67":"say/say_2026_dc323e67.mp3","dce7dbee":"say/say_2026_dce7dbee.mp3","dd41472c":"say/say_1926_dd41472c.mp3","dd52504e":"say/say_1926_dd52504e.mp3","dd848402":"say/say_2026_dd848402.mp3","dd9b5d57":"npc/npc_owl1926_dd9b5d57.mp3","ddff28c1":"say/say_2026_ddff28c1.mp3","de72aa28":"say/say_2026_de72aa28.mp3","de76ddcd":"say/say_1926_de76ddcd.mp3","df44bad0":"say/say_1926_df44bad0.mp3","df6949d0":"say/say_1926_df6949d0.mp3","dfaa8bac":"say/say_1926_dfaa8bac.mp3","dfdc1cb7":"npc/npc_owl2026_dfdc1cb7.mp3","dff76e24":"say/say_2026_dff76e24.mp3","e03e0a06":"npc/npc_owl2026_e03e0a06.mp3","e072b319":"narrator/narrator_e072b319.mp3","e07feb39":"say/say_2026_e07feb39.mp3","e0a92896":"narrator/narrator_e0a92896.mp3","e0bd320a":"say/say_2026_e0bd320a.mp3","e0cfb0e6":"say/say_1926_e0cfb0e6.mp3","e1185b36":"npc/npc_granny_e1185b36.mp3","e19f45ad":"say/say_2026_e19f45ad.mp3","e1a23beb":"npc/npc_owl2026_e1a23beb.mp3","e1a5ab4a":"say/say_2026_e1a5ab4a.mp3","e29df0d4":"say/say_2026_e29df0d4.mp3","e2c9f26c":"say/say_2026_e2c9f26c.mp3","e3153588":"say/say_2026_e3153588.mp3","e3a70045":"npc/npc_owl2026_e3a70045.mp3","e3ad7ba7":"say/say_1926_e3ad7ba7.mp3","e498d768":"say/say_1926_e498d768.mp3","e4fb61b0":"say/say_2026_e4fb61b0.mp3","e581f74a":"say/say_2026_e581f74a.mp3","e5c977d9":"say/say_2026_e5c977d9.mp3","e5cd9894":"say/say_2026_e5cd9894.mp3","e6044f09":"say/say_2026_e6044f09.mp3","e655e9e3":"say/say_1926_e655e9e3.mp3","e702339e":"say/say_2026_e702339e.mp3","e7137f49":"say/say_1926_e7137f49.mp3","e721998f":"say/say_1926_e721998f.mp3","e7493f6b":"say/say_1926_e7493f6b.mp3","e750c25c":"say/say_2026_e750c25c.mp3","e850d28b":"say/say_1926_e850d28b.mp3","e853082c":"narrator/narrator_e853082c.mp3","e8642efc":"say/say_2026_e8642efc.mp3","e8d1ea1d":"say/say_2026_e8d1ea1d.mp3","e8d701c3":"npc/npc_owl1926_e8d701c3.mp3","e8fdf924":"say/say_2026_e8fdf924.mp3","e92cb264":"say/say_2026_e92cb264.mp3","e97d98d0":"say/say_1926_e97d98d0.mp3","e9d862b5":"say/say_2026_e9d862b5.mp3","ea450bf9":"npc/npc_owl2026_ea450bf9.mp3","ea7d7426":"say/say_1926_ea7d7426.mp3","ea868300":"narrator/narrator_ea868300.mp3","eac8025c":"narrator/narrator_eac8025c.mp3","eb08d956":"say/say_1926_eb08d956.mp3","eba00771":"say/say_2026_eba00771.mp3","ebaca210":"narrator/narrator_ebaca210.mp3","ec499c62":"say/say_2026_ec499c62.mp3","ec5727f7":"narrator/narrator_ec5727f7.mp3","ecb6b881":"say/say_1926_ecb6b881.mp3","ecd9cdac":"npc/npc_granny_ecd9cdac.mp3","ecf2d841":"say/say_2026_ecf2d841.mp3","ed6aa81e":"say/say_2026_ed6aa81e.mp3","edb2aca6":"say/say_2026_edb2aca6.mp3","edb89433":"say/say_1926_edb89433.mp3","ee035f7a":"say/say_1926_ee035f7a.mp3","ee0ea7ae":"say/say_1926_ee0ea7ae.mp3","ee1383fb":"say/say_2026_ee1383fb.mp3","ee48fc01":"say/say_2026_ee48fc01.mp3","eea70237":"say/say_1926_eea70237.mp3","ef12bba0":"say/say_1926_ef12bba0.mp3","ef461b7b":"say/say_1926_ef461b7b.mp3","efaabd68":"narrator/narrator_efaabd68.mp3","efadf348":"say/say_1926_efadf348.mp3","efe5b12d":"narrator/narrator_efe5b12d.mp3","f01d13fc":"narrator/narrator_f01d13fc.mp3","f0916431":"say/say_2026_f0916431.mp3","f0b4be71":"say/say_2026_f0b4be71.mp3","f11665ae":"say/say_1926_f11665ae.mp3","f14c4bb3":"npc/npc_owl2026_f14c4bb3.mp3","f189d2a7":"say/say_2026_f189d2a7.mp3","f20547c8":"say/say_1926_f20547c8.mp3","f23cd1b7":"say/say_2026_f23cd1b7.mp3","f25ec751":"say/say_2026_f25ec751.mp3","f2e7da24":"say/say_1926_f2e7da24.mp3","f3c9cb05":"narrator/narrator_f3c9cb05.mp3","f3cf1218":"say/say_1926_f3cf1218.mp3","f3e0fddc":"say/say_2026_f3e0fddc.mp3","f4186123":"say/say_1926_f4186123.mp3","f528adf7":"say/say_1926_f528adf7.mp3","f622573f":"say/say_2026_f622573f.mp3","f62eed1e":"narrator/narrator_f62eed1e.mp3","f642c766":"say/say_1926_f642c766.mp3","f667845b":"say/say_1926_f667845b.mp3","f6f9da9e":"say/say_1926_f6f9da9e.mp3","f71a7063":"say/say_1926_f71a7063.mp3","f724b9e2":"say/say_2026_f724b9e2.mp3","f776de3d":"say/say_1926_f776de3d.mp3","f7921eea":"say/say_1926_f7921eea.mp3","f7c16bdf":"say/say_1926_f7c16bdf.mp3","f82725ee":"say/say_1926_f82725ee.mp3","f8348f5b":"say/say_2026_f8348f5b.mp3","f876185d":"say/say_1926_f876185d.mp3","f8b4d832":"narrator/narrator_f8b4d832.mp3","fa1b37ea":"npc/npc_owl1926_fa1b37ea.mp3","fadef662":"say/say_2026_fadef662.mp3","fb23fc34":"say/say_2026_fb23fc34.mp3","fc4c5e43":"narrator/narrator_fc4c5e43.mp3","fc6fbdb3":"say/say_1926_fc6fbdb3.mp3","fc701349":"say/say_2026_fc701349.mp3","fca4021e":"say/say_2026_fca4021e.mp3","fd36f9c0":"say/say_2026_fd36f9c0.mp3","fd4baa9d":"say/say_2026_fd4baa9d.mp3","fdb8b63f":"say/say_1926_fdb8b63f.mp3","fe054511":"say/say_2026_fe054511.mp3","fe2922ba":"say/say_1926_fe2922ba.mp3","fea6dce3":"say/say_2026_fea6dce3.mp3","ff531c52":"say/say_1926_ff531c52.mp3","ff695495":"say/say_1926_ff695495.mp3","ffb23802":"narrator/narrator_ffb23802.mp3","ffc71a89":"say/say_1926_ffc71a89.mp3"};
 
     function voiceHashKey(speakerId, text) {
       const str = `${speakerId}::${String(text || '').trim()}`;
@@ -7674,7 +8998,8 @@
         'owl1926': 38,
         'owl2026': 29,
         'granny': 36,
-        'solbot': 30
+        'solbot': 30,
+        'narrator': 31
       };
       const baseDelay = speeds[speaker] || 30;
       const isQuestion = str.includes('?');
@@ -7729,6 +9054,12 @@
 
     function positionSpeechBubble(anchorEl) {
       if (!anchorEl || !dom.stageWrap || !dom.speechBubble) return;
+      if (dom.speechBubble.classList.contains('speaker-narrator')) {
+        dom.speechBubble.classList.remove('tail-left', 'tail-right');
+        dom.speechBubble.style.left = '';
+        dom.speechBubble.style.top = '';
+        return;
+      }
       const containerEl = dom.speechBubble.offsetParent || dom.speechBubble.parentElement || dom.stageWrap;
       const stageRect = containerEl.getBoundingClientRect();
       const rect = anchorEl.getBoundingClientRect();
@@ -7759,12 +9090,12 @@
       stopSpeechTypewriter();
       stopGameplayVoice();
       activeSpeechAnchorEl = null;
-      dom.speechBubble.classList.remove('visible', 'is-typing', 'is-complete', 'tail-left', 'tail-right');
+      dom.speechBubble.classList.remove('visible', 'is-typing', 'is-complete', 'tail-left', 'tail-right', 'speaker-narrator');
       dom.rig1926.classList.remove('talking');
       dom.rig2026.classList.remove('talking');
     }
 
-    function say(text, speakerOverride = null, duration = 4400) {
+    function say(text, speakerOverride = null, duration = 4400, opts = null) {
       const speaker = speakerOverride || worldState.activeEra;
       stopGameplayVoice();
 
@@ -7772,29 +9103,38 @@
         '1926': 'BARNABY (1926)',
         '2026': 'VERA (2026)',
         'owl1926': 'HOOT-O-MATIC (1926)',
-        'owl2026': 'HOOTOS 9000 (2026)'
+        'owl2026': 'HOOTOS 9000 (2026)',
+        'narrator': '📖 NARRATOR'
       };
       const cls = speaker.startsWith('owl') ? 'speaker-owl' : `speaker-${speaker}`;
-      dom.speechSpeaker.textContent = speakerNames[speaker] || speaker;
+      dom.speechSpeaker.textContent = (opts && opts.speakerLabel) || speakerNames[speaker] || speaker;
       dom.speechText.textContent = '';
+      const hintEl = dom.speechBubble.querySelector('.speech-hint');
+      if (hintEl) hintEl.textContent = (opts && opts.hintLabel) || 'tap anywhere';
       dom.speechBubble.className = `visible is-typing ${cls}`;
 
-      let anchorEl = dom.charLayer;
-      if (speaker === '1926' && worldState.activeEra === '2026' && worldState.won) {
-        anchorEl = dom.rescuedBarnaby;
-      } else if (speaker === 'owl1926') {
-        anchorEl = document.querySelector('[data-hotspot="owl_1926"]');
-      } else if (speaker === 'owl2026') {
-        anchorEl = document.querySelector('[data-hotspot="owl_2026"]');
-      }
+      if (speaker === 'narrator') {
+        activeSpeechAnchorEl = null;
+        dom.speechBubble.style.left = '';
+        dom.speechBubble.style.top = '';
+      } else {
+        let anchorEl = dom.charLayer;
+        if (speaker === '1926' && worldState.activeEra === '2026' && worldState.won) {
+          anchorEl = dom.rescuedBarnaby;
+        } else if (speaker === 'owl1926') {
+          anchorEl = document.querySelector('[data-hotspot="owl_1926"]');
+        } else if (speaker === 'owl2026') {
+          anchorEl = document.querySelector('[data-hotspot="owl_2026"]');
+        }
 
-      activeSpeechAnchorEl = anchorEl;
-      positionSpeechBubble(anchorEl);
+        activeSpeechAnchorEl = anchorEl;
+        positionSpeechBubble(anchorEl);
+      }
 
       const rig = worldState.activeEra === '1926' ? dom.rig1926 : dom.rig2026;
       dom.rig1926.classList.remove('talking');
       dom.rig2026.classList.remove('talking');
-      if (!speaker.startsWith('owl')) rig.classList.add('talking');
+      if (!speaker.startsWith('owl') && speaker !== 'narrator') rig.classList.add('talking');
 
       clearTimeout(speechTimer);
       const stopTalking = () => {
@@ -8730,6 +10070,20 @@
     function openDialogue(npcId, startNode = 'root') {
       const tree = DIALOGUE_TREES[npcId];
       if (!tree) return;
+      if (typeof worldState !== 'undefined' && worldState) {
+        if (!worldState.npcsTalked || typeof worldState.npcsTalked !== 'object') {
+          worldState.npcsTalked = {
+            owl_1926: false,
+            owl_2026: false,
+            npc_granny: false,
+            npc_solbot: false
+          };
+        }
+        worldState.npcsTalked[npcId] = true;
+        if (typeof scheduleSaveGame === 'function') {
+          scheduleSaveGame();
+        }
+      }
       dismissSpeech();
       dialogueState.active = true;
       dialogueState.npcId = npcId;
@@ -9333,6 +10687,7 @@
           } else if (!f.treeGrown) {
             f.treeGrown = true;
             SoundFX.splash();
+            markCrossEraPing('2026');
             syncVisuals();
             triggerTimelineAltered('🌳 TIMELINE ALTERED! CHECK 2026 YARD! 🌳');
             say('SPLASH! Drenched the Mega-Sprout! Give it 100 years and Vera’s gonna have a skyscraper oak!');
@@ -9481,6 +10836,7 @@
               f.mirrorAligned = true;
               SoundFX.mirrorAlign();
               spawnBurstEffect(745, 220, '1926');
+              markCrossEraPing('2026');
               syncVisuals();
               triggerTimelineAltered('☀️ TIMELINE ALTERED! CHECK 2026 SOLAR DECK! ☀️');
               say('ZING-PING! Aimed the Precision Solar Mirror straight through the sparkling Attic Skylight! That sunbeam will blaze straight into 2026!');
@@ -9756,6 +11112,7 @@
         f.boilerLit = true;
         SoundFX.beamCharge();
         spawnBurstEffect(465, 310, '1926');
+        markCrossEraPing('2026');
         syncVisuals();
         triggerTimelineAltered('🔥 TIMELINE ALTERED! CHECK 2026 SUB-LAB! 🔥');
         say('FWOOSH! The Quantum Firestarter ignited the boiler! A century of radiant heat ought to thaw that 2026 Cryo-Pipe!');
@@ -9779,6 +11136,7 @@
         removeItem('1926', 'spiked_juice');
         f.juiceHidden = true;
         SoundFX.pickup();
+        markCrossEraPing('2026');
         syncVisuals();
         triggerTimelineAltered('⏳ TIME CAPSULE SET! CHECK 2026! ⏳');
         say('Stashed my Turbo-Ferment Juice behind the brick! Let’s see what 100 years + wild yeast does to it in 2026!');
@@ -9804,6 +11162,7 @@
         f.safeComboKnown = true;
         SoundFX.beamCharge();
         spawnBurstEffect(825, 300, '2026');
+        markCrossEraPing('1926');
         syncVisuals();
         say('CHIME-WHIRR! Archive Punch-Card #7 restored the 1926 files! Museum Plaque fixed: Barnaby’s safe combo is 3-8-1!');
         return;
@@ -9829,6 +11188,7 @@
         removeItem('1926', 'seal');
         f.blueprintApproved = true;
         SoundFX.stampThud();
+        markCrossEraPing('2026');
         syncVisuals();
         triggerTimelineAltered('🚨 TIMELINE ALTERED! CHECK 2026 LAB! 🚨');
         say('THUD! Officially stamped! A giant red emergency button should materialize in Vera’s 2026 Cyber-Lab!');
@@ -9922,6 +11282,16 @@
       } else if ((itemId === 'marker' || itemId === 'dry_marker') && hotspotId === 'laser_chamber') {
         say('Drawing a button on the actual glass won’t wire it up—Barnaby has to draw it on the 1926 blueprint!');
       } else if (itemId === 'vinegar' && hotspotId === 'dirt_patch') {
+        if (!worldState.funFlags || typeof worldState.funFlags !== 'object') {
+          worldState.funFlags = { pickleScientist: false };
+        }
+        worldState.funFlags.pickleScientist = true;
+        if (typeof unlockAchievementBadge === 'function') {
+          unlockAchievementBadge('pickle');
+        }
+        if (typeof scheduleSaveGame === 'function') {
+          scheduleSaveGame();
+        }
         say('Whoa, no! Super-Vinegar would turn that poor sprout into a pickle!');
       } else if (itemId === 'wrench' && hotspotId === 'brass_safe') {
         say('Solid brass! Needs the actual combination, not brute force.');
@@ -9958,8 +11328,16 @@
     }
 
     // =====================================================================
-    // 8. FINALE & CONTEXT-AWARE HINT SYSTEM
+    // 8. FINALE & 2-TIER ROOM-AWARE HINT SYSTEM
     // =====================================================================
+    function markCrossEraPing(targetEra) {
+      if (!worldState) return;
+      if (!worldState.crossEraPing || typeof worldState.crossEraPing !== 'object') {
+        worldState.crossEraPing = { '1926': false, '2026': false };
+      }
+      worldState.crossEraPing[targetEra] = true;
+    }
+
     function showVictoryModal() {
       const elapsed = Number.isFinite(worldState.finishElapsedSec)
         ? worldState.finishElapsedSec
@@ -9969,6 +11347,9 @@
       dom.statTime.textContent = `${mins}:${secs}`;
       dom.statSwitches.textContent = String(worldState.eraSwitches);
       dom.statRooms.textContent = String(worldState.roomVisits);
+      if (typeof renderVictoryExtras === 'function') {
+        renderVictoryExtras(elapsed);
+      }
       dom.victoryModal.classList.add('show');
     }
 
@@ -9977,6 +11358,9 @@
       worldState.finishElapsedSec = Math.max(0, Math.floor((Date.now() - worldState.startTime) / 1000));
       dismissSpeech();
       syncVisuals();
+      if (typeof clearSavedGame === 'function') {
+        clearSavedGame();
+      }
 
       if (typeof startFinaleCutscene === 'function') {
         startFinaleCutscene();
@@ -9986,152 +11370,588 @@
       }
     }
 
-    function giveHint() {
+    function buildHintCandidates() {
       const f = worldState.flags;
+      const activeEra = worldState.activeEra;
       const has = (era, id) => worldState.inventories[era].includes(id);
       const needsSameEra = (a, b) =>
         (has('1926', a) && has('2026', b)) || (has('2026', a) && has('1926', b));
+      const eraHoldingEither = (a, b) =>
+        (has(activeEra, a) || has(activeEra, b)) ? activeEra : '2026';
+      const steps = [];
 
+      // Branch 1: Oak Tree + Boiler/Cryo-Pipe Water Main -> Quantum Battery
+      if (!f.acornTaken) {
+        steps.push({
+          key: 'b1_take_acorn',
+          era: '2026',
+          room: 'courtyard',
+          nudge: 'Something bio-engineered on the ground in the 2026 Courtyard might grow big if planted way earlier.',
+          explicit: 'In 2026 Courtyard, tap the Mega-Acorn near the fence to pick it up.'
+        });
+      } else if (has('2026', 'mega_acorn')) {
+        steps.push({
+          key: 'b1_flush_acorn',
+          era: '2026',
+          room: null,
+          nudge: 'That Mega-Acorn needs a whole century to grow—send it back to Barnaby!',
+          explicit: 'Drag the Mega-Acorn onto Barnaby’s 1926 portrait to flush it to the past.'
+        });
+      } else if (has('1926', 'mega_acorn') && !f.acornPlanted) {
+        steps.push({
+          key: 'b1_plant_acorn',
+          era: '1926',
+          room: 'courtyard',
+          nudge: 'Find a patch of soft soil in the 1926 Courtyard to plant that acorn.',
+          explicit: 'In 1926 Courtyard, drag the Mega-Acorn onto the Soft Dirt Patch.'
+        });
+      }
+
+      if (!f.wrenchTaken) {
+        steps.push({
+          key: 'b1_take_wrench',
+          era: '2026',
+          room: 'courtyard',
+          nudge: 'There’s a sturdy futuristic tool sitting on the 2026 Courtyard workbench.',
+          explicit: 'In 2026 Courtyard, tap the Titanium Wrench on the toolbench to pick it up.'
+        });
+      } else if (has('2026', 'wrench')) {
+        steps.push({
+          key: 'b1_flush_wrench',
+          era: '2026',
+          room: null,
+          nudge: 'Barnaby has some seriously rusted hardware in 1926 that needs future titanium.',
+          explicit: 'Flush Vera’s Titanium Wrench to Barnaby’s 1926 portrait.'
+        });
+      } else if (has('1926', 'wrench') && !f.pumpFixed) {
+        steps.push({
+          key: 'b1_fix_pump',
+          era: '1926',
+          room: 'courtyard',
+          nudge: 'A rusty mechanism in the 1926 Courtyard needs a heavy-duty wrench.',
+          explicit: 'In 1926 Courtyard, use the Titanium Wrench on the Rusted Water Pump.'
+        });
+      }
+
+      if (!f.waterOn) {
+        if (!f.boilerLit) {
+          if (!f.coalTaken) {
+            steps.push({
+              key: 'b1_take_coal',
+              era: '1926',
+              room: 'basement',
+              nudge: 'The Water Pump needs pressure from below—check the Boiler Room coal bin.',
+              explicit: 'In 1926 Workshop, go down the trapdoor to the Boiler Room and grab the Coal Briquette.'
+            });
+          }
+          if (!f.heatPackTaken) {
+            steps.push({
+              key: 'b1_take_heat_pack',
+              era: '2026',
+              room: 'sublab',
+              nudge: 'Normal matches can’t light the 1926 boiler—check the 2026 Sub-Lab supply rack for intense heat.',
+              explicit: 'In 2026 Cyber-Lab, drop down to the Sub-Lab and grab the Pocket Plasma Heater.'
+            });
+          }
+          if (!f.firestarterCrafted && f.coalTaken && f.heatPackTaken) {
+            if (needsSameEra('coal_chunk', 'heat_pack')) {
+              steps.push({
+                key: 'b1_sync_firestarter',
+                era: eraHoldingEither('coal_chunk', 'heat_pack'),
+                room: null,
+                nudge: 'Your fuel and plasma heater belong together in the same era’s pockets.',
+                explicit: 'Flush either the Coal Briquette or Pocket Plasma Heater so both are in the same pockets, then combine them.'
+              });
+            } else {
+              steps.push({
+                key: 'b1_craft_firestarter',
+                era: has('1926', 'coal_chunk') ? '1926' : '2026',
+                room: null,
+                nudge: 'Combine your coal fuel with the plasma heat pack right in your pockets!',
+                explicit: 'Drag the Coal Briquette onto the Pocket Plasma Heater in your pockets to craft a Quantum Firestarter.'
+              });
+            }
+          }
+          if (has('2026', 'turbo_coal')) {
+            steps.push({
+              key: 'b1_flush_firestarter',
+              era: '2026',
+              room: null,
+              nudge: 'That Quantum Firestarter belongs in Barnaby’s 1926 Boiler Room!',
+              explicit: 'Flush the Quantum Firestarter back to 1926 Barnaby.'
+            });
+          } else if (has('1926', 'turbo_coal')) {
+            steps.push({
+              key: 'b1_light_boiler',
+              era: '1926',
+              room: 'basement',
+              nudge: 'Light the cold cast-iron boiler downstairs with your supercharged fuel!',
+              explicit: 'In the 1926 Boiler Room, drag the Quantum Firestarter onto the Cold Iron Boiler.'
+            });
+          }
+        } else {
+          if (!f.valveWheelTaken) {
+            steps.push({
+              key: 'b1_take_valve_wheel',
+              era: '2026',
+              room: 'sublab',
+              nudge: 'The roaring 1926 boiler thawed something directly overhead in the 2026 Sub-Lab!',
+              explicit: 'In the 2026 Sub-Lab, tap the thawed Cryo-Pipe to grab the Chrome Valve Wheel.'
+            });
+          } else if (has('2026', 'valve_wheel')) {
+            steps.push({
+              key: 'b1_flush_valve_wheel',
+              era: '2026',
+              room: null,
+              nudge: 'That Chrome Valve Wheel fits a stripped water main back in 1926.',
+              explicit: 'Flush the Chrome Valve Wheel back to 1926 Barnaby.'
+            });
+          } else if (has('1926', 'valve_wheel')) {
+            steps.push({
+              key: 'b1_attach_valve_wheel',
+              era: '1926',
+              room: 'basement',
+              nudge: 'Attach your new valve wheel to the jammed water pipe in the Boiler Room.',
+              explicit: 'In the 1926 Boiler Room, use the Chrome Valve Wheel on the Jammed Water Main.'
+            });
+          }
+        }
+      }
+
+      if (f.pumpFixed && f.waterOn && f.acornPlanted && !f.treeGrown) {
+        steps.push({
+          key: 'b1_water_sprout',
+          era: '1926',
+          room: 'courtyard',
+          nudge: 'The pump is fixed and pressurized—time to give that sprout a good soak!',
+          explicit: 'In 1926 Courtyard, tap the working Water Pump to water the planted sprout.'
+        });
+      } else if (f.treeGrown && !f.batteryTaken) {
+        steps.push({
+          key: 'b1_take_battery',
+          era: '2026',
+          room: 'courtyard',
+          nudge: 'That watered 1926 sapling must be massive a century later in 2026!',
+          explicit: 'Switch to 2026 Courtyard and tap the Giant Oak Tree to grab the Quantum Battery.'
+        });
+      }
+
+      // Branch 2: Wild Yeast + 100-Year Super-Vinegar -> Heavy Copper Coil
+      if (!f.shedUnlocked) {
+        if (!f.juiceHidden) {
+          if (!f.juiceTaken) {
+            steps.push({
+              key: 'b2_take_juice',
+              era: '1926',
+              room: 'courtyard',
+              nudge: 'Check the wooden crate in the 1926 Courtyard for something sweet you can ferment.',
+              explicit: 'In 1926 Courtyard, tap the Fresh Grape Juice crate to pick it up.'
+            });
+          }
+          if (!f.yeastTaken) {
+            steps.push({
+              key: 'b2_take_yeast',
+              era: '1926',
+              room: 'basement',
+              nudge: 'Granny keeps something bubbly in an earthenware crock down in the Boiler Room.',
+              explicit: 'In the 1926 Boiler Room, tap the Wild Yeast Crock to grab the Wild Yeast Starter.'
+            });
+          }
+          if (!f.juiceSpiked && f.juiceTaken && f.yeastTaken) {
+            if (needsSameEra('grape_juice', 'yeast_starter')) {
+              steps.push({
+                key: 'b2_sync_ferment',
+                era: eraHoldingEither('grape_juice', 'yeast_starter'),
+                room: null,
+                nudge: 'Put the Grape Juice and Wild Yeast Starter in the same era’s pockets to mix them.',
+                explicit: 'Flush either Grape Juice or Wild Yeast Starter so both are in the same pockets, then combine them.'
+              });
+            } else {
+              steps.push({
+                key: 'b2_craft_spiked_juice',
+                era: has('1926', 'grape_juice') ? '1926' : '2026',
+                room: null,
+                nudge: 'Supercharge your Grape Juice by combining it with Granny’s Wild Yeast Starter!',
+                explicit: 'Combine Fresh Grape Juice + Wild Yeast Starter in your pockets to craft Turbo-Ferment Juice.'
+              });
+            }
+          }
+          if (has('2026', 'spiked_juice')) {
+            steps.push({
+              key: 'b2_flush_spiked_juice',
+              era: '2026',
+              room: null,
+              nudge: 'Hide that Turbo-Ferment Juice in 1926 so it has 100 years to sour!',
+              explicit: 'Flush the Turbo-Ferment Juice back to 1926 Barnaby.'
+            });
+          } else if (has('1926', 'spiked_juice')) {
+            steps.push({
+              key: 'b2_hide_juice',
+              era: '1926',
+              room: 'courtyard',
+              nudge: 'Stash your Turbo-Ferment Juice in a hidden spot in the 1926 Courtyard wall for a century.',
+              explicit: 'In 1926 Courtyard, drag the Turbo-Ferment Juice onto the Loose Wall Brick.'
+            });
+          }
+        } else {
+          if (!f.vinegarTaken) {
+            steps.push({
+              key: 'b2_take_vinegar',
+              era: '2026',
+              room: 'courtyard',
+              nudge: 'Check that loose heritage brick a century later in the 2026 Courtyard!',
+              explicit: 'In 2026 Courtyard, tap the glowing Loose Wall Brick to grab the 100-Year Super-Vinegar.'
+            });
+          } else if (has('2026', 'vinegar')) {
+            steps.push({
+              key: 'b2_flush_vinegar',
+              era: '2026',
+              room: null,
+              nudge: 'That 100-year acid can melt Barnaby’s rusted shed padlock in 1926!',
+              explicit: 'Flush the Super-Vinegar back to 1926 Barnaby.'
+            });
+          } else if (has('1926', 'vinegar')) {
+            steps.push({
+              key: 'b2_unlock_shed',
+              era: '1926',
+              room: 'courtyard',
+              nudge: 'Pour that corrosive Super-Vinegar onto the rusted padlock in 1926 Courtyard.',
+              explicit: 'In 1926 Courtyard, drag the Super-Vinegar onto the Padlocked Shed Locker to get the Heavy Copper Coil.'
+            });
+          }
+        }
+      }
+      if (has('1926', 'copper_coil')) {
+        steps.push({
+          key: 'b2_flush_coil',
+          era: '1926',
+          room: null,
+          nudge: 'Barnaby found a Stabilizer part! Send the Heavy Copper Coil forward to Vera.',
+          explicit: 'Drag the Heavy Copper Coil onto Vera’s 2026 portrait to flush it to the future.'
+        });
+      }
+
+      // Branch 3: Archive Punch-Card + Refilled Marker + Safe + Blueprint -> Flux Prism
+      if (!f.cardTaken) {
+        steps.push({
+          key: 'b3_get_card',
+          era: '1926',
+          room: 'workshop',
+          nudge: 'Hoot-O-Matic in the 1926 Workshop is digesting a vital archive backup.',
+          explicit: 'In the 1926 Workshop, talk to Hoot-O-Matic and ask him to eject Archive Punch-Card #7.'
+        });
+      } else if (has('1926', 'punch_card') && !f.archiveRestored) {
+        steps.push({
+          key: 'b3_flush_card',
+          era: '1926',
+          room: null,
+          nudge: 'That punch-card belongs in Vera’s 2026 Sub-Lab mainframe.',
+          explicit: 'Flush Archive Punch-Card #7 forward to 2026 Vera.'
+        });
+      } else if (has('2026', 'punch_card') && !f.archiveRestored) {
+        steps.push({
+          key: 'b3_restore_archive',
+          era: '2026',
+          room: 'sublab',
+          nudge: 'Feed Archive Punch-Card #7 into the glitching server downstairs in the 2026 Sub-Lab.',
+          explicit: 'In the 2026 Sub-Lab, use Archive Punch-Card #7 on the Archive Server Rack to restore safe combo 3-8-1.'
+        });
+      } else if (f.archiveRestored && !f.safeUnlocked) {
+        steps.push({
+          key: 'b3_open_safe',
+          era: '1926',
+          room: 'workshop',
+          nudge: 'Now that 2026 restored combo 3-8-1, crack open Barnaby’s 1926 Brass Safe!',
+          explicit: 'In the 1926 Workshop, tap the Heavy Brass Safe to open it and take the Architect’s Seal.'
+        });
+      }
+
+      if (!f.dryMarkerTaken) {
+        steps.push({
+          key: 'b3_take_dry_marker',
+          era: '2026',
+          room: 'cyberlab',
+          nudge: 'Check the console in the 2026 Cyber-Lab for a drafting tool—even if it looks empty.',
+          explicit: 'In the 2026 Cyber-Lab, tap the Dried-Out Marker on the console to pick it up.'
+        });
+      }
+      if (!f.inkTaken) {
+        steps.push({
+          key: 'b3_take_ink',
+          era: '1926',
+          room: 'basement',
+          nudge: 'Barnaby left fresh drafting ink on a wall shelf down in the 1926 Boiler Room.',
+          explicit: 'In the 1926 Boiler Room, tap the Draftsman’s Ink Shelf to grab Patent Crimson Ink.'
+        });
+      }
+      if (!f.markerRefilled && f.dryMarkerTaken && f.inkTaken) {
+        if (needsSameEra('dry_marker', 'crimson_ink')) {
+          steps.push({
+            key: 'b3_sync_marker',
+            era: eraHoldingEither('dry_marker', 'crimson_ink'),
+            room: null,
+            nudge: 'Put the Dried-Out Marker and Patent Crimson Ink in the same era’s pockets to refill it.',
+            explicit: 'Flush either the Dried-Out Marker or Patent Crimson Ink so both are in the same pockets, then combine them.'
+          });
+        } else {
+          steps.push({
+            key: 'b3_craft_marker',
+            era: has('1926', 'dry_marker') ? '1926' : '2026',
+            room: null,
+            nudge: 'Refill the dried-out marker with your rich 1926 crimson ink!',
+            explicit: 'Combine the Dried-Out Marker + Patent Crimson Ink in your pockets to make a Neon Red Marker.'
+          });
+        }
+      }
+      if (has('2026', 'marker') && !f.blueprintDrawn) {
+        steps.push({
+          key: 'b3_flush_marker',
+          era: '2026',
+          room: null,
+          nudge: 'Send the refilled Neon Red Marker back to 1926 so Barnaby can edit his blueprint!',
+          explicit: 'Flush the Neon Red Marker to 1926 Barnaby.'
+        });
+      } else if (has('1926', 'marker') && !f.blueprintDrawn) {
+        steps.push({
+          key: 'b3_draw_blueprint',
+          era: '1926',
+          room: 'workshop',
+          nudge: 'Edit the 1926 Containment Chamber blueprint to add an emergency release button!',
+          explicit: 'In the 1926 Workshop, use the Neon Red Marker on the Drafting Table Blueprint.'
+        });
+      }
+
+      if (f.blueprintDrawn && !f.blueprintApproved) {
+        if (has('2026', 'seal')) {
+          steps.push({
+            key: 'b3_flush_seal',
+            era: '2026',
+            room: null,
+            nudge: 'Bring the Architect’s Seal back to 1926 so Barnaby can stamp the revised blueprint.',
+            explicit: 'Flush the Architect’s Seal back to 1926 Barnaby.'
+          });
+        } else if (has('1926', 'seal')) {
+          steps.push({
+            key: 'b3_stamp_blueprint',
+            era: '1926',
+            room: 'workshop',
+            nudge: 'Make that drawn Emergency Release Button official with your Architect’s Seal!',
+            explicit: 'In the 1926 Workshop, use the Architect’s Seal on the Drafting Table Blueprint.'
+          });
+        }
+      } else if (f.blueprintApproved && !f.chamberOpen) {
+        steps.push({
+          key: 'b3_press_button',
+          era: '2026',
+          room: 'cyberlab',
+          nudge: 'Your stamped 1926 blueprint changed the 2026 Cyber-Lab Laser Chamber!',
+          explicit: 'In the 2026 Cyber-Lab, tap the new RED BUTTON on the Laser Chamber to retract the glass.'
+        });
+      } else if (f.chamberOpen && !f.prismTaken) {
+        steps.push({
+          key: 'b3_take_prism',
+          era: '2026',
+          room: 'cyberlab',
+          nudge: 'The laser shield is down—grab that Stabilizer part!',
+          explicit: 'Tap the open Laser Chamber in the 2026 Cyber-Lab to collect the Flux Prism.'
+        });
+      }
+
+      // Branch 4: Granny Sprocket + Squeegee + Solar Mirror -> Chronon Crystal
+      if (!f.frameTaken) {
+        steps.push({
+          key: 'b4_take_frame',
+          era: '2026',
+          room: 'rooftop',
+          nudge: 'Ride the Cyber-Lab hover-lift up to the 2026 Solar Deck and check the tool crate.',
+          explicit: 'On the 2026 Solar Deck, tap the Tool Crate to grab the Titanium Mirror Frame.'
+        });
+      }
+      if (!f.grannyTipKnown && !f.cabinetOpen) {
+        steps.push({
+          key: 'b4_talk_granny',
+          era: '1926',
+          room: 'observatory',
+          nudge: 'Granny Sprocket in the 1926 Observatory knows the trick to her jammed lens cabinet—try flattering her!',
+          explicit: 'In the 1926 Observatory, talk to Granny Sprocket and praise her astronomical/astrolabe genius.'
+        });
+      } else if (f.grannyTipKnown && !f.cabinetOpen) {
+        steps.push({
+          key: 'b4_open_cabinet',
+          era: '1926',
+          room: 'observatory',
+          nudge: 'Use Granny’s two-rap counter-clockwise trick on the jammed walnut cabinet!',
+          explicit: 'In the 1926 Observatory, tap the Jammed Lens Cabinet to open it.'
+        });
+      } else if (f.cabinetOpen && !f.lensTaken) {
+        steps.push({
+          key: 'b4_take_lens',
+          era: '1926',
+          room: 'observatory',
+          nudge: 'The lens cabinet is open—grab the antique glass inside!',
+          explicit: 'Tap the open Lens Cabinet in the 1926 Observatory to collect the Antique Convex Lens.'
+        });
+      }
+      if (!f.mirrorCrafted && f.frameTaken && f.lensTaken) {
+        if (needsSameEra('polished_lens', 'lens_frame')) {
+          steps.push({
+            key: 'b4_sync_mirror',
+            era: eraHoldingEither('polished_lens', 'lens_frame'),
+            room: null,
+            nudge: 'Put the Antique Convex Lens and Titanium Mirror Frame in the same era’s pockets.',
+            explicit: 'Flush either the Antique Convex Lens or Titanium Mirror Frame so both are in the same pockets, then combine them.'
+          });
+        } else {
+          steps.push({
+            key: 'b4_craft_mirror',
+            era: has('1926', 'polished_lens') ? '1926' : '2026',
+            room: null,
+            nudge: 'Snap the convex lens into the titanium gimbal frame in your pockets!',
+            explicit: 'Combine the Antique Convex Lens + Titanium Mirror Frame in your pockets to craft the Precision Solar Mirror.'
+          });
+        }
+      }
+      if (has('2026', 'solar_mirror') && !f.mirrorMounted) {
+        steps.push({
+          key: 'b4_flush_mirror',
+          era: '2026',
+          room: null,
+          nudge: 'That Precision Solar Mirror belongs on Barnaby’s 1926 Brass Telescope!',
+          explicit: 'Flush the Precision Solar Mirror back to 1926 Barnaby.'
+        });
+      } else if (has('1926', 'solar_mirror') && !f.mirrorMounted) {
+        steps.push({
+          key: 'b4_mount_mirror',
+          era: '1926',
+          room: 'observatory',
+          nudge: 'Mount your framed solar mirror onto the Brass Telescope upstairs.',
+          explicit: 'In the 1926 Observatory, use the Precision Solar Mirror on the Brass Telescope.'
+        });
+      }
+
+      if (!f.squeegeeTaken) {
+        steps.push({
+          key: 'b4_take_squeegee',
+          era: '2026',
+          room: 'sublab',
+          nudge: 'Need something long enough to scrub high attic soot? Check the 2026 Sub-Lab maintenance clamp.',
+          explicit: 'In the 2026 Sub-Lab, tap the Maintenance Rack to grab the Telescopic Nano-Squeegee.'
+        });
+      } else if (has('2026', 'sky_squeegee') && !f.skylightClean) {
+        steps.push({
+          key: 'b4_flush_squeegee',
+          era: '2026',
+          room: null,
+          nudge: 'Send the Telescopic Nano-Squeegee back to 1926 to clean the Observatory skylight.',
+          explicit: 'Flush the Telescopic Nano-Squeegee back to 1926 Barnaby.'
+        });
+      } else if (has('1926', 'sky_squeegee') && !f.skylightClean) {
+        steps.push({
+          key: 'b4_clean_skylight',
+          era: '1926',
+          room: 'observatory',
+          nudge: 'Scrub the chimney soot off the high Attic Skylight so sunlight can pass through!',
+          explicit: 'In the 1926 Observatory, use the Telescopic Nano-Squeegee on the Soot-Caked Attic Skylight.'
+        });
+      }
+
+      if (f.mirrorMounted && f.skylightClean && !f.mirrorAligned) {
+        steps.push({
+          key: 'b4_aim_telescope',
+          era: '1926',
+          room: 'observatory',
+          nudge: 'The skylight is clean and the mirror is mounted—aim that telescope beam into 2026!',
+          explicit: 'In the 1926 Observatory, tap the Brass Telescope to aim the solar beam through the skylight.'
+        });
+      } else if (f.mirrorAligned && !f.vaultOpen) {
+        steps.push({
+          key: 'b4_open_vault',
+          era: '2026',
+          room: 'rooftop',
+          nudge: 'The 1926 sunbeam is powering the 2026 Solar Containment Vault upstairs!',
+          explicit: 'On the 2026 Solar Deck, tap the powered Solar Containment Vault (or ask Sol-Bot 99) to open it.'
+        });
+      } else if (f.vaultOpen && !f.crystalTaken) {
+        steps.push({
+          key: 'b4_take_crystal',
+          era: '2026',
+          room: 'rooftop',
+          nudge: 'The Solar Vault is wide open—grab your fourth Stabilizer part!',
+          explicit: 'Tap the open Solar Containment Vault on the 2026 Solar Deck to collect the Chronon Crystal.'
+        });
+      }
+
+      // Cross-era safety checks (if player flushed completed parts to 1926)
+      if (has('1926', 'battery') || has('1926', 'flux_prism') || has('1926', 'chronon_crystal')) {
+        steps.push({
+          key: 'fin_flush_parts_forward',
+          era: '1926',
+          room: null,
+          nudge: 'One of Vera’s Time-Stabilizer parts is stuck in Barnaby’s 1926 pockets!',
+          explicit: 'Flush all Time-Stabilizer parts (Battery, Copper Coil, Flux Prism, Chronon Crystal) forward to 2026 Vera.'
+        });
+      }
+
+      // Finale (Install parts & Fire Stabilizer)
+      if (has('2026', 'battery') || has('2026', 'copper_coil') || has('2026', 'flux_prism') || has('2026', 'chronon_crystal')) {
+        steps.push({
+          key: 'fin_install_parts',
+          era: '2026',
+          room: 'courtyard',
+          nudge: 'You’re holding a Time-Stabilizer component—slot it into the machine in 2026 Courtyard!',
+          explicit: 'In 2026 Courtyard, drag your Stabilizer part(s) (Battery, Copper Coil, Flux Prism, Chronon Crystal) onto the Time-Stabilizer.'
+        });
+      } else if (f.batteryInstalled && f.coilInstalled && f.prismInstalled && f.crystalInstalled) {
+        steps.push({
+          key: 'fin_fire_stabilizer',
+          era: '2026',
+          room: 'courtyard',
+          nudge: 'All 4 LEDs are green—fire the rescue beam!',
+          explicit: 'Tap the glowing Time-Stabilizer in 2026 Courtyard to rescue Barnaby!'
+        });
+      }
+
+      return steps;
+    }
+
+    function giveHint() {
       if (worldState.won) {
-        say('You already saved the timeline! Hit Play Again for a speedrun!');
+        say('You already saved the timeline! Hit Play Again for a speedrun!', 'narrator');
         return;
       }
 
-      // Branch 1: Oak Tree + Boiler/Cryo-Pipe Water Main -> Quantum Battery
-      if (!f.acornTaken || !f.wrenchTaken) {
-        say('Hint: In 2026 Courtyard, pick up the Mega-Acorn near the fence and the Titanium Wrench on the toolbench!');
-      } else if (has('2026', 'mega_acorn')) {
-        say('Hint: Drag the Mega-Acorn onto Barnaby’s 1926 portrait to flush it to the past!');
-      } else if (has('1926', 'mega_acorn') && !f.acornPlanted) {
-        say('Hint: In 1926 Courtyard, drag the Mega-Acorn onto the Soft Dirt Patch!');
-      } else if (has('2026', 'wrench')) {
-        say('Hint: Flush Vera’s Titanium Wrench to 1926 Barnaby!');
-      } else if (has('1926', 'wrench') && !f.pumpFixed) {
-        say('Hint: In 1926 Courtyard, use the Titanium Wrench on the Rusted Water Pump!');
-      } else if (!f.waterOn) {
-        if (!f.coalTaken) {
-          say('Hint: The Water Pump needs pressure! In 1926 Workshop, take the trapdoor down to the Boiler Room and grab the Coal Briquette!');
-        } else if (!f.heatPackTaken) {
-          say('Hint: In 2026 Cyber-Lab, take the glowing hatch down to the Sub-Lab and grab the Pocket Plasma Heater from the Thermal Supply Rack!');
-        } else if (!f.firestarterCrafted) {
-          if (needsSameEra('coal_chunk', 'heat_pack')) {
-            say('Hint: Your Coal Briquette and Pocket Plasma Heater are in different eras! Flush one across time so both are in the same pockets, then combine them!');
-          } else {
-            say('Hint: Combine the Coal Briquette + Pocket Plasma Heater in your pockets to craft a Quantum Firestarter!');
-          }
-        } else if (has('2026', 'turbo_coal') && !f.boilerLit) {
-          say('Hint: Flush the Quantum Firestarter back to 1926 Barnaby!');
-        } else if (has('1926', 'turbo_coal') && !f.boilerLit) {
-          say('Hint: In the 1926 Boiler Room, toss the Quantum Firestarter into the Cold Iron Boiler!');
-        } else if (f.boilerLit && !f.valveWheelTaken) {
-          say('Hint: Go to the 2026 Sub-Lab! The Cryo-Pipe thawed—tap it to grab the Chrome Valve Wheel!');
-        } else if (has('2026', 'valve_wheel')) {
-          say('Hint: Flush the Chrome Valve Wheel back to 1926 Barnaby!');
-        } else if (has('1926', 'valve_wheel')) {
-          say('Hint: In the 1926 Boiler Room, attach the Chrome Valve Wheel to the Jammed Water Main!');
-        }
-      } else if (f.pumpFixed && f.waterOn && f.acornPlanted && !f.treeGrown) {
-        say('Hint: Tap the pressurized Water Pump in 1926 Courtyard to water the planted sprout!');
-      } else if (f.treeGrown && !f.batteryTaken) {
-        say('Hint: Switch to 2026 Courtyard! Tap the Giant Oak Tree to climb up and grab the Quantum Battery!');
+      if (!Number.isFinite(worldState.hintsUsed)) worldState.hintsUsed = 0;
+      if (!worldState.hintState || typeof worldState.hintState !== 'object') {
+        worldState.hintState = { key: null, tier: 0 };
       }
-      // Branch 2: Wild Yeast + 100-Year Super-Vinegar -> Heavy Copper Coil
-      else if (!f.juiceTaken) {
-        say('Hint: In 1926 Courtyard, grab the Fresh Grape Juice from the wooden crate!');
-      } else if (!f.yeastTaken) {
-        say('Hint: In the 1926 Boiler Room, scoop Wild Yeast Starter from Granny’s bubbling earthenware crock!');
-      } else if (!f.juiceSpiked) {
-        if (needsSameEra('grape_juice', 'yeast_starter')) {
-          say('Hint: Your Grape Juice and Wild Yeast Starter are in different eras! Flush one across time so both are in the same pockets, then combine them!');
-        } else {
-          say('Hint: Combine Fresh Grape Juice + Wild Yeast Starter in your pockets to craft Turbo-Ferment Juice!');
-        }
-      } else if (has('2026', 'spiked_juice') && !f.juiceHidden) {
-        say('Hint: Flush the Turbo-Ferment Juice back to 1926 Barnaby!');
-      } else if (has('1926', 'spiked_juice') && !f.juiceHidden) {
-        say('Hint: Drag the Turbo-Ferment Juice onto the Loose Wall Brick in 1926 Courtyard to age it for 100 years!');
-      } else if (f.juiceHidden && !f.vinegarTaken) {
-        say('Hint: In 2026 Courtyard, tap the glowing Loose Wall Brick to grab 100-Year Super-Vinegar!');
-      } else if (has('2026', 'vinegar')) {
-        say('Hint: Flush the Super-Vinegar back to 1926 Barnaby!');
-      } else if (has('1926', 'vinegar') && !f.shedUnlocked) {
-        say('Hint: In 1926 Courtyard, pour the Super-Vinegar onto the Padlocked Shed Locker!');
-      } else if (has('1926', 'copper_coil')) {
-        say('Hint: Flush the Heavy Copper Coil forward to 2026 Vera!');
-      }
-      // Branch 3: Archive Punch-Card + Refilled Marker + Safe + Blueprint -> Flux Prism
-      else if (!f.cardTaken) {
-        say('Hint: In the 1926 Workshop, talk to Hoot-O-Matic and ask him to cough up Archive Punch-Card #7!');
-      } else if (has('1926', 'punch_card') && !f.archiveRestored) {
-        say('Hint: Flush Archive Punch-Card #7 forward to 2026 Vera!');
-      } else if (has('2026', 'punch_card') && !f.archiveRestored) {
-        say('Hint: In the 2026 Sub-Lab, slot Archive Punch-Card #7 into the Archive Server Rack to restore Barnaby’s safe combo (3-8-1)!');
-      } else if (!f.dryMarkerTaken) {
-        say('Hint: Grab the Dried-Out Marker from the console in the 2026 Cyber-Lab!');
-      } else if (!f.inkTaken) {
-        say('Hint: In the 1926 Boiler Room, grab the Patent Crimson Ink from the Draftsman’s Ink Shelf!');
-      } else if (!f.markerRefilled) {
-        if (needsSameEra('dry_marker', 'crimson_ink')) {
-          say('Hint: Your Dried-Out Marker and Patent Crimson Ink are in different eras! Flush one across time so both are in the same pockets, then combine them!');
-        } else {
-          say('Hint: Combine the Dried-Out Marker + Patent Crimson Ink in your pockets to refill the Neon Red Marker!');
-        }
-      } else if (has('2026', 'marker') && !f.blueprintDrawn) {
-        say('Hint: Flush the refilled Neon Red Marker to 1926 Barnaby!');
-      } else if (has('1926', 'marker') && !f.blueprintDrawn) {
-        say('Hint: In the 1926 Workshop, use the Neon Red Marker on the Drafting Table Blueprint!');
-      } else if (!f.safeUnlocked) {
-        say('Hint: In the 1926 Workshop, tap the Heavy Brass Safe now that the Archive restored combo 3-8-1!');
-      } else if (has('2026', 'seal') && !f.blueprintApproved) {
-        say('Hint: Flush the Architect’s Seal back to 1926 Barnaby!');
-      } else if (has('1926', 'seal') && !f.blueprintApproved) {
-        say('Hint: Use the Architect’s Seal on the Drafting Table Blueprint in the 1926 Workshop!');
-      } else if (f.blueprintApproved && !f.chamberOpen) {
-        say('Hint: Go to the 2026 Cyber-Lab! A giant RED BUTTON appeared on the Laser Chamber—tap it!');
-      } else if (f.chamberOpen && !f.prismTaken) {
-        say('Hint: Tap the open Laser Chamber in the 2026 Cyber-Lab to collect the Flux Prism!');
-      }
-      // Branch 4: Granny Sprocket + Squeegee + Solar Mirror -> Chronon Crystal
-      else if (!f.frameTaken) {
-        say('Hint: In the 2026 Cyber-Lab, take the hover-lift up to the 2026 Solar Deck and grab the Titanium Mirror Frame from the Tool Crate!');
-      } else if (!f.grannyTipKnown && !f.cabinetOpen) {
-        say('Hint: In the 1926 Workshop, climb the attic ladder to the 1926 Observatory and talk to Granny Sprocket! Flatter her astronomy to learn the cabinet trick.');
-      } else if (f.grannyTipKnown && !f.cabinetOpen) {
-        say('Hint: Now that you know Granny Sprocket’s tap-and-twist trick, tap the Jammed Lens Cabinet in the 1926 Observatory to open it!');
-      } else if (f.cabinetOpen && !f.lensTaken) {
-        say('Hint: Tap the open Lens Cabinet in the 1926 Observatory to collect the Antique Convex Lens!');
-      } else if (!f.mirrorCrafted) {
-        if (needsSameEra('polished_lens', 'lens_frame')) {
-          say('Hint: Your Antique Convex Lens and Titanium Mirror Frame are in different eras! Flush one across time so both are in the same pockets, then combine them!');
-        } else {
-          say('Hint: Combine the Antique Convex Lens + Titanium Mirror Frame in your pockets! Drag one onto the other (or tap one, then tap the other)!');
-        }
-      } else if (has('2026', 'solar_mirror') && !f.mirrorMounted) {
-        say('Hint: Flush the Precision Solar Mirror back to 1926 Barnaby by dragging it onto his portrait!');
-      } else if (has('1926', 'solar_mirror') && !f.mirrorMounted) {
-        say('Hint: In the 1926 Observatory, mount the Precision Solar Mirror onto the Brass Telescope!');
-      } else if (!f.squeegeeTaken) {
-        say('Hint: In the 2026 Sub-Lab, grab the Telescopic Nano-Squeegee from the Maintenance Rack!');
-      } else if (has('2026', 'sky_squeegee') && !f.skylightClean) {
-        say('Hint: Flush the Telescopic Nano-Squeegee back to 1926 Barnaby!');
-      } else if (has('1926', 'sky_squeegee') && !f.skylightClean) {
-        say('Hint: In the 1926 Observatory, use the Telescopic Nano-Squeegee to scrub soot off the Attic Skylight!');
-      } else if (f.mirrorMounted && f.skylightClean && !f.mirrorAligned) {
-        say('Hint: Tap the Brass Telescope in the 1926 Observatory to aim the mirror through the sparkling Attic Skylight!');
-      } else if (f.mirrorAligned && !f.vaultOpen) {
-        say('Hint: Go to the 2026 Solar Deck! The Solar Containment Vault is powered—tap the Vault (or ask Sol-Bot 99) to open it!');
-      } else if (f.vaultOpen && !f.crystalTaken) {
-        say('Hint: Tap the open Solar Containment Vault on the 2026 Solar Deck to collect the Chronon Crystal!');
-      }
-      // Cross-era safety checks (if player flushed completed parts to 1926)
-      else if (has('1926', 'battery') || has('1926', 'flux_prism') || has('1926', 'chronon_crystal')) {
-        say('Hint: One of Vera’s Time-Stabilizer parts is in Barnaby’s 1926 pockets! Flush it forward to 2026!');
-      }
-      // Finale (4/4 Parts)
-      else if (has('2026', 'battery') || has('2026', 'copper_coil') || has('2026', 'flux_prism') || has('2026', 'chronon_crystal')) {
-        say('Hint: In 2026 Courtyard, drag all 4 parts (Battery, Copper Coil, Flux Prism, Chronon Crystal) onto the Time-Stabilizer!');
-      } else if (f.batteryInstalled && f.coilInstalled && f.prismInstalled && f.crystalInstalled) {
-        say('Hint: All 4 LEDs are green! Tap the Time-Stabilizer in 2026 Courtyard to win!');
+
+      const steps = buildHintCandidates();
+      if (!steps.length) return;
+
+      const activeEra = worldState.activeEra;
+      const activeRoom = worldState.room[activeEra];
+      const step =
+        steps.find(s => s.era === activeEra && s.room === activeRoom) ||
+        steps.find(s => s.era === activeEra) ||
+        steps[0];
+
+      const isSecondTap = worldState.hintState.key === step.key && worldState.hintState.tier >= 1;
+      if (!isSecondTap) {
+        worldState.hintState = { key: step.key, tier: 1 };
+        worldState.hintsUsed += 1;
+        if (typeof scheduleSaveGame === 'function') scheduleSaveGame();
+        say(step.nudge, 'narrator', 4800, {
+          speakerLabel: '📖 NARRATOR • NUDGE',
+          hintLabel: 'tap ❓ again for solution'
+        });
+      } else {
+        worldState.hintState = { key: step.key, tier: 2 };
+        worldState.hintsUsed += 1;
+        if (typeof scheduleSaveGame === 'function') scheduleSaveGame();
+        say(step.explicit, 'narrator', 4800, {
+          speakerLabel: '📖 NARRATOR • SOLUTION',
+          hintLabel: 'tap anywhere'
+        });
       }
     }
 
@@ -10605,13 +12425,69 @@
       if (!muted) SoundFX.uiClick(1.1);
     });
 
+    function openResetConfirmModal() {
+      if (!dom.resetConfirmModal) {
+        if (typeof clearSavedGame === 'function') clearSavedGame();
+        startNewGame();
+        return;
+      }
+      dom.resetConfirmModal.classList.add('show');
+    }
+
+    function closeResetConfirmModal() {
+      if (dom.resetConfirmModal) {
+        dom.resetConfirmModal.classList.remove('show');
+      }
+    }
+
     dom.btnReset.addEventListener('click', () => {
-      dom.victoryModal.classList.remove('show');
-      startNewGame();
+      SoundFX.uiClick(0.95);
+      if (dom.victoryModal.classList.contains('show')) {
+        dom.victoryModal.classList.remove('show');
+        if (typeof clearSavedGame === 'function') clearSavedGame();
+        startNewGame();
+        return;
+      }
+      openResetConfirmModal();
+    });
+
+    if (dom.btnResetCancel) {
+      dom.btnResetCancel.addEventListener('click', () => {
+        SoundFX.uiClick(0.95);
+        closeResetConfirmModal();
+      });
+    }
+
+    if (dom.btnResetConfirm) {
+      dom.btnResetConfirm.addEventListener('click', () => {
+        SoundFX.uiClick(1.1);
+        closeResetConfirmModal();
+        dom.victoryModal.classList.remove('show');
+        if (typeof clearSavedGame === 'function') clearSavedGame();
+        startNewGame();
+      });
+    }
+
+    if (dom.resetConfirmModal) {
+      dom.resetConfirmModal.addEventListener('click', (e) => {
+        if (e.target === dom.resetConfirmModal) {
+          SoundFX.uiClick(0.95);
+          closeResetConfirmModal();
+        }
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dom.resetConfirmModal && dom.resetConfirmModal.classList.contains('show')) {
+        e.preventDefault();
+        SoundFX.uiClick(0.95);
+        closeResetConfirmModal();
+      }
     });
 
     dom.btnPlayAgain.addEventListener('click', () => {
       dom.victoryModal.classList.remove('show');
+      if (typeof clearSavedGame === 'function') clearSavedGame();
       startNewGame();
     });
 
@@ -10844,6 +12720,7 @@
             worldState.startTime = Date.now();
             SoundFX.setEra(worldState.activeEra, worldState.room[worldState.activeEra], false);
             updateCameraLayout({ snap: true, followChar: true });
+            if (typeof scheduleSaveGame === 'function') scheduleSaveGame();
           }
           setTimeout(() => {
             say('Barnaby’s stuck in 1926! Explore the Courtyard, Cyber-Lab, and beyond to find 4 parts for the Time-Stabilizer!', '2026', 5000);
@@ -11357,15 +13234,29 @@
       }
     }
 
+    if (dom.btnTitleContinue) {
+      dom.btnTitleContinue.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.uiClick(1.15);
+        if (typeof resumeSavedGame === 'function') {
+          resumeSavedGame();
+        }
+      });
+    }
+
     dom.btnTitlePlay.addEventListener('click', () => {
       SoundFX.unlock();
       SoundFX.uiClick(1.15);
+      if (typeof clearSavedGame === 'function') clearSavedGame();
+      startNewGame({ silentIntro: true });
       startIntro();
     });
 
     dom.btnTitleSkip.addEventListener('click', () => {
       SoundFX.unlock();
       SoundFX.uiClick(1.0);
+      if (typeof clearSavedGame === 'function') clearSavedGame();
+      startNewGame({ silentIntro: true });
       activeCutsceneId = 'intro';
       finishIntro();
     });
@@ -11423,7 +13314,917 @@
     }
 
     initDialogueSheetEvents();
-    window.addEventListener('load', () => startNewGame({ silentIntro: true }));
+    window.addEventListener('load', () => {
+      startNewGame({ silentIntro: true });
+      if (typeof refreshTitleContinueUI === 'function') refreshTitleContinueUI();
+    });
+
+    // =====================================================================
+    // 8B. POCKET CLUE / STABILIZER LOG & VICTORY BADGES
+    // =====================================================================
+    (function initClueLogModule() {
+      const STABILIZER_PARTS = [
+        { id: 'battery', name: 'Quantum Battery', flag: 'batteryInstalled', source: '1926/2026 Giant Oak' },
+        { id: 'copper_coil', name: 'Heavy Copper Coil', flag: 'coilInstalled', source: '1926 Shed Locker' },
+        { id: 'flux_prism', name: 'Flux Prism', flag: 'prismInstalled', source: '2026 Laser Chamber' },
+        { id: 'chronon_crystal', name: 'Chronon Crystal', flag: 'crystalInstalled', source: '2026 Solar Vault' }
+      ];
+
+      const CHRONONAUT_BADGES = [
+        {
+          key: 'noHint',
+          icon: '🧠',
+          title: 'No-Hint Chrononaut',
+          desc: 'Save the timeline with 0 hints used.'
+        },
+        {
+          key: 'pickle',
+          icon: '🥒',
+          title: 'Pickle Scientist',
+          desc: 'Test Super-Vinegar on the 1926 dirt patch.'
+        },
+        {
+          key: 'chatterbox',
+          icon: '💬',
+          title: 'Chatterbox',
+          desc: 'Chat with Hoot-O-Matic, HootOS 9000, Granny & Sol-Bot 99.'
+        },
+        {
+          key: 'speedy',
+          icon: '⚡',
+          title: 'Speedy Time-Hopper',
+          desc: 'Rescue Barnaby in under 10:00.'
+        }
+      ];
+
+      function formatMMSS(totalSec) {
+        const safe = Math.max(0, Math.floor(Number(totalSec) || 0));
+        const m = String(Math.floor(safe / 60)).padStart(2, '0');
+        const s = String(safe % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function computeCurrentRunBadges(elapsedSec) {
+        const ws = (typeof worldState !== 'undefined' && worldState) ? worldState : {};
+        const talked = ws.npcsTalked || {};
+        const fun = ws.funFlags || {};
+        return {
+          noHint: (ws.hintsUsed || 0) === 0,
+          pickle: Boolean(fun.pickleScientist),
+          chatterbox: Boolean(
+            talked.owl_1926 &&
+            talked.owl_2026 &&
+            talked.npc_granny &&
+            talked.npc_solbot
+          ),
+          speedy: Number.isFinite(elapsedSec) ? elapsedSec < 600 : false
+        };
+      }
+
+      function renderPartsGrid(gridEl, f, inv1926, inv2026) {
+        if (!gridEl) return;
+        gridEl.innerHTML = '';
+
+        STABILIZER_PARTS.forEach((part) => {
+          let statusText = 'NOT FOUND';
+          let statusCls = 'status-missing';
+          if (f[part.flag]) {
+            statusText = 'INSTALLED';
+            statusCls = 'status-installed';
+          } else if (inv2026.includes(part.id)) {
+            statusText = 'IN 2026 POCKETS';
+            statusCls = 'status-2026';
+          } else if (inv1926.includes(part.id)) {
+            statusText = 'IN 1926 POCKETS';
+            statusCls = 'status-1926';
+          }
+
+          const card = document.createElement('div');
+          card.className = `log-part-card ${statusCls}`;
+
+          const iconWrap = document.createElement('div');
+          iconWrap.className = 'log-part-icon';
+          if (typeof ITEMS !== 'undefined' && ITEMS[part.id] && ITEMS[part.id].svg) {
+            iconWrap.innerHTML = ITEMS[part.id].svg;
+          } else {
+            iconWrap.textContent = '⚙️';
+          }
+
+          const info = document.createElement('div');
+          info.className = 'log-part-info';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'log-part-name';
+          nameEl.textContent = part.name;
+
+          const srcEl = document.createElement('div');
+          srcEl.className = 'log-part-source';
+          srcEl.textContent = part.source;
+
+          const pill = document.createElement('span');
+          pill.className = `log-status-pill ${statusCls}`;
+          pill.textContent = statusText;
+
+          info.appendChild(nameEl);
+          info.appendChild(srcEl);
+          info.appendChild(pill);
+          card.appendChild(iconWrap);
+          card.appendChild(info);
+          gridEl.appendChild(card);
+        });
+      }
+
+      function renderCluesList(listEl, f) {
+        if (!listEl) return;
+        listEl.innerHTML = '';
+
+        const clues = [];
+        if (f.archiveRestored || f.safeComboKnown) {
+          clues.push({
+            icon: '🔑',
+            title: 'Safe Combo: 3-8-1',
+            detail: 'Restored via Archive Punch-Card #7. Opens Barnaby’s 1926 Workshop Brass Safe.'
+          });
+        }
+        if (f.grannyTipKnown) {
+          clues.push({
+            icon: '👵',
+            title: 'Granny’s Cabinet Trick',
+            detail: 'Two sharp raps on the brass hinge, then twist the moon-knob counter-clockwise.'
+          });
+        }
+        if (f.boilerLit) {
+          clues.push({
+            icon: '🔥',
+            title: 'Boiler Thawed 2026 Cryo-Pipe',
+            detail: 'A century of boiler heat melted the Sub-Lab Cryo-Pipe, freeing the Chrome Valve Wheel.'
+          });
+        }
+        if (f.mirrorAligned) {
+          clues.push({
+            icon: '☀️',
+            title: '100-Year Sunbeam Powers Solar Vault',
+            detail: 'The 1926 Observatory sunbeam beams straight onto the 2026 Solar Deck Collector Dish.'
+          });
+        }
+        if (f.blueprintApproved) {
+          clues.push({
+            icon: '🚨',
+            title: 'Retroactive Red Button on Laser Chamber',
+            detail: 'Barnaby’s stamped 1926 blueprint added an Emergency Release Button in the 2026 Cyber-Lab.'
+          });
+        }
+
+        if (!clues.length) {
+          const empty = document.createElement('div');
+          empty.className = 'log-empty';
+          empty.textContent = 'No clues discovered yet! Inspect exhibits, chat with locals, and alter the past to record findings here.';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        clues.forEach((clue) => {
+          const item = document.createElement('div');
+          item.className = 'log-entry-card is-clue';
+
+          const icon = document.createElement('span');
+          icon.className = 'log-entry-icon';
+          icon.textContent = clue.icon;
+
+          const body = document.createElement('div');
+          body.className = 'log-entry-body';
+
+          const title = document.createElement('div');
+          title.className = 'log-entry-title';
+          title.textContent = clue.title;
+
+          const detail = document.createElement('div');
+          detail.className = 'log-entry-detail';
+          detail.textContent = clue.detail;
+
+          body.appendChild(title);
+          body.appendChild(detail);
+          item.appendChild(icon);
+          item.appendChild(body);
+          listEl.appendChild(item);
+        });
+      }
+
+      function renderLeadsList(listEl, f, inv1926, inv2026, won) {
+        if (!listEl) return;
+        listEl.innerHTML = '';
+
+        const leads = [];
+
+        if (!f.batteryInstalled) {
+          if (f.batteryTaken) {
+            leads.push({
+              tag: '2026 COURTYARD',
+              text: 'Install the Quantum Battery onto the Time-Stabilizer.'
+            });
+          } else if (f.treeGrown) {
+            leads.push({
+              tag: '2026 COURTYARD',
+              text: 'Climb the Giant Oak Tree in 2026 Courtyard to grab the Quantum Battery.'
+            });
+          } else if (f.acornPlanted && f.pumpFixed && f.waterOn) {
+            leads.push({
+              tag: '1926 COURTYARD',
+              text: 'Tap the pressurized 1926 Water Pump to drench the planted Mega-Sprout.'
+            });
+          } else {
+            leads.push({
+              tag: 'OAK BRANCH',
+              text: 'Plant 2026’s Mega-Acorn in 1926 dirt, fix the Water Pump with Titanium Wrench, and restore Boiler Room water pressure.'
+            });
+          }
+        }
+
+        if (!f.coilInstalled) {
+          if (f.shedUnlocked) {
+            leads.push({
+              tag: '2026 COURTYARD',
+              text: 'Flush the Heavy Copper Coil to 2026 and install it on the Time-Stabilizer.'
+            });
+          } else if (f.vinegarTaken || inv1926.includes('vinegar') || inv2026.includes('vinegar')) {
+            leads.push({
+              tag: '1926 COURTYARD',
+              text: 'Pour 100-Year Super-Vinegar onto the Padlocked Shed Locker in 1926 Courtyard.'
+            });
+          } else if (f.juiceHidden) {
+            leads.push({
+              tag: '2026 COURTYARD',
+              text: 'Collect the aged Super-Vinegar from the glowing Loose Wall Brick in 2026 Courtyard.'
+            });
+          } else {
+            leads.push({
+              tag: 'VINEGAR BRANCH',
+              text: 'Mix 1926 Grape Juice with Boiler Room Wild Yeast Starter, then stash it behind the 1926 Courtyard wall brick.'
+            });
+          }
+        }
+
+        if (!f.prismInstalled) {
+          if (f.prismTaken) {
+            leads.push({
+              tag: '2026 COURTYARD',
+              text: 'Install the Flux Prism onto the Time-Stabilizer.'
+            });
+          } else if (f.blueprintApproved) {
+            leads.push({
+              tag: '2026 CYBER-LAB',
+              text: 'Press the new red button on the 2026 Laser Chamber and grab the Flux Prism.'
+            });
+          } else {
+            leads.push({
+              tag: 'BLUEPRINT BRANCH',
+              text: 'Restore Archive Punch-Card #7 in 2026 Sub-Lab for the 1926 safe combo, refill the red marker with Crimson Ink, then draw & stamp the blueprint.'
+            });
+          }
+        }
+
+        if (!f.crystalInstalled) {
+          if (f.crystalTaken) {
+            leads.push({
+              tag: '2026 COURTYARD',
+              text: 'Install the Chronon Crystal onto the Time-Stabilizer.'
+            });
+          } else if (f.mirrorAligned) {
+            leads.push({
+              tag: '2026 SOLAR DECK',
+              text: 'Open the powered Solar Containment Vault on the 2026 Solar Deck for the Chronon Crystal.'
+            });
+          } else {
+            leads.push({
+              tag: 'SOLAR BRANCH',
+              text: 'Combine Granny’s Convex Lens with the Solar Deck Titanium Frame, scrub the 1926 Skylight with the Sub-Lab Squeegee, and aim the Telescope.'
+            });
+          }
+        }
+
+        if (f.batteryInstalled && f.coilInstalled && f.prismInstalled && f.crystalInstalled) {
+          if (won) {
+            leads.push({
+              tag: 'COMPLETE',
+              text: 'All 4 stabilizer parts locked in and Barnaby is safely home in 2026!'
+            });
+          } else {
+            leads.push({
+              tag: 'FINALE READY',
+              text: 'All 4 LEDs are green! Tap the Time-Stabilizer in 2026 Courtyard to rescue Barnaby!'
+            });
+          }
+        }
+
+        leads.forEach((lead) => {
+          const item = document.createElement('div');
+          item.className = 'log-entry-card is-lead';
+
+          const tag = document.createElement('span');
+          tag.className = 'log-lead-tag';
+          tag.textContent = lead.tag;
+
+          const txt = document.createElement('div');
+          txt.className = 'log-entry-detail';
+          txt.textContent = lead.text;
+
+          item.appendChild(tag);
+          item.appendChild(txt);
+          listEl.appendChild(item);
+        });
+      }
+
+      window.renderClueLog = function renderClueLog() {
+        if (typeof worldState === 'undefined' || !worldState) return;
+        const f = worldState.flags || {};
+        const inv = worldState.inventories || { '1926': [], '2026': [] };
+        const inv1926 = Array.isArray(inv['1926']) ? inv['1926'] : [];
+        const inv2026 = Array.isArray(inv['2026']) ? inv['2026'] : [];
+
+        renderPartsGrid(document.getElementById('log-parts-grid'), f, inv1926, inv2026);
+        renderCluesList(document.getElementById('log-clues-list'), f);
+        renderLeadsList(document.getElementById('log-leads-list'), f, inv1926, inv2026, Boolean(worldState.won));
+      };
+
+      window.openClueLog = function openClueLog() {
+        const modal = document.getElementById('clue-log-modal');
+        if (!modal) return;
+        if (typeof dismissSpeech === 'function') dismissSpeech();
+        window.renderClueLog();
+        modal.classList.add('show');
+        if (typeof SoundFX !== 'undefined' && SoundFX.uiClick) {
+          SoundFX.uiClick(1.1);
+        }
+      };
+
+      window.closeClueLog = function closeClueLog(silent = false) {
+        const modal = document.getElementById('clue-log-modal');
+        if (!modal || !modal.classList.contains('show')) return;
+        modal.classList.remove('show');
+        if (!silent && typeof SoundFX !== 'undefined' && SoundFX.uiClick) {
+          SoundFX.uiClick(0.9);
+        }
+      };
+
+      window.renderVictoryExtras = function renderVictoryExtras(elapsedSec) {
+        const hintsEl = document.getElementById('stat-hints');
+        const bestEl = document.getElementById('stat-best');
+        const recordPill = document.getElementById('victory-record-pill');
+        const badgesEl = document.getElementById('victory-badges');
+
+        const hintsUsed = (typeof worldState !== 'undefined' && worldState && Number.isFinite(worldState.hintsUsed))
+          ? worldState.hintsUsed
+          : 0;
+        if (hintsEl) hintsEl.textContent = String(hintsUsed);
+
+        const runBadges = computeCurrentRunBadges(elapsedSec);
+        let bestSec = elapsedSec;
+        let isNewRecord = false;
+        let badges = runBadges;
+
+        if (typeof updateBestTimeAndBadges === 'function') {
+          const metaRes = updateBestTimeAndBadges(elapsedSec);
+          if (metaRes && typeof metaRes === 'object') {
+            if (Number.isFinite(metaRes.bestSec)) bestSec = metaRes.bestSec;
+            isNewRecord = Boolean(metaRes.isNewRecord);
+            if (metaRes.badges && typeof metaRes.badges === 'object') {
+              badges = {
+                noHint: Boolean(metaRes.badges.noHint || runBadges.noHint),
+                pickle: Boolean(metaRes.badges.pickle || runBadges.pickle),
+                chatterbox: Boolean(metaRes.badges.chatterbox || runBadges.chatterbox),
+                speedy: Boolean(metaRes.badges.speedy || runBadges.speedy)
+              };
+            }
+          }
+        }
+
+        if (bestEl) {
+          bestEl.textContent = Number.isFinite(bestSec) ? formatMMSS(bestSec) : '--:--';
+        }
+        if (recordPill) {
+          recordPill.style.display = isNewRecord ? 'inline-flex' : 'none';
+          recordPill.classList.toggle('show', isNewRecord);
+        }
+
+        if (badgesEl) {
+          badgesEl.innerHTML = '';
+          CHRONONAUT_BADGES.forEach((def) => {
+            const earned = Boolean(badges[def.key]);
+            const pill = document.createElement('div');
+            pill.className = `victory-badge ${earned ? 'earned' : 'locked'}`;
+            pill.title = def.desc;
+
+            const icon = document.createElement('span');
+            icon.className = 'victory-badge-icon';
+            icon.textContent = earned ? def.icon : '🔒';
+
+            const meta = document.createElement('div');
+            meta.className = 'victory-badge-meta';
+
+            const title = document.createElement('div');
+            title.className = 'victory-badge-title';
+            title.textContent = def.title;
+
+            const desc = document.createElement('div');
+            desc.className = 'victory-badge-desc';
+            desc.textContent = def.desc;
+
+            meta.appendChild(title);
+            meta.appendChild(desc);
+            pill.appendChild(icon);
+            pill.appendChild(meta);
+            badgesEl.appendChild(pill);
+          });
+        }
+      };
+
+      const btnLog = document.getElementById('btn-log');
+      const btnLogClose = document.getElementById('btn-log-close');
+      const modal = document.getElementById('clue-log-modal');
+
+      if (btnLog) {
+        btnLog.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.openClueLog();
+        });
+      }
+
+      if (btnLogClose) {
+        btnLogClose.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.closeClueLog(false);
+        });
+      }
+
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            window.closeClueLog(false);
+          }
+        });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && modal.classList.contains('show')) {
+          e.preventDefault();
+          window.closeClueLog(false);
+        }
+      });
+    })();
+
+    // =====================================================================
+    // 11B. PERSISTENCE, CONTINUE RUN & BEST TIME / BADGES
+    // =====================================================================
+    const SAVE_KEY = 'chrono_chute_save_v1';
+    const META_KEY = 'chrono_chute_meta_v1';
+
+    const SAVE_ROOM_SET = {
+      '1926': new Set(['courtyard', 'workshop', 'observatory', 'basement']),
+      '2026': new Set(['courtyard', 'cyberlab', 'rooftop', 'sublab'])
+    };
+
+    const SAVE_ROOM_NAMES = {
+      '1926-courtyard': '1926 • Courtyard',
+      '1926-workshop': '1926 • Workshop',
+      '1926-observatory': '1926 • Observatory',
+      '1926-basement': '1926 • Boiler Room',
+      '2026-courtyard': '2026 • Courtyard',
+      '2026-cyberlab': '2026 • Cyber-Lab',
+      '2026-rooftop': '2026 • Solar Deck',
+      '2026-sublab': '2026 • Sub-Lab'
+    };
+
+    const BADGE_KEYS = ['noHint', 'pickle', 'chatterbox', 'speedy'];
+    let saveDebounceTimer = null;
+
+    function canPersistGameplay() {
+      if (typeof worldState === 'undefined' || !worldState) return false;
+      if (typeof introActive !== 'undefined' && introActive) return false;
+      const titleEl = (typeof dom !== 'undefined' && dom.titleScreen) || document.getElementById('title-screen');
+      if (titleEl && titleEl.classList.contains('show')) return false;
+      const introEl = (typeof dom !== 'undefined' && dom.introCutscene) || document.getElementById('intro-cutscene');
+      if (introEl && introEl.classList.contains('show')) return false;
+      return true;
+    }
+
+    function getActiveElapsedSeconds() {
+      if (typeof worldState === 'undefined' || !worldState) return 0;
+      if (Number.isFinite(worldState.finishElapsedSec)) {
+        return Math.max(0, Math.floor(worldState.finishElapsedSec));
+      }
+      const startMs = Number(worldState.startTime);
+      if (!Number.isFinite(startMs)) return 0;
+      return Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+    }
+
+    function formatElapsedMMSS(totalSec) {
+      const sec = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const mins = String(Math.floor(sec / 60)).padStart(2, '0');
+      const rem = String(sec % 60).padStart(2, '0');
+      return `${mins}:${rem}`;
+    }
+
+    function countInstalledParts(flags) {
+      const f = flags || {};
+      return (
+        (f.batteryInstalled ? 1 : 0) +
+        (f.coilInstalled ? 1 : 0) +
+        (f.prismInstalled ? 1 : 0) +
+        (f.crystalInstalled ? 1 : 0)
+      );
+    }
+
+    function sanitizeInventoryList(arr) {
+      if (!Array.isArray(arr)) return [];
+      const seen = new Set();
+      const out = [];
+      for (const id of arr) {
+        if (typeof id !== 'string' || seen.has(id)) continue;
+        if (typeof ITEMS !== 'undefined' && !ITEMS[id]) continue;
+        seen.add(id);
+        out.push(id);
+      }
+      return out;
+    }
+
+    function mergeBooleanMap(defaults, raw) {
+      const merged = { ...defaults };
+      if (!raw || typeof raw !== 'object') return merged;
+      for (const key of Object.keys(defaults)) {
+        if (key in raw) {
+          merged[key] = Boolean(raw[key]);
+        }
+      }
+      return merged;
+    }
+
+    function clearSavedGame() {
+      if (saveDebounceTimer !== null) {
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = null;
+      }
+      try {
+        localStorage.removeItem(SAVE_KEY);
+      } catch (_) {}
+    }
+
+    function saveGameState() {
+      if (saveDebounceTimer !== null) {
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = null;
+      }
+      if (!canPersistGameplay()) return false;
+      if (worldState.won) {
+        clearSavedGame();
+        return false;
+      }
+
+      const payload = {
+        v: 1,
+        savedAt: Date.now(),
+        elapsedSec: getActiveElapsedSeconds(),
+        activeEra: worldState.activeEra === '1926' ? '1926' : '2026',
+        room: {
+          '1926': worldState.room?.['1926'] || 'courtyard',
+          '2026': worldState.room?.['2026'] || 'courtyard'
+        },
+        charX: {
+          '1926': Number.isFinite(worldState.charX?.['1926']) ? worldState.charX['1926'] : 460,
+          '2026': Number.isFinite(worldState.charX?.['2026']) ? worldState.charX['2026'] : 460
+        },
+        charY: {
+          '1926': Number.isFinite(worldState.charY?.['1926']) ? worldState.charY['1926'] : 488,
+          '2026': Number.isFinite(worldState.charY?.['2026']) ? worldState.charY['2026'] : 488
+        },
+        charFacing: {
+          '1926': worldState.charFacing?.['1926'] === -1 ? -1 : 1,
+          '2026': worldState.charFacing?.['2026'] === -1 ? -1 : 1
+        },
+        mode: worldState.mode === 'look' ? 'look' : 'use',
+        peekOn: Boolean(worldState.peekOn),
+        selectedItem: typeof worldState.selectedItem === 'string' ? worldState.selectedItem : null,
+        eraSwitches: Math.max(0, Math.floor(Number(worldState.eraSwitches) || 0)),
+        roomVisits: Math.max(1, Math.floor(Number(worldState.roomVisits) || 1)),
+        won: false,
+        hintsUsed: Math.max(0, Math.floor(Number(worldState.hintsUsed) || 0)),
+        hintState: {
+          key: typeof worldState.hintState?.key === 'string' ? worldState.hintState.key : null,
+          tier: Math.max(0, Math.floor(Number(worldState.hintState?.tier) || 0))
+        },
+        crossEraPing: {
+          '1926': Boolean(worldState.crossEraPing?.['1926']),
+          '2026': Boolean(worldState.crossEraPing?.['2026'])
+        },
+        npcsTalked: { ...(worldState.npcsTalked || {}) },
+        funFlags: { ...(worldState.funFlags || {}) },
+        inventories: {
+          '1926': Array.isArray(worldState.inventories?.['1926']) ? [...worldState.inventories['1926']] : [],
+          '2026': Array.isArray(worldState.inventories?.['2026']) ? [...worldState.inventories['2026']] : []
+        },
+        flags: { ...(worldState.flags || {}) },
+        tutorials: worldState.tutorials && worldState.tutorials.shown && worldState.tutorials.done
+          ? {
+              shown: { ...worldState.tutorials.shown },
+              done: { ...worldState.tutorials.done }
+            }
+          : null
+      };
+
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function scheduleSaveGame() {
+      if (!canPersistGameplay()) return;
+      if (typeof worldState !== 'undefined' && worldState && worldState.won) {
+        clearSavedGame();
+        return;
+      }
+      if (saveDebounceTimer !== null) {
+        clearTimeout(saveDebounceTimer);
+      }
+      saveDebounceTimer = setTimeout(() => {
+        saveDebounceTimer = null;
+        saveGameState();
+      }, 120);
+    }
+
+    function loadSavedGame() {
+      let rawStr = null;
+      try {
+        rawStr = localStorage.getItem(SAVE_KEY);
+      } catch (_) {
+        return null;
+      }
+      if (!rawStr) return null;
+
+      let parsed = null;
+      try {
+        parsed = JSON.parse(rawStr);
+      } catch (_) {
+        return null;
+      }
+
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+      if (parsed.won === true) return null;
+      if (typeof createInitialState !== 'function') return null;
+
+      const base = createInitialState();
+      const activeEra = parsed.activeEra === '1926' ? '1926' : (parsed.activeEra === '2026' ? '2026' : null);
+      if (!activeEra) return null;
+
+      const room1926 = SAVE_ROOM_SET['1926'].has(parsed.room?.['1926']) ? parsed.room['1926'] : base.room['1926'];
+      const room2026 = SAVE_ROOM_SET['2026'].has(parsed.room?.['2026']) ? parsed.room['2026'] : base.room['2026'];
+      const inv1926 = sanitizeInventoryList(parsed.inventories?.['1926']);
+      const inv2026 = sanitizeInventoryList(parsed.inventories?.['2026']);
+      const activeInv = activeEra === '1926' ? inv1926 : inv2026;
+      const selectedItem = typeof parsed.selectedItem === 'string' && activeInv.includes(parsed.selectedItem)
+        ? parsed.selectedItem
+        : null;
+
+      const elapsedSec = Math.max(0, Math.floor(Number(parsed.elapsedSec) || 0));
+
+      base.activeEra = activeEra;
+      base.room = { '1926': room1926, '2026': room2026 };
+      base.charX = {
+        '1926': Number.isFinite(parsed.charX?.['1926']) ? parsed.charX['1926'] : base.charX['1926'],
+        '2026': Number.isFinite(parsed.charX?.['2026']) ? parsed.charX['2026'] : base.charX['2026']
+      };
+      base.charY = {
+        '1926': Number.isFinite(parsed.charY?.['1926']) ? parsed.charY['1926'] : base.charY['1926'],
+        '2026': Number.isFinite(parsed.charY?.['2026']) ? parsed.charY['2026'] : base.charY['2026']
+      };
+      base.charFacing = {
+        '1926': parsed.charFacing?.['1926'] === -1 ? -1 : 1,
+        '2026': parsed.charFacing?.['2026'] === -1 ? -1 : 1
+      };
+      base.mode = parsed.mode === 'look' ? 'look' : 'use';
+      base.peekOn = Boolean(parsed.peekOn);
+      base.selectedItem = selectedItem;
+      base.startTime = Date.now() - elapsedSec * 1000;
+      base.eraSwitches = Math.max(0, Math.floor(Number(parsed.eraSwitches) || 0));
+      base.roomVisits = Math.max(1, Math.floor(Number(parsed.roomVisits) || 1));
+      base.won = false;
+      base.hintsUsed = Math.max(0, Math.floor(Number(parsed.hintsUsed) || 0));
+      base.hintState = {
+        key: typeof parsed.hintState?.key === 'string' ? parsed.hintState.key : null,
+        tier: Math.max(0, Math.floor(Number(parsed.hintState?.tier) || 0))
+      };
+      base.crossEraPing = {
+        '1926': Boolean(parsed.crossEraPing?.['1926']),
+        '2026': Boolean(parsed.crossEraPing?.['2026'])
+      };
+      base.npcsTalked = mergeBooleanMap(base.npcsTalked, parsed.npcsTalked);
+      base.funFlags = mergeBooleanMap(base.funFlags, parsed.funFlags);
+      base.inventories = { '1926': inv1926, '2026': inv2026 };
+      base.flags = mergeBooleanMap(base.flags, parsed.flags);
+
+      if (parsed.tutorials && typeof parsed.tutorials === 'object') {
+        const tutDefaults = { flush: false, switch: false, combine: false, use: false };
+        base.tutorials = {
+          shown: mergeBooleanMap(tutDefaults, parsed.tutorials.shown),
+          done: mergeBooleanMap(tutDefaults, parsed.tutorials.done)
+        };
+      }
+
+      return {
+        state: base,
+        elapsedSec,
+        savedAt: Number(parsed.savedAt) || Date.now()
+      };
+    }
+
+    function resumeSavedGame() {
+      const saved = loadSavedGame();
+      if (!saved) {
+        refreshTitleContinueUI();
+        return false;
+      }
+
+      if (typeof clearIntroTimers === 'function') clearIntroTimers();
+      if (typeof walkAnimFrame !== 'undefined' && walkAnimFrame) {
+        cancelAnimationFrame(walkAnimFrame);
+      }
+      if (typeof usePoseTimer !== 'undefined' && usePoseTimer) {
+        clearTimeout(usePoseTimer);
+      }
+      if (typeof dismissSpeech === 'function') dismissSpeech();
+      if (typeof closeDialogue === 'function') closeDialogue(true);
+
+      if (dom.rig1926) dom.rig1926.classList.remove('using');
+      if (dom.rig2026) dom.rig2026.classList.remove('using');
+
+      introActive = false;
+      activeCutsceneId = 'intro';
+      if (dom.titleScreen) dom.titleScreen.classList.remove('show');
+      if (dom.introCutscene) dom.introCutscene.classList.remove('show');
+      if (dom.victoryModal) dom.victoryModal.classList.remove('show');
+      if (typeof getAllCutscenePanels === 'function') {
+        getAllCutscenePanels().forEach(p => p.classList.remove('active'));
+      }
+
+      worldState = saved.state;
+      worldState.startTime = Date.now() - saved.elapsedSec * 1000;
+
+      SoundFX.unlock();
+      SoundFX.setEra(worldState.activeEra, worldState.room[worldState.activeEra], false);
+      syncVisuals();
+      updateCameraLayout({ snap: true, followChar: true });
+
+      setTimeout(() => {
+        const line = worldState.activeEra === '1926'
+          ? 'Welcome back! Barnaby is picking up right where he left off in 1926!'
+          : 'Welcome back! Vera is locked in and ready to rescue Barnaby!';
+        say(line, 'narrator', 3800);
+      }, 220);
+
+      return true;
+    }
+
+    function refreshTitleContinueUI() {
+      const btn = (typeof dom !== 'undefined' && dom.btnTitleContinue) || document.getElementById('btn-title-continue');
+      const metaEl = (typeof dom !== 'undefined' && dom.titleSaveMeta) || document.getElementById('title-save-meta');
+      const saved = loadSavedGame();
+
+      if (!saved) {
+        if (btn) btn.style.display = 'none';
+        if (metaEl) {
+          metaEl.style.display = 'none';
+          metaEl.textContent = '';
+        }
+        return;
+      }
+
+      const st = saved.state;
+      const roomKey = `${st.activeEra}-${st.room[st.activeEra]}`;
+      const roomLabel = SAVE_ROOM_NAMES[roomKey] || `${st.activeEra} • Courtyard`;
+      const parts = countInstalledParts(st.flags);
+      const timeStr = formatElapsedMMSS(saved.elapsedSec);
+
+      if (btn) btn.style.display = '';
+      if (metaEl) {
+        metaEl.textContent = `Saved Run: ${roomLabel} • ${parts}/4 Parts • ${timeStr}`;
+        metaEl.style.display = '';
+      }
+    }
+
+    function createDefaultMeta() {
+      return {
+        bestSec: null,
+        runsCompleted: 0,
+        badges: {
+          noHint: false,
+          pickle: false,
+          chatterbox: false,
+          speedy: false
+        }
+      };
+    }
+
+    function loadMeta() {
+      const base = createDefaultMeta();
+      try {
+        const raw = localStorage.getItem(META_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return base;
+        if (Number.isFinite(parsed.bestSec) && parsed.bestSec >= 0) {
+          base.bestSec = Math.floor(parsed.bestSec);
+        }
+        if (Number.isFinite(parsed.runsCompleted) && parsed.runsCompleted >= 0) {
+          base.runsCompleted = Math.floor(parsed.runsCompleted);
+        }
+        base.badges = mergeBooleanMap(base.badges, parsed.badges);
+        return base;
+      } catch (_) {
+        return base;
+      }
+    }
+
+    function saveMeta(meta) {
+      try {
+        localStorage.setItem(META_KEY, JSON.stringify(meta));
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function unlockAchievementBadge(badgeKey) {
+      if (!BADGE_KEYS.includes(badgeKey)) return false;
+      const meta = loadMeta();
+      if (!meta.badges[badgeKey]) {
+        meta.badges[badgeKey] = true;
+        saveMeta(meta);
+      }
+      return true;
+    }
+
+    function updateBestTimeAndBadges(elapsedSec) {
+      const meta = loadMeta();
+      const safeElapsed = Math.max(0, Math.floor(Number(elapsedSec) || 0));
+
+      if (typeof worldState !== 'undefined' && worldState && worldState._metaRecorded) {
+        return {
+          bestSec: meta.bestSec !== null ? meta.bestSec : safeElapsed,
+          isNewRecord: Boolean(worldState._wasNewRecord),
+          badges: { ...meta.badges }
+        };
+      }
+
+      const prevBest = meta.bestSec;
+      const isNewRecord = prevBest === null || safeElapsed < prevBest;
+      if (isNewRecord) {
+        meta.bestSec = safeElapsed;
+      }
+
+      const hintsUsed = (typeof worldState !== 'undefined' && worldState)
+        ? Math.max(0, Number(worldState.hintsUsed) || 0)
+        : 0;
+      const npcs = (typeof worldState !== 'undefined' && worldState && worldState.npcsTalked) || {};
+      const funFlags = (typeof worldState !== 'undefined' && worldState && worldState.funFlags) || {};
+
+      const runBadges = {
+        noHint: hintsUsed === 0,
+        pickle: Boolean(funFlags.pickleScientist),
+        chatterbox: Boolean(npcs.owl_1926 && npcs.owl_2026 && npcs.npc_granny && npcs.npc_solbot),
+        speedy: safeElapsed < 600
+      };
+
+      for (const key of BADGE_KEYS) {
+        meta.badges[key] = Boolean(meta.badges[key] || runBadges[key]);
+      }
+
+      meta.runsCompleted = (meta.runsCompleted || 0) + 1;
+      saveMeta(meta);
+
+      if (typeof worldState !== 'undefined' && worldState) {
+        worldState._metaRecorded = true;
+        worldState._wasNewRecord = isNewRecord;
+      }
+
+      return {
+        bestSec: meta.bestSec,
+        isNewRecord,
+        badges: { ...meta.badges }
+      };
+    }
+
+    window.addEventListener('pagehide', () => {
+      if (canPersistGameplay() && typeof worldState !== 'undefined' && worldState && !worldState.won) {
+        saveGameState();
+      }
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (canPersistGameplay() && typeof worldState !== 'undefined' && worldState && !worldState.won) {
+        saveGameState();
+      }
+    });
 
     // =====================================================================
     // 12. QUICK TUTORIAL ARROW CUE SYSTEM
