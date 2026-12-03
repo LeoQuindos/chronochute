@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>CHRONO-CHUTE: 1926 / 2026</title>
+  <meta name="theme-color" content="#171024" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Chrono-Chute" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <style>
     :root {
       --ink: #171024;
@@ -3343,6 +3351,50 @@
         animation: none !important;
       }
     }
+
+    /* ---- PWA Install Bar (Title Screen) ---- */
+    .pwa-install-bar {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pwa-install-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 3px solid var(--ink);
+      background: linear-gradient(180deg, #67e8f9 0%, #22d3ee 100%);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      letter-spacing: 0.7px;
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .pwa-install-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .pwa-ios-tip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(23, 16, 36, 0.85);
+      border: 2.5px solid #22d3ee;
+      color: #e0f2fe;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .pwa-ios-tip strong {
+      color: #fbbf24;
+    }
   </style>
 </head>
 <body>
@@ -5550,6 +5602,10 @@
         <button type="button" class="title-skip-btn" id="btn-title-skip">SKIP INTRO →</button>
       </div>
       <div class="title-save-meta" id="title-save-meta" style="display:none;"></div>
+      <div class="pwa-install-bar" id="pwa-install-bar" style="display:none;">
+        <button type="button" class="pwa-install-btn" id="btn-pwa-install" style="display:none;">📲 INSTALL APP</button>
+        <div class="pwa-ios-tip" id="pwa-ios-tip" style="display:none;">📲 Install on iPhone/iPad: tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong></div>
+      </div>
     </div>
   </section>
 
@@ -14446,6 +14502,75 @@
         saveGameState();
       }
     });
+
+    // =====================================================================
+    // 11C. PWA SERVICE WORKER REGISTRATION & INSTALL PROMPT
+    // =====================================================================
+    function initPwaSupport() {
+      if (typeof window === 'undefined' || !window.location) return;
+      const proto = window.location.protocol;
+      const host = window.location.hostname;
+      const isHttpHost = proto === 'https:' || host === 'localhost' || host === '127.0.0.1';
+      if (!isHttpHost) return;
+
+      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+        try {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        } catch (_) {}
+      }
+
+      const isStandalone = Boolean(
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        (typeof navigator !== 'undefined' && navigator.standalone === true)
+      );
+      if (isStandalone) return;
+
+      const installBar = document.getElementById('pwa-install-bar');
+      const installBtn = document.getElementById('btn-pwa-install');
+      const iosTip = document.getElementById('pwa-ios-tip');
+      if (!installBar) return;
+
+      let deferredPrompt = null;
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        deferredPrompt = e;
+        if (iosTip) iosTip.style.display = 'none';
+        if (installBtn) installBtn.style.display = 'inline-block';
+        installBar.style.display = 'flex';
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!deferredPrompt || typeof deferredPrompt.prompt !== 'function') return;
+          const promptEvt = deferredPrompt;
+          deferredPrompt = null;
+          try {
+            promptEvt.prompt();
+            const choice = promptEvt.userChoice ? await promptEvt.userChoice : null;
+            if (choice && choice.outcome === 'accepted') {
+              installBar.style.display = 'none';
+            }
+          } catch (_) {}
+        });
+      }
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        installBar.style.display = 'none';
+      });
+
+      const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+      const isIosDevice = /iPad|iPhone|iPod/.test(ua) ||
+        (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && Number(navigator.maxTouchPoints) > 1);
+      const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua);
+      if (isIosDevice && isSafari && iosTip) {
+        iosTip.style.display = 'inline-block';
+        installBar.style.display = 'flex';
+      }
+    }
+
+    initPwaSupport();
 
     // =====================================================================
     // 12. QUICK TUTORIAL ARROW CUE SYSTEM
